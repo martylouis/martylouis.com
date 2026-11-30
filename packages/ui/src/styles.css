@@ -1,0 +1,164 @@
+/*
+ * @repo/ui design tokens and base styles.
+ *
+ * The app imports Tailwind once, then this file:
+ *
+ *   @import "tailwindcss";
+ *   @import "@repo/ui/styles.css";
+ *
+ * The @source line below tells Tailwind to scan this package. Without it,
+ * utility classes that are only used inside packages/ui are silently dropped
+ * from the app's CSS.
+ */
+@source ".";
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Colors are hex so scripts/check-contrast.ts can verify them. Keep in step with lib/tokens.ts. */
+:root {
+	--background: #ffffff;
+	--foreground: #0f172a;
+	--card: #ffffff;
+	--card-foreground: #0f172a;
+	--muted: #f1f5f9;
+	--muted-foreground: #475569;
+	--primary: #1d4ed8;
+	--primary-foreground: #ffffff;
+	--secondary: #e2e8f0;
+	--secondary-foreground: #0f172a;
+	--destructive: #b91c1c;
+	--destructive-foreground: #ffffff;
+	--border: #cbd5e1;
+	--input: #64748b;
+	--ring: #1d4ed8;
+
+	--radius: 0.5rem;
+	--ring-width: 3px;
+	--ring-offset: 2px;
+	--header-height: 4rem;
+
+	color-scheme: light;
+}
+
+.dark {
+	--background: #0b1120;
+	--foreground: #f1f5f9;
+	--card: #111a2e;
+	--card-foreground: #f1f5f9;
+	--muted: #1e293b;
+	--muted-foreground: #a3b1c6;
+	--primary: #93c5fd;
+	--primary-foreground: #0b1120;
+	--secondary: #1e293b;
+	--secondary-foreground: #f1f5f9;
+	--destructive: #fca5a5;
+	--destructive-foreground: #0b1120;
+	--border: #334155;
+	--input: #7c8ba1;
+	--ring: #93c5fd;
+
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-heading: var(--font-sans);
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	html {
+		/* Keeps in-page anchor targets and focused elements clear of the sticky header (WCAG 2.4.11). */
+		scroll-padding-top: calc(var(--header-height) + 1rem);
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
+	body {
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans);
+		line-height: 1.6;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-heading);
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	/* One visible focus style for everything keyboard-focusable (WCAG 2.4.7, 2.4.13). */
+	:focus-visible {
+		outline: var(--ring-width) solid var(--ring);
+		outline-offset: var(--ring-offset);
+		border-radius: var(--radius-sm);
+	}
+
+	/* The skip link moves focus here; it is not a tab stop, so no ring needed. */
+	main:focus {
+		outline: none;
+	}
+
+	/* Windows High Contrast and other forced-colors modes. */
+	@media (forced-colors: active) {
+		:focus-visible {
+			outline-color: Highlight;
+		}
+	}
+
+	/* WCAG 2.3.3: honour the OS "reduce motion" setting everywhere, including Base UI transitions. */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer utilities {
+	/* WCAG 2.5.8 asks for 24x24 CSS px targets. We aim for 44. */
+	.tap-target {
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+	}
+}

@@ -1,0 +1,33 @@
+---
+/** Visible breadcrumb trail. The last item is the current page and is not a link. */
+interface Props {
+	items: Array<{ label: string; url: string }>;
+	label?: string;
+}
+
+const { items, label = "Breadcrumb" } = Astro.props;
+---
+
+{items.length > 1 && (
+	<nav aria-label={label} class="text-sm text-muted-foreground">
+		<ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+			{items.map((item, index) => (
+				<li class="flex items-center gap-2">
+					{index > 0 && <span aria-hidden="true">/</span>}
+					{index === items.length - 1 ? (
+						<span aria-current="page" class="text-foreground">
+							{item.label}
+						</span>
+					) : (
+						<a
+							href={item.url}
+							class="inline-flex min-h-6 items-center underline underline-offset-4 hover:no-underline"
+						>
+							{item.label}
+						</a>
+					)}
+				</li>
+			))}
+		</ol>
+	</nav>
+)}

@@ -1,0 +1,41 @@
+---
+import { cn } from "@repo/ui/lib/utils";
+
+/**
+ * A card whose heading is the link. The link is stretched over the whole card
+ * so the click target is large, while screen readers hear one link named by
+ * the heading instead of a block of text.
+ */
+interface Props {
+	href?: string;
+	title: string;
+	headingLevel?: 2 | 3;
+	class?: string;
+}
+
+const { href, title, headingLevel = 3, class: className } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+---
+
+<article
+	class={cn(
+		"relative flex h-full flex-col rounded-lg border bg-card p-6 text-card-foreground",
+		href && "focus-within:ring-ring hover:border-input focus-within:ring-2",
+		className,
+	)}
+>
+	<slot name="media" />
+	<Heading class="text-xl font-semibold">
+		{href ? (
+			<a href={href} class="no-underline after:absolute after:inset-0 focus-visible:outline-none">
+				{title}
+			</a>
+		) : (
+			title
+		)}
+	</Heading>
+	<div class="mt-2 flex-1 text-muted-foreground">
+		<slot />
+	</div>
+	<slot name="footer" />
+</article>

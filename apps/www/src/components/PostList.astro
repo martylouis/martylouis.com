@@ -1,0 +1,50 @@
+---
+import type { ContentEntry } from "emdash";
+
+import { site } from "../../site.config.ts";
+import type { Post } from "../../emdash-env";
+import { routes } from "../lib/collections.ts";
+import { formatDate } from "../lib/text.ts";
+import Card from "./Card.astro";
+
+interface Props {
+	posts: ContentEntry<Post>[];
+	/** Link to the next page of results, when there is one. */
+	nextUrl?: string;
+	emptyMessage?: string;
+}
+
+const { posts, nextUrl, emptyMessage = "Nothing has been published here yet." } = Astro.props;
+---
+
+{posts.length === 0 ? (
+	<p class="text-lg text-muted-foreground">{emptyMessage}</p>
+) : (
+	<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		{posts.map((post) => (
+			<li>
+				<Card href={routes.posts.entry(post.id)} title={post.data.title} headingLevel={2}>
+					{post.data.publishedAt && (
+						<p class="text-sm">
+							<time datetime={post.data.publishedAt.toISOString()}>
+								{formatDate(post.data.publishedAt, site.lang)}
+							</time>
+						</p>
+					)}
+					{post.data.excerpt && <p class="mt-1">{post.data.excerpt}</p>}
+				</Card>
+			</li>
+		))}
+	</ul>
+)}
+{nextUrl && (
+	<nav aria-label="Pagination" class="mt-10">
+		<a
+			href={nextUrl}
+			rel="next"
+			class="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:no-underline"
+		>
+			Older posts
+		</a>
+	</nav>
+)}

@@ -1,0 +1,24 @@
+---
+import Section from "@repo/ui/astro/Section";
+
+import { faqPage } from "../../lib/jsonld.ts";
+import FaqList from "../FaqList.astro";
+import JsonLd from "../JsonLd.astro";
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_faq">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	size="prose"
+>
+	<SectionHeading id={id} headline={value.headline} subheadline={value.subheadline} />
+	<FaqList items={value.items} />
+	<JsonLd data={faqPage(value.items)} />
+</Section>

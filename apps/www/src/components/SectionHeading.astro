@@ -1,0 +1,45 @@
+---
+import { cn } from "@repo/ui/lib/utils";
+
+/** Eyebrow, heading and intro for a page section. Renders nothing when all three are empty. */
+interface Props {
+	id?: string;
+	eyebrow?: string | null;
+	headline?: string | null;
+	subheadline?: string | null;
+	level?: 1 | 2;
+	align?: "start" | "center";
+	class?: string;
+}
+
+const {
+	id,
+	eyebrow,
+	headline,
+	subheadline,
+	level = 2,
+	align = "start",
+	class: className,
+} = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+{(eyebrow || headline || subheadline) && (
+	<div class={cn("mb-10 max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+		{eyebrow && (
+			<p class="mb-2 text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>
+		)}
+		{headline && (
+			<Heading
+				id={id}
+				class={cn(
+					"font-semibold tracking-tight",
+					level === 1 ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl",
+				)}
+			>
+				{headline}
+			</Heading>
+		)}
+		{subheadline && <p class="mt-4 text-lg text-muted-foreground">{subheadline}</p>}
+	</div>
+)}

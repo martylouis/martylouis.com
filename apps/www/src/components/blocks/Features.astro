@@ -1,0 +1,85 @@
+---
+import Section from "@repo/ui/astro/Section";
+import {
+	Bell,
+	Building2,
+	ChartColumn,
+	Check,
+	Clock,
+	Cloud,
+	Code,
+	FileText,
+	Gauge,
+	Globe,
+	Heart,
+	Leaf,
+	Lock,
+	Plug,
+	Shield,
+	Star,
+	Sun,
+	Thermometer,
+	TrendingUp,
+	Users,
+	Zap,
+} from "lucide-react";
+
+import { toParagraphs } from "../../lib/text.ts";
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_features">;
+
+const { value, blockKey } = Astro.props;
+const icons = {
+	zap: Zap,
+	shield: Shield,
+	users: Users,
+	chart: ChartColumn,
+	code: Code,
+	globe: Globe,
+	heart: Heart,
+	star: Star,
+	check: Check,
+	lock: Lock,
+	clock: Clock,
+	cloud: Cloud,
+	building: Building2,
+	leaf: Leaf,
+	gauge: Gauge,
+	thermometer: Thermometer,
+	plug: Plug,
+	bell: Bell,
+	file: FileText,
+	sun: Sun,
+	trend: TrendingUp,
+};
+const id = headingId(blockKey);
+---
+
+<Section id={value.anchor_id || undefined} labelledby={value.headline ? id : undefined}>
+	<SectionHeading
+		id={id}
+		eyebrow={value.eyebrow}
+		headline={value.headline}
+		subheadline={value.subheadline}
+	/>
+	<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+		{value.features.map((feature) => {
+			const Icon = icons[feature.icon] ?? Check;
+			return (
+				<li>
+					<span class="inline-flex size-11 items-center justify-center rounded-lg bg-muted text-primary">
+						<Icon aria-hidden="true" className="size-5" />
+					</span>
+					<h3 class="mt-4 text-xl font-semibold">{feature.title}</h3>
+					<div class="mt-2 space-y-2 text-muted-foreground">
+						{toParagraphs(feature.description).map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
+					</div>
+				</li>
+			);
+		})}
+	</ul>
+</Section>

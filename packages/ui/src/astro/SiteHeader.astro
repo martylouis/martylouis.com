@@ -1,0 +1,83 @@
+---
+import { MobileNav } from "../components/mobile-nav.tsx";
+import { ThemeToggle } from "../components/theme-toggle.tsx";
+import { isCurrent, relFor, type NavItem } from "../lib/nav.ts";
+import { cn } from "../lib/utils.ts";
+import ButtonLink from "./ButtonLink.astro";
+
+interface Props {
+	siteTitle: string;
+	logo?: { url?: string; alt?: string; width?: number; height?: number } | null;
+	items: NavItem[];
+	/** Rendered as buttons on the right, for example "Get a quote". */
+	actions?: NavItem[];
+	navLabel?: string;
+	homeUrl?: string;
+}
+
+const { siteTitle, logo, items, actions = [], navLabel = "Primary", homeUrl = "/" } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+	<div class="mx-auto flex h-(--header-height) w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+		<a
+			href={homeUrl}
+			class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight no-underline"
+		>
+			{logo?.url ? (
+				<img
+					src={logo.url}
+					alt={logo.alt || siteTitle}
+					width={logo.width}
+					height={logo.height}
+					class="h-8 w-auto"
+				/>
+			) : (
+				siteTitle
+			)}
+		</a>
+
+		{items.length > 0 && (
+			<nav aria-label={navLabel} class="hidden md:block">
+				<ul class="flex items-center gap-1">
+					{items.map((item) => {
+						const current = isCurrent(item.url, currentPath);
+						return (
+							<li>
+								<a
+									href={item.url}
+									target={item.target}
+									rel={relFor(item.target)}
+									aria-current={current ? "page" : undefined}
+									class={cn(
+										"inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium no-underline hover:bg-muted",
+										current ? "text-primary underline underline-offset-8" : "text-foreground",
+									)}
+								>
+									{item.label}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
+		)}
+
+		<div class="flex items-center gap-1">
+			<slot name="actions-start" />
+			<ThemeToggle client:load />
+			{actions.map((action) => (
+				<ButtonLink
+					href={action.url}
+					target={action.target}
+					size="sm"
+					class="hidden min-h-11 md:inline-flex"
+				>
+					{action.label}
+				</ButtonLink>
+			))}
+			<MobileNav client:load items={items} actions={actions} currentPath={currentPath} />
+		</div>
+	</div>
+</header>

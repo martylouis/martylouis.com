@@ -1,0 +1,27 @@
+---
+import Breadcrumbs from "@repo/ui/astro/Breadcrumbs";
+import Container from "@repo/ui/astro/Container";
+
+/** Breadcrumbs, the page's h1 and an optional intro, for pages that aren't built from blocks. */
+interface Props {
+	title: string;
+	intro?: string | null;
+	breadcrumbs?: Array<{ label: string; path: string }>;
+	size?: "prose" | "default";
+	titleAttrs?: Record<string, unknown>;
+}
+
+const { title, intro, breadcrumbs = [], size = "default", titleAttrs = {} } = Astro.props;
+const trail = [{ label: "Home", url: "/" }].concat(
+	breadcrumbs.map((crumb) => ({ label: crumb.label, url: crumb.path })),
+);
+---
+
+<Container as="header" size={size} class="pt-10 sm:pt-14">
+	<Breadcrumbs items={trail} />
+	<h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl" {...titleAttrs}>
+		{title}
+	</h1>
+	{intro && <p class="mt-4 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+	<slot />
+</Container>

@@ -1,0 +1,16 @@
+node_modules
+dist
+.astro
+.turbo
+.wrangler
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+playwright-report
+test-results
+*.log
+.DS_Store
+worker-configuration.d.ts
+.emdash

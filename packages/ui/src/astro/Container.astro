@@ -1,0 +1,17 @@
+---
+import { cn } from "../lib/utils.ts";
+
+interface Props {
+	as?: "div" | "section" | "article" | "header" | "footer";
+	size?: "prose" | "default" | "wide";
+	class?: string;
+	id?: string;
+}
+
+const { as: Tag = "div", size = "default", class: className, id } = Astro.props;
+const widths = { prose: "max-w-3xl", default: "max-w-6xl", wide: "max-w-7xl" };
+---
+
+<Tag id={id} class={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", widths[size], className)}>
+	<slot />
+</Tag>

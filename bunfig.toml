@@ -1,0 +1,10 @@
+[install]
+# One lockfile and one version per dependency for the whole workspace.
+# Versions live in the "catalog" block of the root package.json.
+linker = "hoisted"
+exact = false
+
+[run]
+# Wrangler and the Astro CLI are not reliable on the Bun runtime yet,
+# so package.json scripts run their binaries under Node.
+bun = false

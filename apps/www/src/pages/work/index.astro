@@ -1,0 +1,33 @@
+---
+import EntryIndex from "../../components/EntryIndex.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { getLatest, routes } from "../../lib/collections.ts";
+
+const { entries, cacheHint } = await getLatest("case_studies");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const crumbs = [{ label: routes.case_studies.label, path: routes.case_studies.index }];
+---
+
+<Base
+	title={routes.case_studies.label}
+	description="Case studies from recent projects."
+	breadcrumbs={crumbs}
+>
+	<PageHeader
+		title={routes.case_studies.label}
+		intro="Case studies from recent projects."
+		breadcrumbs={crumbs}
+	/>
+	<EntryIndex
+		columns={2}
+		items={entries.map((entry) => ({
+			href: routes.case_studies.entry(entry.id),
+			title: entry.data.title,
+			meta: entry.data.client,
+			summary: entry.data.summary,
+			highlight: entry.data.outcome,
+		}))}
+	/>
+</Base>

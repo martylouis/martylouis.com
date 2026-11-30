@@ -1,0 +1,33 @@
+---
+import { Image } from "emdash/ui";
+
+import { getInitials } from "../lib/text.ts";
+
+/** A person's photo, or their initials when there is none. Decorative: the name is always shown next to it. */
+interface Props {
+	name: string;
+	image?: Parameters<typeof Image>[0]["image"] | null;
+	size?: number;
+}
+
+const { name, image, size = 48 } = Astro.props;
+---
+
+{image ? (
+	<Image
+		image={image}
+		alt=""
+		width={size}
+		height={size}
+		class="shrink-0 rounded-full object-cover"
+		style={`width:${size}px;height:${size}px`}
+	/>
+) : (
+	<span
+		aria-hidden="true"
+		class="inline-flex shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground"
+		style={`width:${size}px;height:${size}px`}
+	>
+		{getInitials(name)}
+	</span>
+)}

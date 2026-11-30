@@ -1,0 +1,144 @@
+---
+import Section from "@repo/ui/astro/Section";
+import { sanitizeHref } from "emdash";
+import { ArrowRight } from "lucide-react";
+
+import { getLatest, getOrdered, routes } from "../../lib/collections.ts";
+import { faqPage } from "../../lib/jsonld.ts";
+import { formatDate } from "../../lib/text.ts";
+import { site } from "../../../site.config.ts";
+import Avatar from "../Avatar.astro";
+import Card from "../Card.astro";
+import FaqList from "../FaqList.astro";
+import JsonLd from "../JsonLd.astro";
+import SectionHeading from "../SectionHeading.astro";
+import TestimonialCards from "./TestimonialCards.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+/**
+ * Lists entries from one of the site's collections, so an editor can drop
+ * "our services" or "what clients say" onto any page and manage the entries
+ * in one place.
+ */
+type Props = BlockProps<"collection_list">;
+
+const { value, blockKey } = Astro.props;
+const { source } = value;
+const limit = value.limit ?? undefined;
+const id = headingId(blockKey);
+const link =
+	value.link_label && value.link_url
+		? { label: value.link_label, url: sanitizeHref(value.link_url) }
+		: undefined;
+
+const services = source === "services" ? await getOrdered("services", limit) : null;
+const testimonials = source === "testimonials" ? await getOrdered("testimonials", limit) : null;
+const team = source === "team" ? await getOrdered("team", limit) : null;
+const faqs = source === "faqs" ? await getOrdered("faqs", limit) : null;
+const caseStudies = source === "case_studies" ? await getLatest("case_studies", limit) : null;
+const posts = source === "posts" ? await getLatest("posts", limit) : null;
+
+if (Astro.cache?.enabled) {
+	for (const result of [services, testimonials, team, faqs, caseStudies, posts]) {
+		if (result) Astro.cache.set(result.cacheHint);
+	}
+}
+
+const faqItems = (faqs?.entries ?? []).map((entry) => ({
+	question: entry.data.question,
+	answer: entry.data.answer,
+}));
+const grid = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	tone={source === "testimonials" ? "muted" : "default"}
+	size={source === "faqs" ? "prose" : "default"}
+>
+	<SectionHeading id={id} headline={value.headline} subheadline={value.subheadline} />
+
+	{services && (
+		<ul class={grid}>
+			{services.entries.map((entry) => (
+				<li>
+					<Card href={routes.services.entry(entry.id)} title={entry.data.title}>
+						<p>{entry.data.summary}</p>
+					</Card>
+				</li>
+			))}
+		</ul>
+	)}
+
+	{caseStudies && (
+		<ul class="grid gap-6 md:grid-cols-2">
+			{caseStudies.entries.map((entry) => (
+				<li>
+					<Card href={routes.case_studies.entry(entry.id)} title={entry.data.title}>
+						{entry.data.client && <p class="text-sm font-medium">{entry.data.client}</p>}
+						<p class="mt-1">{entry.data.summary}</p>
+						{entry.data.outcome && (
+							<p class="mt-3 font-semibold text-foreground">{entry.data.outcome}</p>
+						)}
+					</Card>
+				</li>
+			))}
+		</ul>
+	)}
+
+	{posts && (
+		<ul class={grid}>
+			{posts.entries.map((entry) => (
+				<li>
+					<Card href={routes.posts.entry(entry.id)} title={entry.data.title}>
+						{entry.data.publishedAt && (
+							<p class="text-sm">
+								<time datetime={entry.data.publishedAt.toISOString()}>
+									{formatDate(entry.data.publishedAt, site.lang)}
+								</time>
+							</p>
+						)}
+						{entry.data.excerpt && <p class="mt-1">{entry.data.excerpt}</p>}
+					</Card>
+				</li>
+			))}
+		</ul>
+	)}
+
+	{testimonials && <TestimonialCards items={testimonials.entries.map((entry) => entry.data)} />}
+
+	{team && (
+		<ul class={grid}>
+			{team.entries.map((entry) => (
+				<li class="flex gap-4">
+					<Avatar name={entry.data.name} image={entry.data.photo} size={64} />
+					<div>
+						<h3 class="text-lg font-semibold">{entry.data.name}</h3>
+						{entry.data.role && <p class="text-sm text-muted-foreground">{entry.data.role}</p>}
+						{entry.data.bio && <p class="mt-2 text-muted-foreground">{entry.data.bio}</p>}
+					</div>
+				</li>
+			))}
+		</ul>
+	)}
+
+	{faqs && (
+		<>
+			<FaqList items={faqItems} />
+			<JsonLd data={faqPage(faqItems)} />
+		</>
+	)}
+
+	{link && (
+		<p class="mt-8">
+			<a
+				href={link.url}
+				class="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4 hover:no-underline"
+			>
+				{link.label}
+				<ArrowRight aria-hidden="true" className="size-4" />
+			</a>
+		</p>
+	)}
+</Section>

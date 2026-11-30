@@ -1,0 +1,23 @@
+{
+	"name": "@repo/config",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Shared TypeScript, Oxc (oxlint + oxfmt), Prettier and Playwright presets.",
+	"type": "module",
+	"exports": {
+		"./tsconfig/base.json": "./tsconfig/base.json",
+		"./tsconfig/astro.json": "./tsconfig/astro.json",
+		"./tsconfig/react-library.json": "./tsconfig/react-library.json",
+		"./oxlint": "./oxlint.json",
+		"./oxfmt": "./oxfmt.json",
+		"./prettier": "./prettier.mjs"
+	},
+	"peerDependencies": {
+		"oxfmt": "catalog:",
+		"oxlint": "catalog:",
+		"prettier": "catalog:",
+		"prettier-plugin-astro": "catalog:",
+		"prettier-plugin-tailwindcss": "catalog:",
+		"typescript": "catalog:"
+	}
+}

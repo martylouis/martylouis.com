@@ -1,0 +1,28 @@
+---
+import Section from "@repo/ui/astro/Section";
+
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_stats">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	tone="muted"
+>
+	<SectionHeading id={id} headline={value.headline} subheadline={value.subheadline} />
+	{/* dt/dd keeps each number tied to its label for screen readers. flex-col-reverse shows the number first. */}
+	<dl class="grid gap-8 sm:grid-cols-3">
+		{value.stats.map((stat) => (
+			<div class="flex flex-col-reverse">
+				<dt class="mt-1 text-muted-foreground">{stat.label}</dt>
+				<dd class="text-4xl font-semibold tracking-tight sm:text-5xl">{stat.value}</dd>
+			</div>
+		))}
+	</dl>
+</Section>

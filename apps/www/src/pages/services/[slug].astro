@@ -1,0 +1,83 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Container from "@repo/ui/astro/Container";
+import Prose from "@repo/ui/astro/Prose";
+import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+
+import PageHeader from "../../components/PageHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { routes } from "../../lib/collections.ts";
+import { service } from "../../lib/jsonld.ts";
+import { absoluteImageUrl } from "../../lib/page-seo.ts";
+import { canonicalUrl, resolveSiteIdentity, SITE_ORIGIN } from "../../lib/site.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404/");
+
+const [{ entry, cacheHint }, settings] = await Promise.all([
+	getEmDashEntry("services", slug),
+	getSiteSettings(),
+]);
+if (!entry) return Astro.rewrite("/404/");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const path = routes.services.entry(entry.id);
+const seo = getSeoMeta(entry, {
+	siteUrl: SITE_ORIGIN,
+	path,
+	defaultDescription: entry.data.summary || undefined,
+	defaultOgImage: absoluteImageUrl(entry.data.featured_image),
+});
+const crumbs = [
+	{ label: routes.services.label, path: routes.services.index },
+	{ label: entry.data.title, path },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={entry.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	robots={seo.robots}
+	content={{ collection: "services", id: entry.data.id, slug: entry.id }}
+	breadcrumbs={crumbs}
+	jsonLd={[
+		service({
+			name: entry.data.title,
+			description: entry.data.summary,
+			url: canonicalUrl(path),
+			providerName: resolveSiteIdentity(settings).siteTitle,
+		}),
+	]}
+>
+	<article>
+		<PageHeader
+			title={entry.data.title}
+			intro={entry.data.summary}
+			breadcrumbs={crumbs}
+			size="prose"
+			titleAttrs={entry.edit.title}
+		/>
+		<Container size="prose" class="py-10">
+			{entry.data.featured_image && (
+				<div class="mb-8" {...entry.edit.featured_image}>
+					<Image
+						image={entry.data.featured_image}
+						loading="eager"
+						class="w-full rounded-xl border"
+					/>
+				</div>
+			)}
+			<Prose>
+				<div {...entry.edit.content}>
+					<PortableText value={entry.data.content} />
+				</div>
+			</Prose>
+			<ButtonLink href="/contact/" size="lg" class="mt-10">
+				Ask about {entry.data.title}
+			</ButtonLink>
+		</Container>
+	</article>
+</Base>

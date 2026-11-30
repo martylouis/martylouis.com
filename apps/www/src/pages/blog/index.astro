@@ -1,0 +1,44 @@
+---
+import Container from "@repo/ui/astro/Container";
+import { getEmDashCollection } from "emdash";
+
+import PageHeader from "../../components/PageHeader.astro";
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+import { POSTS_PER_PAGE, routes } from "../../lib/collections.ts";
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const {
+	entries: posts,
+	nextCursor,
+	cacheHint,
+} = await getEmDashCollection("posts", {
+	orderBy: { published_at: "desc" },
+	limit: POSTS_PER_PAGE,
+	cursor,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const crumbs = [{ label: routes.posts.label, path: routes.posts.index }];
+---
+
+<Base
+	title={routes.posts.label}
+	description="News, guides and updates from the team."
+	breadcrumbs={crumbs}
+	robots={cursor ? "noindex, follow" : undefined}
+>
+	<PageHeader
+		title={routes.posts.label}
+		intro="News, guides and updates from the team."
+		breadcrumbs={crumbs}
+	/>
+	<Container class="py-10">
+		<PostList
+			posts={posts}
+			nextUrl={
+				nextCursor ? `${routes.posts.index}?cursor=${encodeURIComponent(nextCursor)}` : undefined
+			}
+		/>
+	</Container>
+</Base>
