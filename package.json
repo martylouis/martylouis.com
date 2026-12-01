@@ -10,6 +10,7 @@
 		"catalog": {
 			"@astrojs/check": "^0.9.12",
 			"@astrojs/cloudflare": "^14.4.9",
+			"@astrojs/compiler-rs": "^0.5.3",
 			"@astrojs/react": "^7.1.9",
 			"@astrojs/rss": "^4.0.19",
 			"@axe-core/playwright": "^4.14.1",
@@ -30,9 +31,6 @@
 			"lucide-react": "^1.84.0",
 			"oxfmt": "^0.80.0",
 			"oxlint": "^1.95.0",
-			"prettier": "^3.10.1",
-			"prettier-plugin-astro": "^1.1.2",
-			"prettier-plugin-tailwindcss": "^0.8.1",
 			"react": "^19.3.1",
 			"react-dom": "^19.3.1",
 			"shadcn": "^4.23.1",
@@ -52,8 +50,8 @@
 		"typecheck": "turbo run typecheck",
 		"lint": "oxlint",
 		"lint:fix": "oxlint --fix",
-		"format": "oxfmt -c packages/config/oxfmt.json . && prettier --write --ignore-path .gitignore \"**/*.astro\"",
-		"format:check": "oxfmt -c packages/config/oxfmt.json --check . && prettier --check --ignore-path .gitignore \"**/*.astro\"",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"test": "turbo run test",
 		"check": "bun run format:check && bun run lint && turbo run typecheck test",
 		"deploy": "turbo run deploy",
@@ -64,12 +62,10 @@
 		"new:site": "bun scripts/new-site.ts"
 	},
 	"devDependencies": {
+		"@astrojs/compiler-rs": "catalog:",
 		"@repo/config": "workspace:*",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
-		"prettier": "catalog:",
-		"prettier-plugin-astro": "catalog:",
-		"prettier-plugin-tailwindcss": "catalog:",
 		"turbo": "catalog:",
 		"typescript": "catalog:"
 	},

@@ -37,4 +37,4 @@ Paths below say `apps/www`. The same rules apply to every site created from it.
 
 ## Formatting
 
-oxfmt formats everything except `.astro` files, which Prettier handles with the Astro and Tailwind plugins. Both sort Tailwind classes. Run `bun run format`.
+oxfmt formats everything, `.astro` files included, and sorts Tailwind classes. There is no Prettier. The preset is `packages/config/oxfmt.mjs`, re-exported by the root `oxfmt.config.ts`. Run `bun run format`.

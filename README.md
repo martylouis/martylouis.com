@@ -13,7 +13,7 @@ Use this repository as a GitHub template. Each client gets their own copy.
 | `apps/www`        | The client\'s main site. Astro 7 with [EmDash](https://emdashcms.com) as the CMS, on Cloudflare Workers with D1 for data and R2 for media. |
 | `apps/*`          | Further sites and apps, each in a folder named for what it is: `docs`, `blog`, `portal`. Add one with `bun run new:site`.                  |
 | `packages/ui`     | Design tokens, Astro layout primitives and Base UI React components. Exported as source, so there is no build step.                        |
-| `packages/config` | Shared TypeScript, oxlint, oxfmt and Prettier presets.                                                                                     |
+| `packages/config` | Shared TypeScript, oxlint and oxfmt presets.                                                                                               |
 
 Tooling is Bun workspaces and Turborepo. Dependency versions live in one place, the `catalog` in the root `package.json`, and every package refers to them with `catalog:`.
 
@@ -67,7 +67,7 @@ An app on a different stack goes in `apps/` the same way. Give it `dev`, `build`
 | `bun run verify`        | For every site: seed, build, then run the accessibility and SEO checks against the build |
 | `bun run new:site`      | Add another site for this client                                                         |
 | `bun run check`         | Everything CI runs: format, lint, typecheck, contrast and `verify`                       |
-| `bun run format`        | oxfmt for code, Prettier for `.astro` files                                              |
+| `bun run format`        | oxfmt, for every file type including `.astro`                                            |
 | `bun run lint`          | oxlint                                                                                   |
 | `bun run ui:add <name>` | Add a shadcn component (Base UI flavor) to `packages/ui`                                 |
 

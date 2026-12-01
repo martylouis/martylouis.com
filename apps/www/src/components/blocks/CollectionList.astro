@@ -3,10 +3,10 @@ import Section from "@repo/ui/astro/Section";
 import { sanitizeHref } from "emdash";
 import { ArrowRight } from "lucide-react";
 
+import { site } from "../../../site.config.ts";
 import { getLatest, getOrdered, routes } from "../../lib/collections.ts";
 import { faqPage } from "../../lib/jsonld.ts";
 import { formatDate } from "../../lib/text.ts";
-import { site } from "../../../site.config.ts";
 import Avatar from "../Avatar.astro";
 import Card from "../Card.astro";
 import FaqList from "../FaqList.astro";

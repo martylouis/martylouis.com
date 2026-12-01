@@ -1,10 +1,10 @@
 ---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Main from "@repo/ui/astro/Main";
 import SiteFooter from "@repo/ui/astro/SiteFooter";
 import SiteHeader from "@repo/ui/astro/SiteHeader";
 import SkipLink from "@repo/ui/astro/SkipLink";
-import Main from "@repo/ui/astro/Main";
 import ThemeScript from "@repo/ui/astro/ThemeScript";
-import ButtonLink from "@repo/ui/astro/ButtonLink";
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
@@ -13,6 +13,7 @@ import { site } from "../../site.config.ts";
 import JsonLd from "../components/JsonLd.astro";
 import { breadcrumbList, organization, type JsonLdNode } from "../lib/jsonld.ts";
 import { canonicalUrl, resolveSiteIdentity, SITE_ORIGIN, socialLinks } from "../lib/site.ts";
+
 import "../styles/global.css";
 
 interface Props {
