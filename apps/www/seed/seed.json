@@ -1124,7 +1124,12 @@
 					"indexed": true
 				}
 			],
-			"dateField": "launched"
+			"dateField": "createdAt",
+			"admin": {
+				"listColumns": [
+					"launched"
+				]
+			}
 		}
 	],
 	"taxonomies": [],
