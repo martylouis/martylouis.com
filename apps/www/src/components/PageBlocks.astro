@@ -1,0 +1,47 @@
+---
+import { Blocks, defineBlockComponents } from "emdash/ui";
+
+import type { PageContentBlock } from "../../emdash-env";
+import CollectionList from "./blocks/CollectionList.astro";
+import Contact from "./blocks/Contact.astro";
+import CTA from "./blocks/CTA.astro";
+import FAQ from "./blocks/FAQ.astro";
+import Features from "./blocks/Features.astro";
+import FormEmbed from "./blocks/FormEmbed.astro";
+import Hero from "./blocks/Hero.astro";
+import Logos from "./blocks/Logos.astro";
+import Pricing from "./blocks/Pricing.astro";
+import Split from "./blocks/Split.astro";
+import Stats from "./blocks/Stats.astro";
+import Testimonials from "./blocks/Testimonials.astro";
+import Text from "./blocks/Text.astro";
+
+/**
+ * Maps each block type in seed/seed.json to the component that renders it.
+ * A new block type needs an entry in the seed's blockTypes, a component in
+ * ./blocks, and a line here.
+ */
+interface Props {
+	value?: PageContentBlock[] | null;
+}
+
+const { value } = Astro.props;
+
+const components = defineBlockComponents<PageContentBlock>({
+	marketing_hero: Hero,
+	marketing_features: Features,
+	marketing_testimonials: Testimonials,
+	marketing_pricing: Pricing,
+	marketing_faq: FAQ,
+	marketing_logos: Logos,
+	marketing_split: Split,
+	marketing_stats: Stats,
+	marketing_cta: CTA,
+	marketing_contact: Contact,
+	marketing_text: Text,
+	collection_list: CollectionList,
+	form_embed: FormEmbed,
+});
+---
+
+<Blocks {value} components={components} />

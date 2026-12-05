@@ -1,0 +1,11 @@
+---
+import { decodeSlug, getTaxonomyTermsWithCacheHint } from "emdash";
+
+import TermArchive from "../../../components/TermArchive.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+const { data: terms } = await getTaxonomyTermsWithCacheHint("tag", { includeCounts: false });
+if (!slug || !terms.some((term) => term.slug === slug)) return Astro.rewrite("/404/");
+---
+
+<TermArchive taxonomy="tag" slug={slug} />

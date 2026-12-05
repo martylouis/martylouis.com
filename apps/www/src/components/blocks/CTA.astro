@@ -1,0 +1,58 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Container from "@repo/ui/astro/Container";
+import { sanitizeHref } from "emdash";
+
+import { toParagraphs } from "../../lib/text.ts";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_cta">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+const primary =
+	value.primary_cta_label && value.primary_cta_url
+		? { label: value.primary_cta_label, url: sanitizeHref(value.primary_cta_url) }
+		: undefined;
+const secondary =
+	value.secondary_cta_label && value.secondary_cta_url
+		? { label: value.secondary_cta_label, url: sanitizeHref(value.secondary_cta_url) }
+		: undefined;
+---
+
+{/* The background image field is left unused on purpose: text over a photo can't be contrast-checked. */}
+<section id={value.anchor_id || undefined} aria-labelledby={id} class="py-16 sm:py-20">
+	<Container>
+		<div class="rounded-2xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
+			<h2 id={id} class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+				{value.headline}
+			</h2>
+			{toParagraphs(value.body).map((paragraph) => (
+				<p class="mx-auto mt-4 max-w-xl text-lg">{paragraph}</p>
+			))}
+			{(primary || secondary) && (
+				<div class="mt-8 flex flex-wrap justify-center gap-3">
+					{primary && (
+						<ButtonLink
+							href={primary.url}
+							size="lg"
+							class="bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:outline-primary-foreground"
+						>
+							{primary.label}
+						</ButtonLink>
+					)}
+					{secondary && (
+						<ButtonLink
+							href={secondary.url}
+							size="lg"
+							variant="outline"
+							class="border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground/10 focus-visible:outline-primary-foreground"
+						>
+							{secondary.label}
+						</ButtonLink>
+					)}
+				</div>
+			)}
+		</div>
+	</Container>
+</section>

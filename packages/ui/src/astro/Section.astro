@@ -1,0 +1,28 @@
+---
+import { cn } from "../lib/utils.ts";
+
+/**
+ * A page band with consistent vertical rhythm. When `labelledby` is set the
+ * section becomes a named region for screen reader users.
+ */
+interface Props {
+	id?: string;
+	labelledby?: string;
+	tone?: "default" | "muted";
+	size?: "prose" | "default" | "wide";
+	class?: string;
+}
+
+const { id, labelledby, tone = "default", size = "default", class: className } = Astro.props;
+const widths = { prose: "max-w-3xl", default: "max-w-6xl", wide: "max-w-7xl" };
+---
+
+<section
+	id={id}
+	aria-labelledby={labelledby}
+	class={cn("py-16 sm:py-20", tone === "muted" && "bg-muted", className)}
+>
+	<div class={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", widths[size])}>
+		<slot />
+	</div>
+</section>

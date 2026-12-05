@@ -1,0 +1,89 @@
+---
+import Container from "@repo/ui/astro/Container";
+import Prose from "@repo/ui/astro/Prose";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+
+import PageHeader from "../../components/PageHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { routes } from "../../lib/collections.ts";
+import { absoluteImageUrl } from "../../lib/page-seo.ts";
+import { SITE_ORIGIN } from "../../lib/site.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404/");
+
+const { entry, cacheHint } = await getEmDashEntry("case_studies", slug);
+if (!entry) return Astro.rewrite("/404/");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const path = routes.case_studies.entry(entry.id);
+const seo = getSeoMeta(entry, {
+	siteUrl: SITE_ORIGIN,
+	path,
+	defaultDescription: entry.data.summary || undefined,
+	defaultOgImage: absoluteImageUrl(entry.data.featured_image),
+});
+const crumbs = [
+	{ label: routes.case_studies.label, path: routes.case_studies.index },
+	{ label: entry.data.title, path },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={entry.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	robots={seo.robots}
+	pageType="article"
+	articleMeta={{
+		publishedTime: entry.data.publishedAt?.toISOString(),
+		modifiedTime: entry.data.updatedAt?.toISOString(),
+	}}
+	content={{ collection: "case_studies", id: entry.data.id, slug: entry.id }}
+	breadcrumbs={crumbs}
+>
+	<article>
+		<PageHeader
+			title={entry.data.title}
+			intro={entry.data.summary}
+			breadcrumbs={crumbs}
+			size="prose"
+			titleAttrs={entry.edit.title}
+		>
+			{(entry.data.client || entry.data.outcome) && (
+				<dl class="mt-6 grid gap-4 rounded-lg border bg-card p-6 sm:grid-cols-2">
+					{entry.data.client && (
+						<div>
+							<dt class="text-sm text-muted-foreground">Client</dt>
+							<dd class="text-lg font-semibold">{entry.data.client}</dd>
+						</div>
+					)}
+					{entry.data.outcome && (
+						<div>
+							<dt class="text-sm text-muted-foreground">Result</dt>
+							<dd class="text-lg font-semibold">{entry.data.outcome}</dd>
+						</div>
+					)}
+				</dl>
+			)}
+		</PageHeader>
+		<Container size="prose" class="py-10">
+			{entry.data.featured_image && (
+				<div class="mb-8" {...entry.edit.featured_image}>
+					<Image
+						image={entry.data.featured_image}
+						loading="eager"
+						class="w-full rounded-xl border"
+					/>
+				</div>
+			)}
+			<Prose>
+				<div {...entry.edit.content}>
+					<PortableText value={entry.data.content} />
+				</div>
+			</Prose>
+		</Container>
+	</article>
+</Base>

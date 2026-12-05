@@ -1,0 +1,70 @@
+{
+	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn",
+		"perf": "warn"
+	},
+	"env": {
+		"browser": true,
+		"es2024": true
+	},
+	"settings": {
+		"react": {
+			"version": "19"
+		}
+	},
+	"rules": {
+		"no-console": [
+			"warn",
+			{
+				"allow": ["warn", "error"]
+			}
+		],
+		"eqeqeq": ["error", "smart"],
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-explicit-any": "error",
+		"import/no-cycle": "error",
+		"import/no-duplicates": "error",
+		"react/react-in-jsx-scope": "off",
+		"react/jsx-key": "error",
+		"react/no-array-index-key": "warn",
+		"jsx-a11y/alt-text": "error",
+		"jsx-a11y/anchor-is-valid": "error",
+		"jsx-a11y/aria-props": "error",
+		"jsx-a11y/aria-role": "error",
+		"jsx-a11y/click-events-have-key-events": "error",
+		"jsx-a11y/label-has-associated-control": "error",
+		"jsx-a11y/no-autofocus": "error",
+		"jsx-a11y/no-noninteractive-tabindex": "error",
+		"jsx-a11y/tabindex-no-positive": "error",
+		"no-underscore-dangle": "off",
+		"import/no-unassigned-import": [
+			"warn",
+			{
+				"allow": ["**/*.css"]
+			}
+		],
+		"import/no-named-as-default": "off"
+	},
+	"ignorePatterns": [
+		"**/dist/**",
+		"**/.astro/**",
+		"**/.wrangler/**",
+		"**/node_modules/**",
+		"**/playwright-report/**",
+		"**/test-results/**",
+		"**/worker-configuration.d.ts",
+		"**/emdash-env.d.ts"
+	],
+	"overrides": [
+		{
+			"files": ["**/scripts/**", "**/tests/**", "**/*.spec.ts", "**/*.config.*"],
+			"rules": {
+				"no-console": "off",
+				"no-await-in-loop": "off"
+			}
+		}
+	]
+}

@@ -1,0 +1,21 @@
+---
+import Section from "@repo/ui/astro/Section";
+
+import SectionHeading from "../SectionHeading.astro";
+import TestimonialCards from "./TestimonialCards.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_testimonials">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	tone="muted"
+>
+	<SectionHeading id={id} headline={value.headline} />
+	<TestimonialCards items={value.testimonials} />
+</Section>

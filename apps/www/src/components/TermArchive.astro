@@ -1,0 +1,62 @@
+---
+import Container from "@repo/ui/astro/Container";
+import { decodeSlug, getEmDashCollection, getTaxonomyTermsWithCacheHint } from "emdash";
+
+import Base from "../layouts/Base.astro";
+import { POSTS_PER_PAGE, routes } from "../lib/collections.ts";
+import PageHeader from "./PageHeader.astro";
+import PostList from "./PostList.astro";
+
+/** Posts for one category or tag. Shared by /blog/category/[slug]/ and /blog/tag/[slug]/. */
+interface Props {
+	taxonomy: "category" | "tag";
+	slug: string | undefined;
+}
+
+const { taxonomy } = Astro.props;
+const slug = decodeSlug(Astro.props.slug);
+
+const termsResult = await getTaxonomyTermsWithCacheHint(taxonomy, { includeCounts: false });
+const term = slug ? termsResult.data.find((item) => item.slug === slug) : undefined;
+
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const result = term
+	? await getEmDashCollection("posts", {
+			where: { [taxonomy]: term.slug },
+			orderBy: { published_at: "desc" },
+			limit: POSTS_PER_PAGE,
+			cursor,
+		})
+	: null;
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termsResult.cacheHint);
+	if (result) Astro.cache.set(result.cacheHint);
+}
+
+const path = `/blog/${taxonomy}/${term?.slug}/`;
+const crumbs = [
+	{ label: routes.posts.label, path: routes.posts.index },
+	{ label: term?.label ?? "", path },
+];
+const kind = taxonomy === "category" ? "Category" : "Tag";
+---
+
+{term && result ? (
+	<Base
+		title={`${term.label} (${kind})`}
+		description={`Posts filed under ${term.label}.`}
+		breadcrumbs={crumbs}
+		robots={cursor ? "noindex, follow" : undefined}
+	>
+		<PageHeader title={term.label} intro={`${kind} archive`} breadcrumbs={crumbs} />
+		<Container class="py-10">
+			<PostList
+				posts={result.entries}
+				nextUrl={
+					result.nextCursor ? `${path}?cursor=${encodeURIComponent(result.nextCursor)}` : undefined
+				}
+			/>
+		</Container>
+	</Base>
+) : null}

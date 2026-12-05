@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { buttonVariants, type ButtonVariants } from "../lib/button-variants.ts";
+import { relFor } from "../lib/nav.ts";
+import { cn } from "../lib/utils.ts";
+
+/** A link that looks like a button. No JavaScript. */
+type Props = HTMLAttributes<"a"> & ButtonVariants;
+
+const { variant, size, class: className, target, rel, ...rest } = Astro.props;
+---
+
+<a
+	class={cn(buttonVariants({ variant, size }), className)}
+	target={target}
+	rel={rel ?? relFor(target ?? undefined)}
+	{...rest}
+>
+	<slot />
+</a>

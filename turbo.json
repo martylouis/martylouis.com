@@ -1,0 +1,49 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"ui": "stream",
+	"tasks": {
+		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"preview": {
+			"cache": false,
+			"persistent": true,
+			"dependsOn": ["build"]
+		},
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*", "!tests/**", "!test-results/**"],
+			"outputs": ["dist/**", ".astro/**"],
+			"env": ["SITE_URL", "EMDASH_SITE_URL", "PUBLIC_TURNSTILE_SITE_KEY"]
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"],
+			"outputs": []
+		},
+		"test": {
+			"cache": false,
+			"env": ["CI", "BASE_URL", "SITE_URL"]
+		},
+		"deploy": {
+			"dependsOn": ["build"],
+			"cache": false
+		},
+		"seed": {
+			"cache": false
+		},
+		"deploy:preview": {
+			"dependsOn": ["build"],
+			"cache": false
+		}
+	},
+	"globalPassThroughEnv": [
+		"PLAYWRIGHT_*",
+		"CLOUDFLARE_*",
+		"HTTP_PROXY",
+		"HTTPS_PROXY",
+		"NO_PROXY",
+		"NODE_EXTRA_CA_CERTS",
+		"SSL_CERT_FILE"
+	]
+}

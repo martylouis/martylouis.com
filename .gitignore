@@ -1,34 +1,16 @@
-# temp
-.temp
-
-# build output
-dist/
-
-# cache files
-.eslintcache
-
-# generated types
-.astro/
-
-# dependencies
-node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.npm
-
-# environment variables
+node_modules
+dist
+.astro
+.turbo
+.wrangler
+.dev.vars
 .env
-.env.production
-
-# macOS-specific files
+.env.*
+!.env.example
+!.dev.vars.example
+playwright-report
+test-results
+*.log
 .DS_Store
-
-# Local Netlify folder
-.netlify
-
-# Local Vercel folder
-.vercel
+worker-configuration.d.ts
+.emdash

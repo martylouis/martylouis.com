@@ -1,0 +1,51 @@
+{
+	"name": "@repo/ui",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Shared design tokens, Astro layout primitives and Base UI React components. Exported as source, no build step.",
+	"keywords": [
+		"astro-component"
+	],
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		"./styles.css": "./src/styles.css",
+		"./lib/*": "./src/lib/*.ts",
+		"./components/*": "./src/components/*.tsx",
+		"./astro/*": "./src/astro/*.astro"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"test": "bun scripts/check-contrast.ts",
+		"ui:add": "shadcn add"
+	},
+	"dependencies": {
+		"class-variance-authority": "catalog:",
+		"clsx": "catalog:",
+		"lucide-react": "catalog:",
+		"tailwind-merge": "catalog:",
+		"tw-animate-css": "catalog:"
+	},
+	"devDependencies": {
+		"@base-ui/react": "catalog:",
+		"@repo/config": "workspace:*",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"astro": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"shadcn": "catalog:",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"@base-ui/react": "catalog:",
+		"astro": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"tailwindcss": "catalog:"
+	}
+}

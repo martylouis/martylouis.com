@@ -1,0 +1,30 @@
+---
+import EntryIndex from "../../components/EntryIndex.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { getOrdered, routes } from "../../lib/collections.ts";
+
+const { entries, cacheHint } = await getOrdered("services");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const crumbs = [{ label: routes.services.label, path: routes.services.index }];
+---
+
+<Base
+	title={routes.services.label}
+	description="What we do and how we can help."
+	breadcrumbs={crumbs}
+>
+	<PageHeader
+		title={routes.services.label}
+		intro="What we do and how we can help."
+		breadcrumbs={crumbs}
+	/>
+	<EntryIndex
+		items={entries.map((entry) => ({
+			href: routes.services.entry(entry.id),
+			title: entry.data.title,
+			summary: entry.data.summary,
+		}))}
+	/>
+</Base>

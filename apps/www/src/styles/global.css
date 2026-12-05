@@ -1,0 +1,91 @@
+/* Tailwind is imported once, here. @repo/ui/styles.css adds the tokens and scans packages/ui. */
+@import "tailwindcss";
+@import "@repo/ui/styles.css";
+
+@plugin "@tailwindcss/typography";
+
+/*
+ * Forms built in the admin are rendered by @emdash-cms/plugin-forms with its
+ * own .ec-form markup. These rules dress that markup in our tokens so forms
+ * match the rest of the site and keep the same focus ring and target sizes.
+ */
+@layer components {
+	.ec-form {
+		--ec-form-accent: var(--primary);
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.ec-form fieldset {
+		display: grid;
+		gap: 1.25rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.ec-form label,
+	.ec-form legend {
+		display: block;
+		margin-bottom: 0.375rem;
+		font-weight: 500;
+	}
+
+	.ec-form input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+	.ec-form select,
+	.ec-form textarea {
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--input);
+		border-radius: var(--radius-md);
+		background-color: var(--background);
+		color: var(--foreground);
+		font: inherit;
+	}
+
+	.ec-form textarea {
+		min-height: 8rem;
+	}
+
+	.ec-form input[type="checkbox"],
+	.ec-form input[type="radio"] {
+		width: 1.5rem;
+		height: 1.5rem;
+		accent-color: var(--primary);
+	}
+
+	.ec-form [aria-invalid="true"] {
+		border-color: var(--destructive);
+	}
+
+	.ec-form [class*="error"] {
+		color: var(--destructive);
+	}
+
+	.ec-form [class*="help"] {
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
+	}
+
+	.ec-form button {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		padding: 0.5rem 1.25rem;
+		border: 0;
+		border-radius: var(--radius-md);
+		background-color: var(--primary);
+		color: var(--primary-foreground);
+		font: inherit;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.ec-form button[disabled] {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+}
