@@ -1070,6 +1070,7 @@
 				"drafts",
 				"revisions",
 				"preview",
+				"scheduling",
 				"search",
 				"seo"
 			],
@@ -1116,20 +1117,9 @@
 					"label": "Content",
 					"type": "portableText",
 					"searchable": true
-				},
-				{
-					"slug": "launched",
-					"label": "Launched (sets the order on the site, newest first; not shown)",
-					"type": "datetime",
-					"indexed": true
 				}
 			],
-			"dateField": "createdAt",
-			"admin": {
-				"listColumns": [
-					"launched"
-				]
-			}
+			"dateField": "publishedAt"
 		}
 	],
 	"taxonomies": [],
@@ -1303,8 +1293,7 @@
 							"file": "media/evolvclaims.jpg",
 							"alt": "EvolvClaims.com"
 						}
-					},
-					"launched": "2025-12-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1322,8 +1311,7 @@
 							"file": "media/coastalstatesreno.jpg",
 							"alt": "coastalstatesreno.com"
 						}
-					},
-					"launched": "2025-11-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1341,8 +1329,7 @@
 							"file": "media/beachnaround.jpg",
 							"alt": "BeachnAround"
 						}
-					},
-					"launched": "2025-10-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1375,8 +1362,7 @@
 							"file": "media/wattsware.jpg",
 							"alt": "Wattsware.com homepage screenshot"
 						}
-					},
-					"launched": "2025-09-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1409,8 +1395,7 @@
 							"file": "media/manateeair.jpg",
 							"alt": "manateeair.com homepage screenshot"
 						}
-					},
-					"launched": "2025-08-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1443,8 +1428,7 @@
 							"file": "media/redhorsecorp.jpg",
 							"alt": "Red Horse Corporation homepage screenshot"
 						}
-					},
-					"launched": "2025-07-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1477,8 +1461,7 @@
 							"file": "media/gulfrealty30a.jpg",
 							"alt": "gulfrealty30a.com homepage screenshot"
 						}
-					},
-					"launched": "2025-06-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1496,8 +1479,7 @@
 							"file": "media/guardianmobilemarine.jpg",
 							"alt": "guardianmobilemarine.com homepage screenshot"
 						}
-					},
-					"launched": "2025-05-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1515,8 +1497,7 @@
 							"file": "media/chargerenterprises.jpg",
 							"alt": "chargerenterprises.com homepage screenshot"
 						}
-					},
-					"launched": "2025-04-01T00:00:00.000Z"
+					}
 				}
 			},
 			{
@@ -1549,8 +1530,7 @@
 							"file": "media/evanstire.jpg",
 							"alt": "evanstire.com homepage screenshot"
 						}
-					},
-					"launched": "2025-03-01T00:00:00.000Z"
+					}
 				}
 			}
 		]

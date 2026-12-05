@@ -13,13 +13,7 @@ export function getOrdered<T extends "testimonials" | "team" | "faqs">(
 	return getEmDashCollection(collection, { orderBy: { sort_order: "asc" }, limit });
 }
 
-/**
- * Projects, newest "Launched" date first. Projects with no date come first, so
- * a new one is easy to spot until it gets a date. The date is only for order.
- */
-export async function getProjects(limit?: number) {
-	const result = await getEmDashCollection("projects", { orderBy: { launched: "desc" } });
-	const undated = result.entries.filter((entry) => !entry.data.launched);
-	const dated = result.entries.filter((entry) => entry.data.launched);
-	return { ...result, entries: [...undated, ...dated].slice(0, limit) };
+/** Projects, most recently published first. Change a project's published date to move it. */
+export function getProjects(limit?: number) {
+	return getEmDashCollection("projects", { orderBy: { published_at: "desc" }, limit });
 }
