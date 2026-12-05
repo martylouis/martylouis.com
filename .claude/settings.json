@@ -1,0 +1,25 @@
+{
+	"extraKnownMarketplaces": {
+		"cloudflare": {
+			"source": {
+				"source": "github",
+				"repo": "cloudflare/skills"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"cloudflare@cloudflare": true
+	},
+	"skillOverrides": {
+		"agents-sdk": "on",
+		"cloudflare": "on",
+		"cloudflare-email-service": "on",
+		"cloudflare-one": "on",
+		"durable-objects": "on",
+		"sandbox-sdk": "on",
+		"turnstile-spin": "on",
+		"web-perf": "on",
+		"workers-best-practices": "on",
+		"wrangler": "on"
+	}
+}
