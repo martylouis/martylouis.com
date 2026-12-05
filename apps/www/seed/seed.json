@@ -1282,175 +1282,58 @@
 		],
 		"projects": [
 			{
-				"id": "evanstire",
-				"slug": "evanstire",
+				"id": "evolvclaims",
+				"slug": "evolvclaims",
 				"status": "published",
 				"data": {
-					"title": "Evans Tire & Auto",
+					"title": "Evolv Claims",
 					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
-					"url": "https://evanstire.com",
-					"theme": "#464b5c",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "m0",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "m1",
-									"text": "Eddie Valenzuela, Jenny Mendoza, and the Mancuso Media team partnered with Evans Tire & Auto, a chain of tire shops in San Diego, CA, to create a tailored WordPress website. The site featured locations, promotions, services, and custom integrations. We built a custom WordPress site to meet their requirements.",
-									"marks": []
-								}
-							]
-						}
-					],
+					"url": "https://evolvclaims.com",
+					"theme": "#04ade9",
+					"content": [],
 					"sort_order": 1,
 					"featured_image": {
 						"$media": {
-							"file": "media/evanstire.jpg",
-							"alt": "evanstire.com homepage screenshot"
+							"file": "media/evolvclaims.jpg",
+							"alt": "EvolvClaims.com"
 						}
 					}
 				}
 			},
 			{
-				"id": "chargerenterprises",
-				"slug": "chargerenterprises",
+				"id": "coastalstatesreno",
+				"slug": "coastalstatesreno",
 				"status": "published",
 				"data": {
-					"title": "Charger Enterprises",
-					"summary": "",
-					"url": "https://chargerenterprises.com",
-					"theme": "#c0dbe4",
+					"title": "Coastal States Renovations",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://coastalstatesreno.com",
+					"theme": "#9fa8b2",
 					"content": [],
 					"sort_order": 2,
 					"featured_image": {
 						"$media": {
-							"file": "media/chargerenterprises.jpg",
-							"alt": "chargerenterprises.com homepage screenshot"
+							"file": "media/coastalstatesreno.jpg",
+							"alt": "coastalstatesreno.com"
 						}
 					}
 				}
 			},
 			{
-				"id": "guardianmobilemarine",
-				"slug": "guardianmobilemarine",
+				"id": "beachnaround",
+				"slug": "beachnaround",
 				"status": "published",
 				"data": {
-					"title": "Guardian Mobile Marine",
+					"title": "BeachnAround",
 					"summary": "",
 					"url": "",
-					"theme": "#0291fd",
+					"theme": "#e8faee",
 					"content": [],
 					"sort_order": 3,
 					"featured_image": {
 						"$media": {
-							"file": "media/guardianmobilemarine.jpg",
-							"alt": "guardianmobilemarine.com homepage screenshot"
-						}
-					}
-				}
-			},
-			{
-				"id": "gulfrealty30a",
-				"slug": "gulfrealty30a",
-				"status": "published",
-				"data": {
-					"title": "Gulf Realty 30A",
-					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
-					"url": "https://gulfrealty30a.com",
-					"theme": "#e9ecf0",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "m2",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "m3",
-									"text": "Brooks Wade launched Gulf Realty 30A, his real estate brokerage, as the market in Northwest Florida was booming. We designed and built a website, integrated it with his IDX platform, and created a logo, signage, and business collateral to promote the business.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"sort_order": 4,
-					"featured_image": {
-						"$media": {
-							"file": "media/gulfrealty30a.jpg",
-							"alt": "gulfrealty30a.com homepage screenshot"
-						}
-					}
-				}
-			},
-			{
-				"id": "redhorsecorp",
-				"slug": "redhorsecorp",
-				"status": "published",
-				"data": {
-					"title": "Red Horse Corporation",
-					"summary": "We partnered with Redhorse Corp. to revamp their website, giving it a modern and professional look to attract top talent.",
-					"url": "https://redhorsecorp.com",
-					"theme": "#c7c7c5",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "m4",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "m5",
-									"text": "Government contractor Redhorse Corp. needed a new website for their rapidly growing company. We refreshed their site to look more modern and professional, which helped them attract the best job candidates.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"sort_order": 5,
-					"featured_image": {
-						"$media": {
-							"file": "media/redhorsecorp.jpg",
-							"alt": "Red Horse Corporation homepage screenshot"
-						}
-					}
-				}
-			},
-			{
-				"id": "manateeair",
-				"slug": "manateeair",
-				"status": "published",
-				"data": {
-					"title": "Manatee Heating & Air",
-					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
-					"url": "https://manateeair.com",
-					"theme": "#bec9d5",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "m6",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "m7",
-									"text": "Lisa Kelly and her team had been stuck with the same small, static website for years. They desired a revamp and needed a way to collect leads. We collaborated with Lisa to develop a new website with a professional design, easy to update, and custom forms to capture each lead tailored to her customers' needs.",
-									"marks": []
-								}
-							]
-						}
-					],
-					"sort_order": 6,
-					"featured_image": {
-						"$media": {
-							"file": "media/manateeair.jpg",
-							"alt": "manateeair.com homepage screenshot"
+							"file": "media/beachnaround.jpg",
+							"alt": "BeachnAround"
 						}
 					}
 				}
@@ -1480,7 +1363,7 @@
 							]
 						}
 					],
-					"sort_order": 7,
+					"sort_order": 4,
 					"featured_image": {
 						"$media": {
 							"file": "media/wattsware.jpg",
@@ -1490,58 +1373,175 @@
 				}
 			},
 			{
-				"id": "beachnaround",
-				"slug": "beachnaround",
+				"id": "manateeair",
+				"slug": "manateeair",
 				"status": "published",
 				"data": {
-					"title": "BeachnAround",
+					"title": "Manatee Heating & Air",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://manateeair.com",
+					"theme": "#bec9d5",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m7",
+									"text": "Lisa Kelly and her team had been stuck with the same small, static website for years. They desired a revamp and needed a way to collect leads. We collaborated with Lisa to develop a new website with a professional design, easy to update, and custom forms to capture each lead tailored to her customers' needs.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sort_order": 5,
+					"featured_image": {
+						"$media": {
+							"file": "media/manateeair.jpg",
+							"alt": "manateeair.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "redhorsecorp",
+				"slug": "redhorsecorp",
+				"status": "published",
+				"data": {
+					"title": "Red Horse Corporation",
+					"summary": "We partnered with Redhorse Corp. to revamp their website, giving it a modern and professional look to attract top talent.",
+					"url": "https://redhorsecorp.com",
+					"theme": "#c7c7c5",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m5",
+									"text": "Government contractor Redhorse Corp. needed a new website for their rapidly growing company. We refreshed their site to look more modern and professional, which helped them attract the best job candidates.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sort_order": 6,
+					"featured_image": {
+						"$media": {
+							"file": "media/redhorsecorp.jpg",
+							"alt": "Red Horse Corporation homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "gulfrealty30a",
+				"slug": "gulfrealty30a",
+				"status": "published",
+				"data": {
+					"title": "Gulf Realty 30A",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://gulfrealty30a.com",
+					"theme": "#e9ecf0",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m3",
+									"text": "Brooks Wade launched Gulf Realty 30A, his real estate brokerage, as the market in Northwest Florida was booming. We designed and built a website, integrated it with his IDX platform, and created a logo, signage, and business collateral to promote the business.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sort_order": 7,
+					"featured_image": {
+						"$media": {
+							"file": "media/gulfrealty30a.jpg",
+							"alt": "gulfrealty30a.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "guardianmobilemarine",
+				"slug": "guardianmobilemarine",
+				"status": "published",
+				"data": {
+					"title": "Guardian Mobile Marine",
 					"summary": "",
 					"url": "",
-					"theme": "#e8faee",
+					"theme": "#0291fd",
 					"content": [],
 					"sort_order": 8,
 					"featured_image": {
 						"$media": {
-							"file": "media/beachnaround.jpg",
-							"alt": "BeachnAround"
+							"file": "media/guardianmobilemarine.jpg",
+							"alt": "guardianmobilemarine.com homepage screenshot"
 						}
 					}
 				}
 			},
 			{
-				"id": "coastalstatesreno",
-				"slug": "coastalstatesreno",
+				"id": "chargerenterprises",
+				"slug": "chargerenterprises",
 				"status": "published",
 				"data": {
-					"title": "Coastal States Renovations",
-					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
-					"url": "https://coastalstatesreno.com",
-					"theme": "#9fa8b2",
+					"title": "Charger Enterprises",
+					"summary": "",
+					"url": "https://chargerenterprises.com",
+					"theme": "#c0dbe4",
 					"content": [],
 					"sort_order": 9,
 					"featured_image": {
 						"$media": {
-							"file": "media/coastalstatesreno.jpg",
-							"alt": "coastalstatesreno.com"
+							"file": "media/chargerenterprises.jpg",
+							"alt": "chargerenterprises.com homepage screenshot"
 						}
 					}
 				}
 			},
 			{
-				"id": "evolvclaims",
-				"slug": "evolvclaims",
+				"id": "evanstire",
+				"slug": "evanstire",
 				"status": "published",
 				"data": {
-					"title": "Evolv Claims",
+					"title": "Evans Tire & Auto",
 					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
-					"url": "https://evolvclaims.com",
-					"theme": "#04ade9",
-					"content": [],
+					"url": "https://evanstire.com",
+					"theme": "#464b5c",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m1",
+									"text": "Eddie Valenzuela, Jenny Mendoza, and the Mancuso Media team partnered with Evans Tire & Auto, a chain of tire shops in San Diego, CA, to create a tailored WordPress website. The site featured locations, promotions, services, and custom integrations. We built a custom WordPress site to meet their requirements.",
+									"marks": []
+								}
+							]
+						}
+					],
 					"sort_order": 10,
 					"featured_image": {
 						"$media": {
-							"file": "media/evolvclaims.jpg",
-							"alt": "EvolvClaims.com"
+							"file": "media/evanstire.jpg",
+							"alt": "evanstire.com homepage screenshot"
 						}
 					}
 				}
