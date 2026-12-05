@@ -20,7 +20,7 @@
 	],
 	// Transactional email. Onboard the sender domain under Email Service in the
 	// Cloudflare dashboard, set `email.from` in site.config.ts, then uncomment:
-	// "send_email": [{ "name": "EMAIL" }],
+	"send_email": [{ "name": "EMAIL" }],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
 		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],

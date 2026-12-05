@@ -35,9 +35,9 @@ export const site = {
 	 * wrangler.jsonc is uncommented.
 	 */
 	email: {
-		from: "",
-		fromName: "",
-		replyTo: "",
+		from: "noreply@martylouis.com",
+		fromName: "martylouis.com",
+		replyTo: "marty@martylouis.com",
 	},
 } as const;
 
