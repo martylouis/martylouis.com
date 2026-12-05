@@ -10,6 +10,39 @@ permissions:
   contents: read
 
 jobs:
+  # Decides if the built-site checks are needed. They are skipped only when
+  # every changed file is documentation. Any other file runs them, so a new
+  # kind of file fails safe. To force them, add the full-checks label to the
+  # pull request, or start this workflow with the "Run workflow" button.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FULL: ${{ contains(github.event.pull_request.labels.*.name, 'full-checks') }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$FULL" = "true" ] || [ -z "$BASE" ] \
+            || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE" HEAD)
+          echo "Changed files:"; echo "$files"
+          if echo "$files" | grep -qvE '(\.md$|^docs/|^LICENSE$|^\.claude/)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+            echo "Only docs changed: accessibility and SEO checks skipped. Add the full-checks label to run them." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   check:
     name: Format, lint, typecheck
     runs-on: ubuntu-latest
@@ -30,6 +63,8 @@ jobs:
 
   verify:
     name: Accessibility and SEO on the built site
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

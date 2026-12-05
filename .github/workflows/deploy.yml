@@ -19,7 +19,8 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened]
+    # labeled lets the full-checks label start a run on its own.
+    types: [opened, synchronize, reopened, labeled]
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -30,6 +31,9 @@ permissions:
 
 jobs:
   checks:
+    # Other labels do not start a run. The deploy jobs need this job, so they
+    # skip with it.
+    if: github.event.action != 'labeled' || github.event.label.name == 'full-checks'
     uses: ./.github/workflows/ci.yml
 
   # A job-level `if` cannot read secrets, so this job reads them and reports
