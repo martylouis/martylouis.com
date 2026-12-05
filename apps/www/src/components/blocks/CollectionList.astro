@@ -3,7 +3,7 @@ import Section from "@repo/ui/astro/Section";
 import { sanitizeHref } from "emdash";
 import { ArrowRight } from "lucide-react";
 
-import { getOrdered } from "../../lib/collections.ts";
+import { getOrdered, getProjects } from "../../lib/collections.ts";
 import { faqPage } from "../../lib/jsonld.ts";
 import Avatar from "../Avatar.astro";
 import FaqList from "../FaqList.astro";
@@ -29,7 +29,7 @@ const link =
 		? { label: value.link_label, url: sanitizeHref(value.link_url) }
 		: undefined;
 
-const projects = source === "projects" ? await getOrdered("projects", limit) : null;
+const projects = source === "projects" ? await getProjects(limit) : null;
 const testimonials = source === "testimonials" ? await getOrdered("testimonials", limit) : null;
 const team = source === "team" ? await getOrdered("team", limit) : null;
 const faqs = source === "faqs" ? await getOrdered("faqs", limit) : null;

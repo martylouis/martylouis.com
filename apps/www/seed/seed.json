@@ -1118,9 +1118,10 @@
 					"searchable": true
 				},
 				{
-					"slug": "sort_order",
-					"label": "Order",
-					"type": "integer"
+					"slug": "launched",
+					"label": "Launched (sets the order on the site, newest first; not shown)",
+					"type": "datetime",
+					"indexed": true
 				}
 			]
 		}
@@ -1291,13 +1292,13 @@
 					"url": "https://evolvclaims.com",
 					"theme": "#04ade9",
 					"content": [],
-					"sort_order": 1,
 					"featured_image": {
 						"$media": {
 							"file": "media/evolvclaims.jpg",
 							"alt": "EvolvClaims.com"
 						}
-					}
+					},
+					"launched": "2025-12-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1310,13 +1311,13 @@
 					"url": "https://coastalstatesreno.com",
 					"theme": "#9fa8b2",
 					"content": [],
-					"sort_order": 2,
 					"featured_image": {
 						"$media": {
 							"file": "media/coastalstatesreno.jpg",
 							"alt": "coastalstatesreno.com"
 						}
-					}
+					},
+					"launched": "2025-11-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1329,13 +1330,13 @@
 					"url": "",
 					"theme": "#e8faee",
 					"content": [],
-					"sort_order": 3,
 					"featured_image": {
 						"$media": {
 							"file": "media/beachnaround.jpg",
 							"alt": "BeachnAround"
 						}
-					}
+					},
+					"launched": "2025-10-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1363,13 +1364,13 @@
 							]
 						}
 					],
-					"sort_order": 4,
 					"featured_image": {
 						"$media": {
 							"file": "media/wattsware.jpg",
 							"alt": "Wattsware.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-09-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1397,13 +1398,13 @@
 							]
 						}
 					],
-					"sort_order": 5,
 					"featured_image": {
 						"$media": {
 							"file": "media/manateeair.jpg",
 							"alt": "manateeair.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-08-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1431,13 +1432,13 @@
 							]
 						}
 					],
-					"sort_order": 6,
 					"featured_image": {
 						"$media": {
 							"file": "media/redhorsecorp.jpg",
 							"alt": "Red Horse Corporation homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-07-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1465,13 +1466,13 @@
 							]
 						}
 					],
-					"sort_order": 7,
 					"featured_image": {
 						"$media": {
 							"file": "media/gulfrealty30a.jpg",
 							"alt": "gulfrealty30a.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-06-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1484,13 +1485,13 @@
 					"url": "",
 					"theme": "#0291fd",
 					"content": [],
-					"sort_order": 8,
 					"featured_image": {
 						"$media": {
 							"file": "media/guardianmobilemarine.jpg",
 							"alt": "guardianmobilemarine.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-05-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1503,13 +1504,13 @@
 					"url": "https://chargerenterprises.com",
 					"theme": "#c0dbe4",
 					"content": [],
-					"sort_order": 9,
 					"featured_image": {
 						"$media": {
 							"file": "media/chargerenterprises.jpg",
 							"alt": "chargerenterprises.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-04-01T00:00:00.000Z"
 				}
 			},
 			{
@@ -1537,13 +1538,13 @@
 							]
 						}
 					],
-					"sort_order": 10,
 					"featured_image": {
 						"$media": {
 							"file": "media/evanstire.jpg",
 							"alt": "evanstire.com homepage screenshot"
 						}
-					}
+					},
+					"launched": "2025-03-01T00:00:00.000Z"
 				}
 			}
 		]
