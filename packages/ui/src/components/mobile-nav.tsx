@@ -1,5 +1,6 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
+import type { KeyboardEvent } from "react";
 
 import { buttonVariants } from "../lib/button-variants.ts";
 import { isCurrent, relFor, type NavItem } from "../lib/nav.ts";
@@ -17,10 +18,31 @@ export interface MobileNavProps {
 
 const NO_ACTIONS: NavItem[] = [];
 
+const TABBABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Keeps Tab inside the open menu. Base UI's end focus guard sends focus to
+ * <body> after the last item, and from there it reaches the page behind.
+ */
+function wrapTab(event: KeyboardEvent<HTMLDivElement>) {
+	if (event.key !== "Tab") return;
+	const items = [...event.currentTarget.querySelectorAll<HTMLElement>(TABBABLE)];
+	const first = items[0];
+	const last = items.at(-1);
+	if (!first || !last) return;
+	if (event.shiftKey && document.activeElement === first) {
+		event.preventDefault();
+		last.focus();
+	} else if (!event.shiftKey && document.activeElement === last) {
+		event.preventDefault();
+		first.focus();
+	}
+}
+
 /**
  * Small-screen navigation. Base UI's Dialog gives us the focus trap, Escape to
- * close, focus return to the trigger and scroll lock, so there is no custom
- * keyboard handling to get wrong.
+ * close, focus return to the trigger and scroll lock. The one addition is
+ * wrapTab, which closes a gap in its focus trap.
  */
 export function MobileNav({
 	items,
@@ -40,7 +62,10 @@ export function MobileNav({
 			</BaseDialog.Trigger>
 			<BaseDialog.Portal>
 				<BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/60 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-				<BaseDialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-[min(22rem,100%)] flex-col gap-2 overflow-y-auto border-l bg-background p-4 text-foreground shadow-xl transition-transform duration-200 data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full">
+				<BaseDialog.Popup
+					onKeyDown={wrapTab}
+					className="fixed inset-y-0 right-0 z-50 flex w-[min(22rem,100%)] flex-col gap-2 overflow-y-auto border-l bg-background p-4 text-foreground shadow-xl transition-transform duration-200 data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
+				>
 					<div className="flex items-center justify-between">
 						<BaseDialog.Title className="text-lg font-semibold">{label}</BaseDialog.Title>
 						<BaseDialog.Close
