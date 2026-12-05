@@ -20,7 +20,7 @@ Tooling is Bun workspaces and Turborepo. Dependency versions live in one place, 
 ## Requirements
 
 - Bun 1.4 or newer, for installs and running scripts
-- Node 22.23.4 or newer, below 23 (`.nvmrc`). Astro and Wrangler run under Node, because Wrangler is not reliable on the Bun runtime yet.
+- Node, current LTS. Astro and Wrangler run under Node, because Wrangler is not reliable on the Bun runtime yet.
 
 ## Start a client site
 

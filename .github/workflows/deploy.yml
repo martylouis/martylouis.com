@@ -43,7 +43,7 @@ jobs:
           bun-version-file: package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version: lts/*
       - run: bun install --frozen-lockfile
       # Builds and deploys only the sites this push changed, including sites
       # affected by a change in packages/ui or packages/config. Each site is its
@@ -67,7 +67,7 @@ jobs:
           bun-version-file: package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version: lts/*
       - run: bun install --frozen-lockfile
       - run: bunx turbo run deploy:preview --filter="...[origin/${{ github.base_ref }}]" -- --preview-alias pr-${{ github.event.pull_request.number }}
         env:
