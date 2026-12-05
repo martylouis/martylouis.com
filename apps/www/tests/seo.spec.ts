@@ -1,3 +1,5 @@
+import { lookup } from "node:dns/promises";
+
 import { expect, test } from "@playwright/test";
 
 import { routes, siteOrigin } from "./routes.ts";
@@ -170,10 +172,16 @@ test.describe("URL hygiene", () => {
 });
 
 test.describe("non-production hostnames", () => {
-	// 127.0.0.1 reaches the same local server under a hostname that is not the
-	// canonical one, which is exactly what a workers.dev preview URL looks like.
+	// The loopback IP reaches the same local server under a hostname that is not
+	// the canonical one, which is exactly what a workers.dev preview URL looks
+	// like. The preview server listens only on the address `localhost` resolves
+	// to (often ::1), and ignores --host, so look that address up.
 	test.skip(!siteOrigin.includes("localhost"), "only meaningful against the local build");
-	const previewOrigin = siteOrigin.replace("localhost", "127.0.0.1");
+	let previewOrigin = "";
+	test.beforeAll(async () => {
+		const { address, family } = await lookup("localhost");
+		previewOrigin = siteOrigin.replace("localhost", family === 6 ? `[${address}]` : address);
+	});
 
 	test("pages are served with X-Robots-Tag: noindex", async ({ request }) => {
 		const response = await request.get(`${previewOrigin}/`);

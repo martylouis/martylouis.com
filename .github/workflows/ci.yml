@@ -10,43 +10,77 @@ permissions:
   contents: read
 
 jobs:
+  # Decides if the built-site checks are needed. They are skipped only when
+  # every changed file is documentation. Any other file runs them, so a new
+  # kind of file fails safe. To force them, add the full-checks label to the
+  # pull request, or start this workflow with the "Run workflow" button.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FULL: ${{ contains(github.event.pull_request.labels.*.name, 'full-checks') }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$FULL" = "true" ] || [ -z "$BASE" ] \
+            || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE" HEAD)
+          echo "Changed files:"; echo "$files"
+          if echo "$files" | grep -qvE '(\.md$|^docs/|^LICENSE$|^\.claude/)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+            echo "Only docs changed: accessibility and SEO checks skipped. Add the full-checks label to run them." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   check:
     name: Format, lint, typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: lts/*
       - run: bun install --frozen-lockfile
       - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - name: Color contrast tokens
-        run: bun run --cwd packages/ui test
 
   verify:
     name: Accessibility and SEO on the built site
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version: lts/*
       - run: bun install --frozen-lockfile
       - name: Install Chromium
         run: bunx playwright install --with-deps chromium
-      # For every site in apps/: seeds a local D1 database, builds for production,
-      # then runs axe and the SEO checks against the build. Serious or critical
-      # WCAG 2.2 AA violations fail the job.
+      # Runs every package's test script: the color contrast check on the
+      # packages/ui tokens, then, for every site in apps/, seeds a local D1
+      # database, builds for production and runs axe and the SEO checks against
+      # the build. Serious or critical WCAG 2.2 AA violations fail the job.
       - run: bun run verify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
