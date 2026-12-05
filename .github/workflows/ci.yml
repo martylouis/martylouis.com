@@ -58,8 +58,6 @@ jobs:
       - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - name: Color contrast tokens
-        run: bun run --cwd packages/ui test
 
   verify:
     name: Accessibility and SEO on the built site
@@ -77,9 +75,10 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Install Chromium
         run: bunx playwright install --with-deps chromium
-      # For every site in apps/: seeds a local D1 database, builds for production,
-      # then runs axe and the SEO checks against the build. Serious or critical
-      # WCAG 2.2 AA violations fail the job.
+      # Runs every package's test script: the color contrast check on the
+      # packages/ui tokens, then, for every site in apps/, seeds a local D1
+      # database, builds for production and runs axe and the SEO checks against
+      # the build. Serious or critical WCAG 2.2 AA violations fail the job.
       - run: bun run verify
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
