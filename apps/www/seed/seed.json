@@ -1123,7 +1123,8 @@
 					"type": "datetime",
 					"indexed": true
 				}
-			]
+			],
+			"dateField": "launched"
 		}
 	],
 	"taxonomies": [],
