@@ -10,14 +10,14 @@ export const site = {
 	 * Used for this site's Worker, D1 database and R2 bucket names. Lowercase,
 	 * hyphens only. Each site has its own, so each has its own CMS and admin.
 	 */
-	slug: "client-www",
+	slug: "martylouis-www",
 
 	/**
 	 * The live origin, with no trailing slash. Canonical URLs point here, and any
 	 * other hostname (workers.dev previews, staging, localhost) is served with
 	 * noindex so it never ends up in search results.
 	 */
-	url: "https://www.example.com",
+	url: "https://martylouis.com",
 
 	/**
 	 * Local port for `dev`, `preview` and the tests. Every site in the repo needs
@@ -27,9 +27,6 @@ export const site = {
 
 	/** BCP 47 language tag for <html lang> and the RSS feed. */
 	lang: "en",
-
-	/** Collection whose posts go in /rss.xml. */
-	feedCollection: "posts",
 
 	/**
 	 * Transactional email through Cloudflare Email Sending: form notifications,

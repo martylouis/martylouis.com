@@ -44,7 +44,11 @@ const linkClass =
 				<ul class="flex flex-wrap gap-x-4">
 					{social.map((item) => (
 						<li>
-							<a href={item.url} rel="me noopener noreferrer" class={linkClass}>
+							<a
+								href={item.url}
+								rel="me noopener noreferrer"
+								class={`${linkClass} min-w-6 justify-center`}
+							>
 								{item.label}
 							</a>
 						</li>

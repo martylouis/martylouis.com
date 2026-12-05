@@ -1,7 +1,7 @@
 {
 	"$schema": "../../node_modules/wrangler/config-schema.json",
 	// `bun run init:client` and `bun run new:site` set the Worker, database and bucket names.
-	"name": "client-www",
+	"name": "martylouis-www",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
@@ -9,13 +9,13 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "client-www",
+			"database_name": "martylouis-www",
 		},
 	],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
-			"bucket_name": "client-www-media",
+			"bucket_name": "martylouis-www-media",
 		},
 	],
 	// Transactional email. Onboard the sender domain under Email Service in the

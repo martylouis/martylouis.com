@@ -6,12 +6,26 @@ import { sanitizeHref } from "emdash";
 import { Image } from "emdash/ui";
 import { ArrowRight } from "lucide-react";
 
+import { CalPopup } from "../cal-popup.tsx";
+import { TextEffect } from "../text-effect.tsx";
 import type { BlockProps } from "./types.ts";
 
 type Props = BlockProps<"marketing_hero">;
 
 const { value } = Astro.props;
-const { anchor_id, eyebrow, headline, subheadline, image, image_caption, centered } = value;
+const {
+	anchor_id,
+	eyebrow,
+	headline,
+	subheadline,
+	image,
+	image_caption,
+	centered,
+	animate_headline,
+} = value;
+
+/** A primary button link of "#book" opens the Cal.com booking popup. */
+const BOOKING_URL = "#book";
 
 const eyebrowUrl = value.eyebrow_url ? sanitizeHref(value.eyebrow_url) : undefined;
 const primary =
@@ -36,14 +50,31 @@ const eyebrowClass =
 		) : (
 			eyebrow && <p class={eyebrowClass}>{eyebrow}</p>
 		)}
-		<h1
-			class={cn(
-				"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
-				centered && "mx-auto",
-			)}
-		>
-			{headline}
-		</h1>
+		{animate_headline ? (
+			<TextEffect
+				client:load
+				as="h1"
+				preset="fade-in-blur"
+				per="word"
+				speedReveal={1.1}
+				speedSegment={0.75}
+				delay={0.25}
+				className={cn(
+					"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
+					centered && "mx-auto",
+				)}
+				text={headline}
+			/>
+		) : (
+			<h1
+				class={cn(
+					"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
+					centered && "mx-auto",
+				)}
+			>
+				{headline}
+			</h1>
+		)}
 		{subheadline && (
 			<p
 				class={cn("mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl", centered && "mx-auto")}
@@ -53,7 +84,10 @@ const eyebrowClass =
 		)}
 		{(primary || secondary) && (
 			<div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
-				{primary && (
+				{primary && value.primary_cta_url === BOOKING_URL && (
+					<CalPopup client:load>{primary.label}</CalPopup>
+				)}
+				{primary && value.primary_cta_url !== BOOKING_URL && (
 					<ButtonLink href={primary.url} size="lg">
 						{primary.label}
 						<ArrowRight aria-hidden="true" />

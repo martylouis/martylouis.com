@@ -21,6 +21,7 @@ export interface PageContentMarketingHeroV1Block {
   "eyebrow_url"?: string | null;
   "centered"?: boolean | null;
   "anchor_id"?: string | null;
+  "animate_headline"?: boolean | null;
 }
 
 export type PageContentMarketingHeroBlock = PageContentMarketingHeroV1Block;
@@ -159,7 +160,7 @@ export interface PageContentCollectionListV1Block {
   _key: string;
   "headline"?: string | null;
   "subheadline"?: string | null;
-  "source": "services" | "case_studies" | "testimonials" | "team" | "faqs" | "posts";
+  "source": "projects" | "testimonials" | "team" | "faqs";
   "limit"?: number | null;
   "link_label"?: string | null;
   "link_url"?: string | null;
@@ -196,49 +197,17 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface Post {
+export interface Project {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  excerpt?: string;
-  content?: PortableTextBlock[];
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface Service {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  summary: string;
+  summary?: string;
+  url?: string;
+  theme?: string;
   featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   content?: PortableTextBlock[];
   sort_order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  byline?: BylineSummary | null;
-  bylines?: ContentBylineCredit[];
-  terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface CaseStudy {
-  id: string;
-  slug: string | null;
-  status: string;
-  title: string;
-  client?: string;
-  summary: string;
-  outcome?: string;
-  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  content?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -300,9 +269,7 @@ export interface Faq {
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
-    posts: Post;
-    services: Service;
-    case_studies: CaseStudy;
+    projects: Project;
     testimonials: Testimonial;
     team: Team;
     faqs: Faq;

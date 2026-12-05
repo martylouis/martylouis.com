@@ -21,8 +21,8 @@
 	"dependencies": {
 		"@astrojs/cloudflare": "catalog:",
 		"@astrojs/react": "catalog:",
-		"@astrojs/rss": "catalog:",
 		"@base-ui/react": "catalog:",
+		"@calcom/embed-react": "catalog:",
 		"@emdash-cms/cloudflare": "catalog:",
 		"@emdash-cms/plugin-forms": "catalog:",
 		"@repo/ui": "workspace:*",
@@ -31,6 +31,7 @@
 		"astro": "catalog:",
 		"emdash": "catalog:",
 		"lucide-react": "catalog:",
+		"motion": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"tailwindcss": "catalog:"

@@ -44,11 +44,9 @@ function newest(entries: Dated[]): Date | null {
 }
 
 export const GET: APIRoute = async () => {
-	const [pages, posts, services, caseStudies] = await Promise.all([
+	const [pages, projects] = await Promise.all([
 		getEmDashCollection("pages", { limit: MAX_PER_COLLECTION }),
-		getEmDashCollection("posts", { limit: MAX_PER_COLLECTION, orderBy: { published_at: "desc" } }),
-		getEmDashCollection("services", { limit: MAX_PER_COLLECTION }),
-		getEmDashCollection("case_studies", { limit: MAX_PER_COLLECTION }),
+		getEmDashCollection("projects", { limit: MAX_PER_COLLECTION }),
 	]);
 
 	const urls: SitemapUrl[] = [
@@ -56,19 +54,9 @@ export const GET: APIRoute = async () => {
 			loc: canonicalUrl(entry.id === "home" ? "/" : `/${entry.id}/`),
 			lastmod: entry.data.updatedAt,
 		})),
-		{ loc: canonicalUrl(routes.posts.index), lastmod: newest(posts.entries) },
-		...indexable(posts.entries).map((entry) => ({
-			loc: canonicalUrl(routes.posts.entry(entry.id)),
-			lastmod: entry.data.updatedAt,
-		})),
-		{ loc: canonicalUrl(routes.services.index), lastmod: newest(services.entries) },
-		...indexable(services.entries).map((entry) => ({
-			loc: canonicalUrl(routes.services.entry(entry.id)),
-			lastmod: entry.data.updatedAt,
-		})),
-		{ loc: canonicalUrl(routes.case_studies.index), lastmod: newest(caseStudies.entries) },
-		...indexable(caseStudies.entries).map((entry) => ({
-			loc: canonicalUrl(routes.case_studies.entry(entry.id)),
+		{ loc: canonicalUrl(routes.projects.index), lastmod: newest(projects.entries) },
+		...indexable(projects.entries).map((entry) => ({
+			loc: canonicalUrl(routes.projects.entry(entry.id)),
 			lastmod: entry.data.updatedAt,
 		})),
 	];

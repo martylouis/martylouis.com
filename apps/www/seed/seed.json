@@ -2,14 +2,19 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Client site template",
-		"description": "Pages built from blocks, a blog, services, case studies, testimonials, team and FAQs."
+		"name": "martylouis.com",
+		"description": "Marty Thierry's site: pages built from blocks and a list of projects."
 	},
 	"settings": {
-		"title": "Client Site",
-		"tagline": "A short line that says what the business does.",
+		"title": "Marty Thierry",
+		"tagline": "Professional Web Design Without the Agency Overhead",
 		"seo": {
 			"titleSeparator": "|"
+		},
+		"social": {
+			"github": "martylouis",
+			"twitter": "martylouis",
+			"linkedin": "https://www.linkedin.com/in/martylouis/"
 		}
 	},
 	"blockTypes": [
@@ -97,6 +102,11 @@
 							"validation": {
 								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
 							}
+						},
+						{
+							"slug": "animate_headline",
+							"label": "Animate the headline",
+							"type": "boolean"
 						}
 					]
 				}
@@ -693,7 +703,14 @@
 										"label": "Icon",
 										"type": "select",
 										"required": true,
-										"options": ["email", "support", "sales", "phone", "chat", "location"]
+										"options": [
+											"email",
+											"support",
+											"sales",
+											"phone",
+											"chat",
+											"location"
+										]
 									},
 									{
 										"slug": "title",
@@ -794,7 +811,12 @@
 							"type": "select",
 							"required": true,
 							"validation": {
-								"options": ["services", "case_studies", "testimonials", "team", "faqs", "posts"]
+								"options": [
+									"projects",
+									"testimonials",
+									"team",
+									"faqs"
+								]
 							}
 						},
 						{
@@ -878,7 +900,13 @@
 			"labelSingular": "Page",
 			"urlPattern": "/{slug}/",
 			"sortOrder": 1,
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
 				{
 					"slug": "title",
@@ -913,134 +941,15 @@
 			]
 		},
 		{
-			"slug": "posts",
-			"label": "Posts",
-			"labelSingular": "Post",
-			"urlPattern": "/blog/{slug}/",
-			"sortOrder": 2,
-			"supports": ["drafts", "revisions", "preview", "scheduling", "search", "seo"],
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "featured_image",
-					"label": "Featured image",
-					"type": "image"
-				},
-				{
-					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text",
-					"searchable": true
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText",
-					"searchable": true
-				}
-			]
-		},
-		{
-			"slug": "services",
-			"label": "Services",
-			"labelSingular": "Service",
-			"urlPattern": "/services/{slug}/",
-			"sortOrder": 3,
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "summary",
-					"label": "Summary (shown on cards and in search results)",
-					"type": "text",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "featured_image",
-					"label": "Featured image",
-					"type": "image"
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText",
-					"searchable": true
-				},
-				{
-					"slug": "sort_order",
-					"label": "Order (lower numbers show first)",
-					"type": "integer",
-					"defaultValue": 0,
-					"indexed": true
-				}
-			]
-		},
-		{
-			"slug": "case_studies",
-			"label": "Case studies",
-			"labelSingular": "Case study",
-			"urlPattern": "/work/{slug}/",
-			"sortOrder": 4,
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "client",
-					"label": "Client",
-					"type": "string"
-				},
-				{
-					"slug": "summary",
-					"label": "Summary (shown on cards and in search results)",
-					"type": "text",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "outcome",
-					"label": "Headline result, for example 40% more enquiries",
-					"type": "string"
-				},
-				{
-					"slug": "featured_image",
-					"label": "Featured image",
-					"type": "image"
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText",
-					"searchable": true
-				}
-			]
-		},
-		{
 			"slug": "testimonials",
 			"label": "Testimonials",
 			"labelSingular": "Testimonial",
 			"routable": false,
 			"sortOrder": 5,
 			"titleField": "author",
-			"supports": ["drafts"],
+			"supports": [
+				"drafts"
+			],
 			"fields": [
 				{
 					"slug": "author",
@@ -1085,7 +994,9 @@
 			"routable": false,
 			"sortOrder": 6,
 			"titleField": "name",
-			"supports": ["drafts"],
+			"supports": [
+				"drafts"
+			],
 			"fields": [
 				{
 					"slug": "name",
@@ -1124,7 +1035,9 @@
 			"routable": false,
 			"sortOrder": 7,
 			"titleField": "question",
-			"supports": ["drafts"],
+			"supports": [
+				"drafts"
+			],
 			"fields": [
 				{
 					"slug": "question",
@@ -1146,44 +1059,73 @@
 					"indexed": true
 				}
 			]
-		}
-	],
-	"taxonomies": [
-		{
-			"name": "category",
-			"label": "Categories",
-			"labelSingular": "Category",
-			"hierarchical": true,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "news",
-					"label": "News"
-				},
-				{
-					"slug": "guides",
-					"label": "Guides"
-				}
-			]
 		},
 		{
-			"name": "tag",
-			"label": "Tags",
-			"labelSingular": "Tag",
-			"hierarchical": false,
-			"collections": ["posts"],
-			"terms": [
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"urlPattern": "/work/{slug}/",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
 				{
-					"slug": "announcements",
-					"label": "Announcements"
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true,
+					"validation": {
+						"maxLength": 70
+					}
 				},
 				{
-					"slug": "wordpress",
-					"label": "WordPress"
+					"slug": "summary",
+					"label": "Summary (shown on cards and in search results)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "url",
+					"label": "Live site link",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|https?://.+)$"
+					}
+				},
+				{
+					"slug": "theme",
+					"label": "Card background color, for example #464b5c",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|#[0-9a-fA-F]{6})$"
+					}
+				},
+				{
+					"slug": "featured_image",
+					"label": "Screenshot",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order",
+					"type": "integer"
 				}
 			]
 		}
 	],
+	"taxonomies": [],
 	"menus": [
 		{
 			"name": "primary",
@@ -1191,11 +1133,6 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Services",
-					"url": "/services/"
-				},
-				{
-					"type": "custom",
 					"label": "Work",
 					"url": "/work/"
 				},
@@ -1203,69 +1140,6 @@
 					"type": "custom",
 					"label": "About",
 					"url": "/about/"
-				},
-				{
-					"type": "custom",
-					"label": "Blog",
-					"url": "/blog/"
-				},
-				{
-					"type": "custom",
-					"label": "Contact",
-					"url": "/contact/"
-				},
-				{
-					"type": "custom",
-					"label": "Get a quote",
-					"url": "/contact/",
-					"cssClasses": "button"
-				}
-			]
-		},
-		{
-			"name": "footer_company",
-			"label": "Company",
-			"items": [
-				{
-					"type": "custom",
-					"label": "About",
-					"url": "/about/"
-				},
-				{
-					"type": "custom",
-					"label": "Work",
-					"url": "/work/"
-				},
-				{
-					"type": "custom",
-					"label": "Blog",
-					"url": "/blog/"
-				},
-				{
-					"type": "custom",
-					"label": "Contact",
-					"url": "/contact/"
-				}
-			]
-		},
-		{
-			"name": "footer_services",
-			"label": "Services",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Consulting",
-					"url": "/services/consulting/"
-				},
-				{
-					"type": "custom",
-					"label": "Design",
-					"url": "/services/design/"
-				},
-				{
-					"type": "custom",
-					"label": "Support",
-					"url": "/services/support/"
 				}
 			]
 		},
@@ -1277,41 +1151,11 @@
 					"type": "custom",
 					"label": "Privacy policy",
 					"url": "/privacy/"
-				},
-				{
-					"type": "custom",
-					"label": "RSS feed",
-					"url": "/rss.xml"
 				}
 			]
 		}
 	],
-	"redirects": [
-		{
-			"source": "/feed",
-			"destination": "/rss.xml",
-			"type": 301,
-			"groupName": "WordPress"
-		},
-		{
-			"source": "/category/[slug]",
-			"destination": "/blog/category/[slug]/",
-			"type": 301,
-			"groupName": "WordPress"
-		},
-		{
-			"source": "/tag/[slug]",
-			"destination": "/blog/tag/[slug]/",
-			"type": 301,
-			"groupName": "WordPress"
-		},
-		{
-			"source": "/author/[...rest]",
-			"destination": "/about/",
-			"type": 301,
-			"groupName": "WordPress"
-		}
-	],
+	"redirects": [],
 	"content": {
 		"pages": [
 			{
@@ -1324,110 +1168,23 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "k1",
-							"eyebrow": "Template content",
-							"headline": "A fast, accessible website your team can edit.",
-							"subheadline": "This is the starter home page. Every section here is a block you can edit, reorder or remove in the admin.",
-							"primary_cta_label": "Get in touch",
-							"primary_cta_url": "/contact/",
-							"secondary_cta_label": "See our services",
-							"secondary_cta_url": "/services/",
-							"centered": true
-						},
-						{
-							"_type": "marketing_features",
-							"_version": 1,
-							"_key": "k2",
-							"anchor_id": "why",
-							"eyebrow": "Why it works",
-							"headline": "Built for the people who run the site.",
-							"subheadline": "No plugins to patch and no page builder to fight.",
-							"features": [
-								{
-									"icon": "zap",
-									"title": "Fast everywhere",
-									"description": "Pages are served from Cloudflare's edge, close to every visitor."
-								},
-								{
-									"icon": "users",
-									"title": "Usable by everyone",
-									"description": "Keyboard support, visible focus and readable contrast are part of the design system."
-								},
-								{
-									"icon": "trend",
-									"title": "Ready for search",
-									"description": "Titles, canonical URLs, structured data, a sitemap and redirects are handled for you."
-								}
-							]
+							"_key": "m10",
+							"centered": true,
+							"animate_headline": true,
+							"headline": "Professional Web Design Without the Agency Overhead",
+							"subheadline": "Direct designer access, faster turnaround times, and predictable pricing to keep your projects moving.",
+							"primary_cta_label": "Book a Discovery Call",
+							"primary_cta_url": "#book"
 						},
 						{
 							"_type": "collection_list",
 							"_version": 1,
-							"_key": "k3",
-							"anchor_id": "services",
-							"headline": "Services",
-							"subheadline": "Edit these under Services in the admin.",
-							"source": "services",
-							"limit": 3,
-							"link_label": "All services",
-							"link_url": "/services/"
-						},
-						{
-							"_type": "marketing_stats",
-							"_version": 1,
-							"_key": "k4",
-							"headline": "Numbers worth showing.",
-							"stats": [
-								{
-									"value": "12",
-									"label": "Years in business"
-								},
-								{
-									"value": "340",
-									"label": "Projects delivered"
-								},
-								{
-									"value": "98%",
-									"label": "Clients who return"
-								}
-							]
-						},
-						{
-							"_type": "collection_list",
-							"_version": 1,
-							"_key": "k5",
-							"anchor_id": "testimonials",
-							"headline": "What clients say",
-							"source": "testimonials",
-							"limit": 3
-						},
-						{
-							"_type": "collection_list",
-							"_version": 1,
-							"_key": "k6",
+							"_key": "m11",
 							"anchor_id": "work",
 							"headline": "Recent work",
-							"source": "case_studies",
-							"limit": 2,
-							"link_label": "All case studies",
+							"source": "projects",
+							"link_label": "All projects",
 							"link_url": "/work/"
-						},
-						{
-							"_type": "collection_list",
-							"_version": 1,
-							"_key": "k7",
-							"anchor_id": "faq",
-							"headline": "Common questions",
-							"source": "faqs"
-						},
-						{
-							"_type": "marketing_cta",
-							"_version": 1,
-							"_key": "k8",
-							"headline": "Ready to talk?",
-							"body": "Tell us what you need and we will reply within one working day.",
-							"primary_cta_label": "Contact us",
-							"primary_cta_url": "/contact/"
 						}
 					]
 				}
@@ -1442,97 +1199,28 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "k9",
-							"headline": "About us",
-							"subheadline": "Replace this with the story of the business: who you are, who you help and why you do it."
+							"_key": "h-about",
+							"headline": "About",
+							"subheadline": "Marty is a designer and developer based out of Destin, FL."
 						},
 						{
 							"_type": "marketing_text",
 							"_version": 1,
-							"_key": "ke",
-							"headline": "Our approach",
+							"_key": "m12",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "ka",
+									"_key": "m13",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "kb",
-											"text": "Use this text block for longer writing. It supports headings, lists, links and images.",
+											"_key": "m14",
+											"text": "Write this page in the admin.",
 											"marks": []
 										}
 									]
-								},
-								{
-									"_type": "block",
-									"_key": "kc",
-									"style": "normal",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "kd",
-											"text": "Keep paragraphs short. Most visitors scan before they read.",
-											"marks": []
-										}
-									]
-								}
-							]
-						},
-						{
-							"_type": "collection_list",
-							"_version": 1,
-							"_key": "kf",
-							"headline": "The team",
-							"source": "team"
-						}
-					]
-				}
-			},
-			{
-				"id": "contact",
-				"slug": "contact",
-				"status": "published",
-				"data": {
-					"title": "Contact",
-					"content": [
-						{
-							"_type": "marketing_hero",
-							"_version": 1,
-							"_key": "kg",
-							"headline": "Contact us",
-							"subheadline": "Send a message with the form below, or use one of the other options."
-						},
-						{
-							"_type": "form_embed",
-							"_version": 1,
-							"_key": "kh",
-							"headline": "Send a message",
-							"body": "We reply within one working day.",
-							"form_id": "contact"
-						},
-						{
-							"_type": "marketing_contact",
-							"_version": 1,
-							"_key": "ki",
-							"headline": "Other ways to reach us",
-							"options": [
-								{
-									"icon": "email",
-									"title": "Email",
-									"description": "For general questions.",
-									"link_label": "hello@example.com",
-									"link_url": "mailto:hello@example.com"
-								},
-								{
-									"icon": "phone",
-									"title": "Phone",
-									"description": "Weekdays, 9am to 5pm.",
-									"link_label": "+1 555 010 0100",
-									"link_url": "tel:+15550100100"
 								}
 							]
 						}
@@ -1544,51 +1232,44 @@
 				"slug": "privacy",
 				"status": "published",
 				"data": {
-					"title": "Privacy policy",
+					"title": "Privacy Policy",
 					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "h-privacy",
+							"headline": "Privacy Policy",
+							"subheadline": "How this site collects, uses and protects your information."
+						},
 						{
 							"_type": "marketing_text",
 							"_version": 1,
-							"_key": "kp",
+							"_key": "m15",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "kj",
+									"_key": "m16",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "kk",
-											"text": "Replace this with the client's privacy policy before launch.",
+											"_key": "m17",
+											"text": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem aliquam animi corrupti fugiat eligendi eos dolor enim adipisci obcaecati reprehenderit veniam maxime esse, modi perspiciatis eum, nihil magni sapiente hic?",
 											"marks": []
 										}
 									]
 								},
 								{
 									"_type": "block",
-									"_key": "kl",
-									"style": "h2",
-									"markDefs": [],
-									"children": [
-										{
-											"_type": "span",
-											"_key": "km",
-											"text": "What we collect",
-											"marks": []
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "kn",
+									"_key": "m18",
 									"style": "normal",
 									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "ko",
-											"text": "The contact form stores the details a visitor submits so the business can reply.",
+											"_key": "m19",
+											"text": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio provident tenetur, necessitatibus, velit sint eveniet iste culpa iure obcaecati minus perspiciatis, in commodi. Perspiciatis corporis accusamus neque temporibus laboriosam ipsum.",
 											"marks": []
 										}
 									]
@@ -1599,449 +1280,270 @@
 				}
 			}
 		],
-		"posts": [
+		"projects": [
 			{
-				"id": "welcome",
-				"slug": "welcome",
+				"id": "evanstire",
+				"slug": "evanstire",
 				"status": "published",
 				"data": {
-					"title": "Welcome to the new site",
-					"excerpt": "A first post to show how the blog looks. Edit or delete it in the admin.",
+					"title": "Evans Tire & Auto",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://evanstire.com",
+					"theme": "#464b5c",
 					"content": [
 						{
 							"_type": "block",
-							"_key": "kq",
+							"_key": "m0",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "kr",
-									"text": "This is a sample post. Posts support headings, lists, images, quotes and code.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "ks",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "kt",
-									"text": "Writing for the web",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "ku",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "kv",
-									"text": "Lead with the point, keep sentences short and use headings so readers can scan.",
+									"_key": "m1",
+									"text": "Eddie Valenzuela, Jenny Mendoza, and the Mancuso Media team partnered with Evans Tire & Auto, a chain of tire shops in San Diego, CA, to create a tailored WordPress website. The site featured locations, promotions, services, and custom integrations. We built a custom WordPress site to meet their requirements.",
 									"marks": []
 								}
 							]
 						}
-					]
-				},
-				"taxonomies": {
-					"category": ["news"],
-					"tag": ["announcements"]
-				}
-			},
-			{
-				"id": "moving-from-wordpress",
-				"slug": "moving-from-wordpress",
-				"status": "published",
-				"data": {
-					"title": "What changes when you move from WordPress",
-					"excerpt": "Your URLs keep working, your content comes with you and there are no plugins to update.",
-					"content": [
-						{
-							"_type": "block",
-							"_key": "kw",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "kx",
-									"text": "Old addresses are redirected to their new homes, so search rankings and bookmarks carry over.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "ky",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "kz",
-									"text": "Editing happens in a simpler admin with pages, posts and menus where you expect them.",
-									"marks": []
-								}
-							]
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["guides"],
-					"tag": ["wordpress"]
-				}
-			}
-		],
-		"services": [
-			{
-				"id": "consulting",
-				"slug": "consulting",
-				"status": "published",
-				"data": {
-					"title": "Consulting",
-					"summary": "A clear plan before any money is spent on building.",
+					],
 					"sort_order": 1,
-					"content": [
-						{
-							"_type": "block",
-							"_key": "k10",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k11",
-									"text": "Describe what this service includes, who it is for and what the client gets at the end.",
-									"marks": []
-								}
-							]
+					"featured_image": {
+						"$media": {
+							"file": "media/evanstire.jpg",
+							"alt": "evanstire.com homepage screenshot"
 						}
-					]
+					}
 				}
 			},
 			{
-				"id": "design",
-				"slug": "design",
+				"id": "chargerenterprises",
+				"slug": "chargerenterprises",
 				"status": "published",
 				"data": {
-					"title": "Design",
-					"summary": "Interfaces that look right and work for every visitor.",
+					"title": "Charger Enterprises",
+					"summary": "",
+					"url": "https://chargerenterprises.com",
+					"theme": "#c0dbe4",
+					"content": [],
 					"sort_order": 2,
-					"content": [
-						{
-							"_type": "block",
-							"_key": "k12",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k13",
-									"text": "Describe what this service includes, who it is for and what the client gets at the end.",
-									"marks": []
-								}
-							]
+					"featured_image": {
+						"$media": {
+							"file": "media/chargerenterprises.jpg",
+							"alt": "chargerenterprises.com homepage screenshot"
 						}
-					]
+					}
 				}
 			},
 			{
-				"id": "support",
-				"slug": "support",
+				"id": "guardianmobilemarine",
+				"slug": "guardianmobilemarine",
 				"status": "published",
 				"data": {
-					"title": "Support",
-					"summary": "Someone to call when something needs changing.",
+					"title": "Guardian Mobile Marine",
+					"summary": "",
+					"url": "",
+					"theme": "#0291fd",
+					"content": [],
 					"sort_order": 3,
+					"featured_image": {
+						"$media": {
+							"file": "media/guardianmobilemarine.jpg",
+							"alt": "guardianmobilemarine.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "gulfrealty30a",
+				"slug": "gulfrealty30a",
+				"status": "published",
+				"data": {
+					"title": "Gulf Realty 30A",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://gulfrealty30a.com",
+					"theme": "#e9ecf0",
 					"content": [
 						{
 							"_type": "block",
-							"_key": "k14",
+							"_key": "m2",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k15",
-									"text": "Describe what this service includes, who it is for and what the client gets at the end.",
+									"_key": "m3",
+									"text": "Brooks Wade launched Gulf Realty 30A, his real estate brokerage, as the market in Northwest Florida was booming. We designed and built a website, integrated it with his IDX platform, and created a logo, signage, and business collateral to promote the business.",
 									"marks": []
 								}
 							]
 						}
-					]
+					],
+					"sort_order": 4,
+					"featured_image": {
+						"$media": {
+							"file": "media/gulfrealty30a.jpg",
+							"alt": "gulfrealty30a.com homepage screenshot"
+						}
+					}
 				}
-			}
-		],
-		"case_studies": [
+			},
 			{
-				"id": "riverside-clinic",
-				"slug": "riverside-clinic",
+				"id": "redhorsecorp",
+				"slug": "redhorsecorp",
 				"status": "published",
 				"data": {
-					"title": "A booking flow patients finish",
-					"client": "Riverside Clinic",
-					"summary": "We rebuilt the appointment journey so it works on a phone with one hand.",
-					"outcome": "38% more online bookings",
+					"title": "Red Horse Corporation",
+					"summary": "We partnered with Redhorse Corp. to revamp their website, giving it a modern and professional look to attract top talent.",
+					"url": "https://redhorsecorp.com",
+					"theme": "#c7c7c5",
 					"content": [
 						{
 							"_type": "block",
-							"_key": "k16",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k17",
-									"text": "The problem",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k18",
+							"_key": "m4",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k19",
-									"text": "Explain what the client needed and what was getting in the way.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1a",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1b",
-									"text": "What we did",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1c",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1d",
-									"text": "Explain the work in plain terms.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1e",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1f",
-									"text": "The result",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1g",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1h",
-									"text": "Give the numbers and what they meant for the client.",
+									"_key": "m5",
+									"text": "Government contractor Redhorse Corp. needed a new website for their rapidly growing company. We refreshed their site to look more modern and professional, which helped them attract the best job candidates.",
 									"marks": []
 								}
 							]
 						}
-					]
+					],
+					"sort_order": 5,
+					"featured_image": {
+						"$media": {
+							"file": "media/redhorsecorp.jpg",
+							"alt": "Red Horse Corporation homepage screenshot"
+						}
+					}
 				}
 			},
 			{
-				"id": "harbour-cafe",
-				"slug": "harbour-cafe",
+				"id": "manateeair",
+				"slug": "manateeair",
 				"status": "published",
 				"data": {
-					"title": "A menu that updates itself",
-					"client": "Harbour Cafe",
-					"summary": "Staff change the daily menu from the till and the site follows.",
-					"outcome": "Two hours saved every week",
+					"title": "Manatee Heating & Air",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://manateeair.com",
+					"theme": "#bec9d5",
 					"content": [
 						{
 							"_type": "block",
-							"_key": "k1i",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1j",
-									"text": "The problem",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1k",
+							"_key": "m6",
 							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k1l",
-									"text": "Explain what the client needed and what was getting in the way.",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1m",
-							"style": "h2",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1n",
-									"text": "What we did",
-									"marks": []
-								}
-							]
-						},
-						{
-							"_type": "block",
-							"_key": "k1o",
-							"style": "normal",
-							"markDefs": [],
-							"children": [
-								{
-									"_type": "span",
-									"_key": "k1p",
-									"text": "Explain the work in plain terms.",
+									"_key": "m7",
+									"text": "Lisa Kelly and her team had been stuck with the same small, static website for years. They desired a revamp and needed a way to collect leads. We collaborated with Lisa to develop a new website with a professional design, easy to update, and custom forms to capture each lead tailored to her customers' needs.",
 									"marks": []
 								}
 							]
 						}
-					]
-				}
-			}
-		],
-		"testimonials": [
-			{
-				"id": "t-1",
-				"status": "published",
-				"data": {
-					"author": "Dana Whitfield",
-					"role": "Practice manager",
-					"company": "Riverside Clinic",
-					"quote": "They listened, told us what we did not need, and delivered early.",
-					"sort_order": 1
+					],
+					"sort_order": 6,
+					"featured_image": {
+						"$media": {
+							"file": "media/manateeair.jpg",
+							"alt": "manateeair.com homepage screenshot"
+						}
+					}
 				}
 			},
 			{
-				"id": "t-2",
+				"id": "wattsware",
+				"slug": "wattsware",
 				"status": "published",
 				"data": {
-					"author": "Sam Okafor",
-					"role": "Owner",
-					"company": "Harbour Cafe",
-					"quote": "I can change the site myself now. That alone was worth it.",
-					"sort_order": 2
+					"title": "Wattsware",
+					"summary": "Brandon Watts, a PR technology expert, needed an update for his startup company website. To achieve this quickly, we set up a WordPress site and customized it.",
+					"url": "",
+					"theme": "#f3f5f6",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m8",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m9",
+									"text": "PR tech expert Brandon Watts got a website makeover! We used WordPress for a speedy setup, but stay tuned for the future: a fully static site with Astro and Storyblok.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sort_order": 7,
+					"featured_image": {
+						"$media": {
+							"file": "media/wattsware.jpg",
+							"alt": "Wattsware.com homepage screenshot"
+						}
+					}
 				}
 			},
 			{
-				"id": "t-3",
+				"id": "beachnaround",
+				"slug": "beachnaround",
 				"status": "published",
 				"data": {
-					"author": "Priya Raman",
-					"role": "Director",
-					"company": "Raman Associates",
-					"quote": "Clear communication from the first call to launch day.",
-					"sort_order": 3
-				}
-			}
-		],
-		"team": [
-			{
-				"id": "tm-1",
-				"status": "published",
-				"data": {
-					"name": "Alex Morgan",
-					"role": "Founder",
-					"bio": "Replace with a two sentence bio.",
-					"sort_order": 1
+					"title": "BeachnAround",
+					"summary": "",
+					"url": "",
+					"theme": "#e8faee",
+					"content": [],
+					"sort_order": 8,
+					"featured_image": {
+						"$media": {
+							"file": "media/beachnaround.jpg",
+							"alt": "BeachnAround"
+						}
+					}
 				}
 			},
 			{
-				"id": "tm-2",
+				"id": "coastalstatesreno",
+				"slug": "coastalstatesreno",
 				"status": "published",
 				"data": {
-					"name": "Jordan Lee",
-					"role": "Lead designer",
-					"bio": "Replace with a two sentence bio.",
-					"sort_order": 2
+					"title": "Coastal States Renovations",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://coastalstatesreno.com",
+					"theme": "#9fa8b2",
+					"content": [],
+					"sort_order": 9,
+					"featured_image": {
+						"$media": {
+							"file": "media/coastalstatesreno.jpg",
+							"alt": "coastalstatesreno.com"
+						}
+					}
 				}
 			},
 			{
-				"id": "tm-3",
+				"id": "evolvclaims",
+				"slug": "evolvclaims",
 				"status": "published",
 				"data": {
-					"name": "Riley Chen",
-					"role": "Client support",
-					"bio": "Replace with a two sentence bio.",
-					"sort_order": 3
-				}
-			}
-		],
-		"faqs": [
-			{
-				"id": "faq-1",
-				"status": "published",
-				"data": {
-					"question": "How long does a project take?",
-					"answer": "Most projects take four to eight weeks from kickoff to launch.",
-					"sort_order": 1
-				}
-			},
-			{
-				"id": "faq-2",
-				"status": "published",
-				"data": {
-					"question": "Can we edit the site ourselves?",
-					"answer": "Yes. Pages, posts, menus and forms are all editable in the admin.\n\nWe give your team a walkthrough before launch.",
-					"sort_order": 2
-				}
-			},
-			{
-				"id": "faq-3",
-				"status": "published",
-				"data": {
-					"question": "Will our old links still work?",
-					"answer": "Yes. Old addresses are redirected to the matching new page.",
-					"sort_order": 3
+					"title": "Evolv Claims",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://evolvclaims.com",
+					"theme": "#04ade9",
+					"content": [],
+					"sort_order": 10,
+					"featured_image": {
+						"$media": {
+							"file": "media/evolvclaims.jpg",
+							"alt": "EvolvClaims.com"
+						}
+					}
 				}
 			}
 		]

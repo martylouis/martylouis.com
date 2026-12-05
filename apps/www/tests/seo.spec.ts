@@ -76,13 +76,6 @@ test("head tags on every template", async ({ page }) => {
 			if (route.path === "/")
 				expect.soft(types).toEqual(expect.arrayContaining(["WebSite", "Organization"]));
 			else expect.soft(types, "inner pages carry breadcrumbs").toContain("BreadcrumbList");
-			if ("type" in route && route.path.startsWith("/blog/"))
-				expect.soft(types).toContain("BlogPosting");
-
-			// Feed discovery.
-			expect
-				.soft(await attr('head link[rel="alternate"][type="application/rss+xml"]', "href"))
-				.toBe("/rss.xml");
 		});
 	}
 });
@@ -121,15 +114,6 @@ test("sitemap.xml lists every tested page by its canonical URL", async ({ reques
 	}
 });
 
-test("rss.xml is a valid feed with items", async ({ request }) => {
-	const response = await request.get("/rss.xml");
-	expect(response.status()).toBe(200);
-	expect(response.headers()["content-type"]).toContain("xml");
-	const body = await response.text();
-	expect(body).toContain("<rss");
-	expect(body).toMatch(/<item>[\s\S]*<title>[\s\S]*<link>[^<]+\/<\/link>[\s\S]*<pubDate>/);
-});
-
 test.describe("URL hygiene", () => {
 	test("a URL without its trailing slash 301s to the canonical one", async ({ request }) => {
 		const response = await request.get("/about?utm_source=test", { maxRedirects: 0 });
@@ -141,21 +125,6 @@ test.describe("URL hygiene", () => {
 		const response = await request.get("/home/", { maxRedirects: 0 });
 		expect(response.status()).toBe(301);
 		expect(new URL(response.headers().location ?? "", siteOrigin).pathname).toBe("/");
-	});
-
-	test("WordPress-style URLs 301 to their new homes", async ({ request }) => {
-		for (const [from, to] of [
-			["/feed/", "/rss.xml"],
-			["/category/news/", "/blog/category/news/"],
-			["/tag/wordpress/", "/blog/tag/wordpress/"],
-		] as const) {
-			const response = await request.get(from, { maxRedirects: 0 });
-			expect(response.status(), `${from} status`).toBe(301);
-			expect(
-				new URL(response.headers().location ?? "", siteOrigin).pathname,
-				`${from} target`,
-			).toBe(to);
-		}
 	});
 
 	test("unknown URLs return a real 404 that is not indexable", async ({ page }) => {

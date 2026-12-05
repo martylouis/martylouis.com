@@ -9,16 +9,10 @@ import { site } from "../site.config.ts";
  */
 export const routes = [
 	{ path: "/", name: "home (blocks)" },
-	{ path: "/about/", name: "page with team list" },
-	{ path: "/contact/", name: "page with form" },
+	{ path: "/about/", name: "text page" },
 	{ path: "/privacy/", name: "text page" },
-	{ path: "/blog/", name: "blog index" },
-	{ path: "/blog/welcome/", name: "blog post", type: "article" },
-	{ path: "/blog/category/news/", name: "category archive" },
-	{ path: "/services/", name: "services index" },
-	{ path: "/services/design/", name: "service" },
-	{ path: "/work/", name: "case study index" },
-	{ path: "/work/riverside-clinic/", name: "case study", type: "article" },
+	{ path: "/work/", name: "project index" },
+	{ path: "/work/evanstire/", name: "project", type: "article" },
 ] as const;
 
 /** The canonical origin the build was made for. Must match SITE_URL at build time. */

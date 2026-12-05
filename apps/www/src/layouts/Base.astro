@@ -57,8 +57,6 @@ const {
 const [settingsResult, primaryResult, ...footerResults] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary"),
-	getMenuWithCacheHint("footer_company"),
-	getMenuWithCacheHint("footer_services"),
 	getMenuWithCacheHint("footer_legal"),
 ]);
 
@@ -140,7 +138,6 @@ const isLoggedIn = Boolean(Astro.locals.user);
 		{structuredData.map((data) => (
 			<JsonLd data={data} />
 		))}
-		<link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
 		<link rel="sitemap" href="/sitemap.xml" />
 		<ThemeScript />
 	</head>
@@ -163,12 +160,18 @@ const isLoggedIn = Boolean(Astro.locals.user);
 		<Main class="flex-1">
 			<slot />
 		</Main>
-		<SiteFooter
-			siteTitle={siteTitle}
-			tagline={siteTagline}
-			columns={footerColumns}
-			social={social}
-		/>
+		<SiteFooter siteTitle={siteTitle} tagline={siteTagline} columns={footerColumns} social={social}>
+			<p>
+				Except where otherwise noted, content on this site is licensed under{" "}
+				<a
+					href="https://creativecommons.org/licenses/by/4.0/"
+					class="inline-flex min-h-6 items-center underline underline-offset-4"
+				>
+					CC BY 4.0
+				</a>
+				.
+			</p>
+		</SiteFooter>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>

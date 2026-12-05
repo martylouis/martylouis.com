@@ -65,6 +65,8 @@ export default defineConfig({
 					"@base-ui/react/dialog",
 					"@base-ui/react/toggle",
 					"lucide-react",
+					"motion/react",
+					"@calcom/embed-react",
 					"class-variance-authority",
 					"clsx",
 					"tailwind-merge",
