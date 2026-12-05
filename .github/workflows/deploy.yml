@@ -10,6 +10,10 @@ name: Checks and deploy
 # Set the repository variable PREVIEW_DEPLOYS to "true" to also upload a
 # preview version of each changed site for every pull request. Previews use
 # that site's production database and bucket, and are always served with noindex.
+#
+# Until both secrets are set, the deploy jobs are skipped, not failed, so main
+# stays green on a new repo. Set them as repository secrets: the check below
+# cannot see secrets that live only in the production environment.
 
 on:
   push:
@@ -28,10 +32,30 @@ jobs:
   checks:
     uses: ./.github/workflows/ci.yml
 
+  # A job-level `if` cannot read secrets, so this job reads them and reports
+  # whether the deploy jobs can run. It does not check that the token is valid.
+  deploy-ready:
+    name: Check deploy secrets
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set. Deploys are skipped."
+          fi
+
   production:
     name: Deploy to Cloudflare
-    if: github.event_name == 'push'
-    needs: checks
+    if: github.event_name == 'push' && needs.deploy-ready.outputs.ready == 'true'
+    needs: [checks, deploy-ready]
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -55,8 +79,8 @@ jobs:
 
   preview:
     name: Preview deploy
-    if: github.event_name == 'pull_request' && vars.PREVIEW_DEPLOYS == 'true' && github.event.pull_request.head.repo.full_name == github.repository
-    needs: checks
+    if: github.event_name == 'pull_request' && vars.PREVIEW_DEPLOYS == 'true' && github.event.pull_request.head.repo.full_name == github.repository && needs.deploy-ready.outputs.ready == 'true'
+    needs: [checks, deploy-ready]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
