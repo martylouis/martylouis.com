@@ -33,7 +33,7 @@ Paths below say `apps/www`. The same rules apply to every site created from it.
 - `apps/www/emdash-env.d.ts` is generated when the dev server starts. Don't edit it. Commit it when the schema changes.
 - `entry.id` is the slug, for URLs. `entry.data.id` is the database id, for API calls.
 - Image fields are objects. Render them with `Image` from `emdash/ui`.
-- Look things up in the docs rather than guessing: https://docs.emdashcms.com/llms.txt, or the `emdash-docs` MCP server in `.mcp.json`.
+- Look up EmDash docs with the `emdash-docs` MCP server in `.mcp.json` when you need to verify an API, hook, config option, or pattern. Prefer the docs over assumptions from training data, because the docs show the current published behaviour. If the MCP server is not available, use https://docs.emdashcms.com/llms.txt.
 
 ## Formatting
 
