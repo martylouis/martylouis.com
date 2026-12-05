@@ -160,7 +160,7 @@ export interface PageContentCollectionListV1Block {
   _key: string;
   "headline"?: string | null;
   "subheadline"?: string | null;
-  "source": "projects" | "testimonials" | "team" | "faqs";
+  "source": "work" | "testimonials" | "team" | "faqs";
   "limit"?: number | null;
   "link_label"?: string | null;
   "link_url"?: string | null;
@@ -197,16 +197,16 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
-export interface Project {
+export interface Work {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   summary?: string;
-  content?: PortableTextBlock[];
   url?: string;
-  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   theme?: string;
+  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  content?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -268,7 +268,7 @@ export interface Faq {
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
-    projects: Project;
+    work: Work;
     testimonials: Testimonial;
     team: Team;
     faqs: Faq;

@@ -3,13 +3,13 @@ import Section from "@repo/ui/astro/Section";
 import { sanitizeHref } from "emdash";
 import { ArrowRight } from "lucide-react";
 
-import { getOrdered, getProjects } from "../../lib/collections.ts";
+import { getOrdered, getWork } from "../../lib/collections.ts";
 import { faqPage } from "../../lib/jsonld.ts";
 import Avatar from "../Avatar.astro";
 import FaqList from "../FaqList.astro";
 import JsonLd from "../JsonLd.astro";
-import ProjectGrid from "../ProjectGrid.astro";
 import SectionHeading from "../SectionHeading.astro";
+import WorkGrid from "../WorkGrid.astro";
 import TestimonialCards from "./TestimonialCards.astro";
 import { headingId, type BlockProps } from "./types.ts";
 
@@ -29,13 +29,13 @@ const link =
 		? { label: value.link_label, url: sanitizeHref(value.link_url) }
 		: undefined;
 
-const projects = source === "projects" ? await getProjects(limit) : null;
+const work = source === "work" ? await getWork(limit) : null;
 const testimonials = source === "testimonials" ? await getOrdered("testimonials", limit) : null;
 const team = source === "team" ? await getOrdered("team", limit) : null;
 const faqs = source === "faqs" ? await getOrdered("faqs", limit) : null;
 
 if (Astro.cache?.enabled) {
-	for (const result of [projects, testimonials, team, faqs]) {
+	for (const result of [work, testimonials, team, faqs]) {
 		if (result) Astro.cache.set(result.cacheHint);
 	}
 }
@@ -55,7 +55,7 @@ const grid = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 >
 	<SectionHeading id={id} headline={value.headline} subheadline={value.subheadline} />
 
-	{projects && <ProjectGrid entries={projects.entries} />}
+	{work && <WorkGrid entries={work.entries} />}
 
 	{testimonials && <TestimonialCards items={testimonials.entries.map((entry) => entry.data)} />}
 

@@ -3,7 +3,7 @@
 	"version": "1",
 	"meta": {
 		"name": "martylouis.com",
-		"description": "Marty Thierry's site: pages built from blocks and a list of projects."
+		"description": "Marty Thierry's site: pages built from blocks and a list of work."
 	},
 	"settings": {
 		"title": "Marty Thierry",
@@ -812,7 +812,7 @@
 							"required": true,
 							"validation": {
 								"options": [
-									"projects",
+									"work",
 									"testimonials",
 									"team",
 									"faqs"
@@ -1061,9 +1061,9 @@
 			]
 		},
 		{
-			"slug": "projects",
-			"label": "Projects",
-			"labelSingular": "Project",
+			"slug": "work",
+			"label": "Work",
+			"labelSingular": "Work Entry",
 			"urlPattern": "/work/{slug}/",
 			"sortOrder": 2,
 			"supports": [
@@ -1179,8 +1179,8 @@
 							"_key": "m11",
 							"anchor_id": "work",
 							"headline": "Recent work",
-							"source": "projects",
-							"link_label": "All projects",
+							"source": "work",
+							"link_label": "All work",
 							"link_url": "/work/"
 						}
 					]
@@ -1277,7 +1277,7 @@
 				}
 			}
 		],
-		"projects": [
+		"work": [
 			{
 				"id": "evolvclaims",
 				"slug": "evolvclaims",

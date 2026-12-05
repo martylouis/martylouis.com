@@ -1,0 +1,41 @@
+---
+import Container from "@repo/ui/astro/Container";
+import type { ContentEntry } from "emdash";
+
+import type { Work } from "../../emdash-env";
+import { routes } from "../lib/collections.ts";
+import WorkGrid from "./WorkGrid.astro";
+
+/** One page of the work grid, with links to the newer and older pages. */
+interface Props {
+	entries: ContentEntry<Work>[];
+	page: number;
+	hasMore: boolean;
+}
+
+const { entries, page, hasMore } = Astro.props;
+const newer = page > 1 ? routes.work.page(page - 1) : null;
+const older = hasMore ? routes.work.page(page + 1) : null;
+const link =
+	"inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:no-underline";
+---
+
+<Container class="py-10">
+	<WorkGrid entries={entries} headingLevel="h2" />
+	{(newer || older) && (
+		<nav aria-label="Work pages" class="mt-12 flex justify-between gap-4">
+			{newer ? (
+				<a href={newer} rel="prev" class={link}>
+					Newer work
+				</a>
+			) : (
+				<span />
+			)}
+			{older && (
+				<a href={older} rel="next" class={link}>
+					Older work
+				</a>
+			)}
+		</nav>
+	)}
+</Container>

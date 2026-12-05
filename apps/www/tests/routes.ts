@@ -11,8 +11,8 @@ export const routes = [
 	{ path: "/", name: "home (blocks)" },
 	{ path: "/about/", name: "text page" },
 	{ path: "/privacy/", name: "text page" },
-	{ path: "/work/", name: "project index" },
-	{ path: "/work/evanstire/", name: "project", type: "article" },
+	{ path: "/work/", name: "work index" },
+	{ path: "/work/evanstire/", name: "work entry", type: "article" },
 ] as const;
 
 /** The canonical origin the build was made for. Must match SITE_URL at build time. */

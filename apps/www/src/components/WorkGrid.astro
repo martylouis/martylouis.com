@@ -2,15 +2,15 @@
 import type { ContentEntry } from "emdash";
 import { Image } from "emdash/ui";
 
-import type { Project } from "../../emdash-env";
+import type { Work } from "../../emdash-env";
 import { routes } from "../lib/collections.ts";
 
 /**
- * Project cards: the screenshot sits on the project's theme color, as on the
- * old site. Each card links to the project page.
+ * Work cards: the screenshot sits on the entry's theme color, as on the old
+ * site. Each card links to the entry's page.
  */
 interface Props {
-	entries: ContentEntry<Project>[];
+	entries: ContentEntry<Work>[];
 	/** Heading level for card titles, so the outline stays in order. */
 	headingLevel?: "h2" | "h3";
 }
@@ -22,7 +22,7 @@ const Heading = headingLevel;
 <ul class="grid gap-x-4 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 	{entries.map((entry) => (
 		<li>
-			<a href={routes.projects.entry(entry.id)} class="group block no-underline">
+			<a href={routes.work.entry(entry.id)} class="group block no-underline">
 				<div
 					style={entry.data.theme ? `--theme-color: ${entry.data.theme}` : undefined}
 					class="aspect-square w-full overflow-hidden rounded-lg border bg-(--theme-color,var(--muted)) px-4 pt-4"

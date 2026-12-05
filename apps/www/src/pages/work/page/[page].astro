@@ -1,0 +1,29 @@
+---
+import PageHeader from "../../../components/PageHeader.astro";
+import WorkListing from "../../../components/WorkListing.astro";
+import Base from "../../../layouts/Base.astro";
+import { getWorkPage, routes } from "../../../lib/collections.ts";
+
+// /work/page/2/ and later. Page 1 is /work/.
+const raw = Astro.params.page ?? "";
+const page = /^[1-9][0-9]*$/.test(raw) ? Number(raw) : Number.NaN;
+if (!Number.isSafeInteger(page)) return Astro.rewrite("/404/");
+if (page === 1) return Astro.redirect(routes.work.index, 301);
+
+const work = await getWorkPage(page);
+if (work.error) throw work.error;
+if (work.entries.length === 0) return Astro.rewrite("/404/");
+
+if (Astro.cache?.enabled) Astro.cache.set(work.cacheHint);
+
+const title = `${routes.work.label}, page ${page}`;
+const crumbs = [
+	{ label: routes.work.label, path: routes.work.index },
+	{ label: `Page ${page}`, path: routes.work.page(page) },
+];
+---
+
+<Base title={title} description={`Older work, page ${page}.`} breadcrumbs={crumbs}>
+	<PageHeader title={title} breadcrumbs={crumbs} />
+	<WorkListing entries={work.entries} page={page} hasMore={work.hasMore ?? false} />
+</Base>

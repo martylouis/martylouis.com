@@ -13,11 +13,11 @@ import { SITE_ORIGIN } from "../../lib/site.ts";
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404/");
 
-const { entry, cacheHint } = await getEmDashEntry("projects", slug);
+const { entry, cacheHint } = await getEmDashEntry("work", slug);
 if (!entry) return Astro.rewrite("/404/");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const path = routes.projects.entry(entry.id);
+const path = routes.work.entry(entry.id);
 const seo = getSeoMeta(entry, {
 	siteUrl: SITE_ORIGIN,
 	path,
@@ -25,7 +25,7 @@ const seo = getSeoMeta(entry, {
 	defaultOgImage: absoluteImageUrl(entry.data.featured_image),
 });
 const crumbs = [
-	{ label: routes.projects.label, path: routes.projects.index },
+	{ label: routes.work.label, path: routes.work.index },
 	{ label: entry.data.title, path },
 ];
 ---
@@ -41,7 +41,7 @@ const crumbs = [
 		publishedTime: entry.data.publishedAt?.toISOString(),
 		modifiedTime: entry.data.updatedAt?.toISOString(),
 	}}
-	content={{ collection: "projects", id: entry.data.id, slug: entry.id }}
+	content={{ collection: "work", id: entry.data.id, slug: entry.id }}
 	breadcrumbs={crumbs}
 >
 	<article>

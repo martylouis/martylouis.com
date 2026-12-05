@@ -44,19 +44,34 @@ function newest(entries: Dated[]): Date | null {
 }
 
 export const GET: APIRoute = async () => {
-	const [pages, projects] = await Promise.all([
+	const [pages, work] = await Promise.all([
 		getEmDashCollection("pages", { limit: MAX_PER_COLLECTION }),
-		getEmDashCollection("projects", { limit: MAX_PER_COLLECTION }),
+		getEmDashCollection("work", { limit: MAX_PER_COLLECTION }),
 	]);
 
+	// A page with the slug "work" supplies the top of /work/, so it is listed
+	// once, as the work index. Only page 1 of the index is listed.
+	const workPage = pages.entries.find((entry) => entry.id === "work");
+	const workIndex: SitemapUrl[] =
+		workPage && getContentSeo(workPage)?.noIndex
+			? []
+			: [
+					{
+						loc: canonicalUrl(routes.work.index),
+						lastmod: newest(workPage ? [workPage, ...work.entries] : work.entries),
+					},
+				];
+
 	const urls: SitemapUrl[] = [
-		...indexable(pages.entries).map((entry) => ({
-			loc: canonicalUrl(entry.id === "home" ? "/" : `/${entry.id}/`),
-			lastmod: entry.data.updatedAt,
-		})),
-		{ loc: canonicalUrl(routes.projects.index), lastmod: newest(projects.entries) },
-		...indexable(projects.entries).map((entry) => ({
-			loc: canonicalUrl(routes.projects.entry(entry.id)),
+		...indexable(pages.entries)
+			.filter((entry) => entry.id !== "work")
+			.map((entry) => ({
+				loc: canonicalUrl(entry.id === "home" ? "/" : `/${entry.id}/`),
+				lastmod: entry.data.updatedAt,
+			})),
+		...workIndex,
+		...indexable(work.entries).map((entry) => ({
+			loc: canonicalUrl(routes.work.entry(entry.id)),
 			lastmod: entry.data.updatedAt,
 		})),
 	];
