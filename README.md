@@ -119,8 +119,21 @@ The floor is WCAG 2.2 AA, and it is built into `packages/ui` so it carries to ev
 
 The seed script creates a `contact` form for local work. On a live site, create the form under Forms in the admin with the slug `contact`.
 
-- **Turnstile**: add the site key and secret key under Forms settings in the admin, then set the form's spam protection to Turnstile.
+- **Turnstile**: add the site key and secret key on the Forms plugin's settings page (Plugins → Forms → Settings), then set the form's spam protection to Turnstile. Saving the secret key needs the `EMDASH_ENCRYPTION_KEY` Worker secret. Make one with `npx emdash secrets generate`, add it with `wrangler secret put EMDASH_ENCRYPTION_KEY`, and keep a copy in a password manager. The database does not hold it.
 - **Email**: onboard the sender domain under Email Service in the Cloudflare dashboard, set `email.from` in `apps/www/site.config.ts`, and uncomment `send_email` in `apps/www/wrangler.jsonc`.
+
+### Notification emails
+
+The forms plugin emails each address in a form's `notifyEmails` setting when a submission arrives. The form editor has no field for that setting yet. EmDash has an open pull request that adds it: [emdash-cms/emdash#3976](https://github.com/emdash-cms/emdash/pull/3976). Until it is released, set the addresses in the database. Run this from `apps/www`, with the form's slug and the addresses:
+
+```sh
+npx wrangler d1 execute <database-name> --remote --command "UPDATE _plugin_storage SET data = json_set(data, '$.settings.notifyEmails', json('[\"person@example.com\"]')) WHERE plugin_id = 'emdash-forms' AND collection = 'forms' AND json_extract(data, '$.slug') = 'contact'"
+```
+
+- Do this for each form. A new form starts with an empty list, but **Duplicate** in the admin copies the settings, list included.
+- Saving the form in the admin keeps the list.
+- Leave **Daily digest** off. With it on, the plugin sends a daily summary in place of an email for each submission.
+- Once a plugin release includes #3976, edit the list in the form editor and remove this section.
 
 ## Deploying
 
