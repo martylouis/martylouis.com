@@ -6,6 +6,8 @@
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": { "enabled": true },
+	// The production hostname. Deploying creates the DNS record and certificate.
+	"routes": [{ "pattern": "www.martylouis.com", "custom_domain": true }],
 	"d1_databases": [
 		{
 			"binding": "DB",

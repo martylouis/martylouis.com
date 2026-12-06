@@ -17,7 +17,7 @@ export const site = {
 	 * other hostname (workers.dev previews, staging, localhost) is served with
 	 * noindex so it never ends up in search results.
 	 */
-	url: "https://martylouis.com",
+	url: "https://www.martylouis.com",
 
 	/**
 	 * Local port for `dev`, `preview` and the tests. Every site in the repo needs
