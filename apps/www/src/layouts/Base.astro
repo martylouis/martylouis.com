@@ -11,6 +11,7 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 
 import { site } from "../../site.config.ts";
 import JsonLd from "../components/JsonLd.astro";
+import Logo from "../components/Logo.astro";
 import { breadcrumbList, organization, type JsonLdNode } from "../lib/jsonld.ts";
 import { canonicalUrl, resolveSiteIdentity, SITE_ORIGIN, socialLinks } from "../lib/site.ts";
 
@@ -145,6 +146,7 @@ const isLoggedIn = Boolean(Astro.locals.user);
 		<EmDashBodyStart page={pageCtx} />
 		<SkipLink />
 		<SiteHeader siteTitle={siteTitle} logo={siteLogo} items={navItems} actions={navActions}>
+			<Logo slot="logo" label="martylouis.com" class="size-10" />
 			{isLoggedIn && (
 				<ButtonLink
 					slot="actions-start"
