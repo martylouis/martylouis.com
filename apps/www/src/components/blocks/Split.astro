@@ -1,4 +1,5 @@
 ---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
 import Section from "@repo/ui/astro/Section";
 import { cn } from "@repo/ui/lib/utils";
 import { sanitizeHref } from "emdash";
@@ -39,13 +40,10 @@ const cta =
 				</ul>
 			)}
 			{cta && (
-				<a
-					href={cta.url}
-					class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4 hover:no-underline"
-				>
+				<ButtonLink href={cta.url} variant="link" size="inline" class="mt-6">
 					{cta.label}
 					<ArrowRight aria-hidden="true" className="size-4" />
-				</a>
+				</ButtonLink>
 			)}
 		</div>
 		{value.image && (

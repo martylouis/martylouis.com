@@ -1,7 +1,8 @@
 ---
+import Badge from "@repo/ui/astro/Badge";
 import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Card from "@repo/ui/astro/Card";
 import Section from "@repo/ui/astro/Section";
-import { cn } from "@repo/ui/lib/utils";
 import { sanitizeHref } from "emdash";
 import { Check } from "lucide-react";
 
@@ -19,16 +20,11 @@ const id = headingId(blockKey);
 	<SectionHeading id={id} headline={value.headline} align="center" />
 	<ul class="grid gap-6 lg:grid-cols-3">
 		{value.plans.map((plan) => (
-			<li
-				class={cn(
-					"flex flex-col rounded-lg border bg-card p-6 text-card-foreground",
-					plan.highlighted && "border-2 border-primary",
-				)}
-			>
+			<Card as="li" variant={plan.highlighted ? "highlighted" : "default"}>
 				{plan.badge && (
-					<p class="mb-3 self-start rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
+					<Badge as="p" size="md" class="mb-3">
 						{plan.badge}
-					</p>
+					</Badge>
 				)}
 				<h3 class="text-xl font-semibold">{plan.name}</h3>
 				<p class="mt-3">
@@ -54,7 +50,7 @@ const id = headingId(blockKey);
 				>
 					{plan.cta_label}
 				</ButtonLink>
-			</li>
+			</Card>
 		))}
 	</ul>
 </Section>

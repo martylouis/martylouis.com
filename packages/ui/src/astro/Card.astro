@@ -1,0 +1,15 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+import { cardVariants, type CardVariants } from "../lib/card-variants.ts";
+import { cn } from "../lib/utils.ts";
+
+/** A card surface. No JavaScript. Pass `as` for the right element, such as li, figure or article. */
+type Props<Tag extends HTMLTag = "div"> = Polymorphic<{ as: Tag }> & CardVariants;
+
+const { as: Tag = "div", variant, padding, class: className, ...rest } = Astro.props;
+---
+
+<Tag class={cn(cardVariants({ variant, padding }), className)} {...rest}>
+	<slot />
+</Tag>

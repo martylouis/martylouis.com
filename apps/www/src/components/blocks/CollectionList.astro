@@ -1,4 +1,5 @@
 ---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
 import Section from "@repo/ui/astro/Section";
 import { sanitizeHref } from "emdash";
 import { ArrowRight } from "lucide-react";
@@ -83,13 +84,10 @@ const grid = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
 	{link && (
 		<p class="mt-8">
-			<a
-				href={link.url}
-				class="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4 hover:no-underline"
-			>
+			<ButtonLink href={link.url} variant="link" size="inline">
 				{link.label}
 				<ArrowRight aria-hidden="true" className="size-4" />
-			</a>
+			</ButtonLink>
 		</p>
 	)}
 </Section>

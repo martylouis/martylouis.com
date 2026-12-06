@@ -1,4 +1,6 @@
 ---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Card from "@repo/ui/astro/Card";
 import Section from "@repo/ui/astro/Section";
 import { sanitizeHref } from "emdash";
 import { Handshake, LifeBuoy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -32,19 +34,21 @@ const icons = {
 		{value.options.map((option) => {
 			const Icon = icons[option.icon] ?? Mail;
 			return (
-				<li class="rounded-lg border bg-card p-6 text-card-foreground">
+				<Card as="li">
 					<Icon aria-hidden="true" className="size-6 text-primary" />
 					<h3 class="mt-4 text-xl font-semibold">{option.title}</h3>
 					{toParagraphs(option.description).map((paragraph) => (
 						<p class="mt-2 text-muted-foreground">{paragraph}</p>
 					))}
-					<a
+					<ButtonLink
 						href={sanitizeHref(option.link_url)}
-						class="mt-2 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:no-underline"
+						variant="link"
+						size="inline"
+						class="mt-2 self-start"
 					>
 						{option.link_label}
-					</a>
-				</li>
+					</ButtonLink>
+				</Card>
 			);
 		})}
 	</ul>

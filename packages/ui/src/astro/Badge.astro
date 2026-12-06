@@ -1,0 +1,15 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+import { badgeVariants, type BadgeVariants } from "../lib/badge-variants.ts";
+import { cn } from "../lib/utils.ts";
+
+/** A badge or pill. No JavaScript. Pass `as="a"` with an href for a linked badge. */
+type Props<Tag extends HTMLTag = "span"> = Polymorphic<{ as: Tag }> & BadgeVariants;
+
+const { as: Tag = "span", variant, size, class: className, ...rest } = Astro.props;
+---
+
+<Tag class={cn(badgeVariants({ variant, size }), className)} {...rest}>
+	<slot />
+</Tag>

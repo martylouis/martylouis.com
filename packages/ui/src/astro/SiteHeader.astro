@@ -1,6 +1,7 @@
 ---
 import { MobileNav } from "../components/mobile-nav.tsx";
 import { ThemeToggle } from "../components/theme-toggle.tsx";
+import { buttonVariants } from "../lib/button-variants.ts";
 import { isCurrent, relFor, type NavItem } from "../lib/nav.ts";
 import { cn } from "../lib/utils.ts";
 import ButtonLink from "./ButtonLink.astro";
@@ -51,7 +52,8 @@ const currentPath = Astro.url.pathname;
 									rel={relFor(item.target)}
 									aria-current={current ? "page" : undefined}
 									class={cn(
-										"inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium no-underline hover:bg-muted",
+										buttonVariants({ variant: "ghost", size: "sm" }),
+										"min-h-11",
 										current ? "text-primary underline underline-offset-8" : "text-foreground",
 									)}
 								>

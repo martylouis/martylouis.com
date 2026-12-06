@@ -1,4 +1,6 @@
 ---
+import Card from "@repo/ui/astro/Card";
+
 import { toParagraphs } from "../../lib/text.ts";
 import Avatar from "../Avatar.astro";
 
@@ -19,7 +21,7 @@ const { items } = Astro.props;
 <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 	{items.map((item) => (
 		<li>
-			<figure class="flex h-full flex-col rounded-lg border bg-card p-6 text-card-foreground">
+			<Card as="figure" class="h-full">
 				<blockquote class="flex-1 space-y-3 text-lg">
 					{toParagraphs(item.quote).map((paragraph) => (
 						<p>{paragraph}</p>
@@ -34,7 +36,7 @@ const { items } = Astro.props;
 						</span>
 					</span>
 				</figcaption>
-			</figure>
+			</Card>
 		</li>
 	))}
 </ul>

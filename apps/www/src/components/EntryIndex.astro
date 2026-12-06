@@ -1,7 +1,6 @@
 ---
 import Container from "@repo/ui/astro/Container";
-
-import Card from "./Card.astro";
+import LinkCard from "@repo/ui/astro/LinkCard";
 
 /** A grid of linked cards for a collection's index page. */
 interface Props {
@@ -26,11 +25,11 @@ const { items, columns = 3, emptyMessage = "Nothing has been published here yet.
 		<ul class:list={["grid gap-6 sm:grid-cols-2", columns === 3 && "lg:grid-cols-3"]}>
 			{items.map((item) => (
 				<li>
-					<Card href={item.href} title={item.title} headingLevel={2}>
+					<LinkCard href={item.href} title={item.title} headingLevel={2}>
 						{item.meta && <p class="text-sm font-medium">{item.meta}</p>}
 						{item.summary && <p class="mt-1">{item.summary}</p>}
 						{item.highlight && <p class="mt-3 font-semibold text-foreground">{item.highlight}</p>}
-					</Card>
+					</LinkCard>
 				</li>
 			))}
 		</ul>

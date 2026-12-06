@@ -1,4 +1,5 @@
 ---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
 import Container from "@repo/ui/astro/Container";
 import Prose from "@repo/ui/astro/Prose";
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
@@ -53,13 +54,9 @@ const crumbs = [
 		>
 			{entry.data.url && (
 				<p class="mt-6">
-					<a
-						href={entry.data.url}
-						rel="noopener noreferrer"
-						class="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:no-underline"
-					>
+					<ButtonLink href={entry.data.url} rel="noopener noreferrer" variant="link" size="inline">
 						Visit {new URL(entry.data.url).hostname.replace(/^www\./, "")}
-					</a>
+					</ButtonLink>
 				</p>
 			)}
 		</PageHeader>
@@ -73,7 +70,7 @@ const crumbs = [
 					<Image
 						image={entry.data.featured_image}
 						loading="eager"
-						class="w-full rounded-t-sm shadow-2xl"
+						class="w-full rounded-t-sm shadow-lg"
 					/>
 				</div>
 			)}

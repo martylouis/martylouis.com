@@ -1,5 +1,6 @@
 ---
-import { cn } from "@repo/ui/lib/utils";
+import { cardVariants } from "../lib/card-variants.ts";
+import { cn } from "../lib/utils.ts";
 
 /**
  * A card whose heading is the link. The link is stretched over the whole card
@@ -19,8 +20,9 @@ const Heading = `h${headingLevel}` as const;
 
 <article
 	class={cn(
-		"relative flex h-full flex-col rounded-lg border bg-card p-6 text-card-foreground",
-		href && "focus-within:ring-2 focus-within:ring-ring hover:border-input",
+		cardVariants(),
+		"relative h-full overflow-visible",
+		href && "transition-shadow focus-within:ring-2 focus-within:ring-ring hover:ring-foreground/20",
 		className,
 	)}
 >
