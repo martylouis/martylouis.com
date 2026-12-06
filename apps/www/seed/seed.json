@@ -1290,7 +1290,8 @@
 					"content": [],
 					"featured_image": {
 						"$media": {
-							"file": "media/evolvclaims.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YFPDFV6G63TFB8H88YD3.01M942YGEW3GVNCVZ4YJK0D7A5.jpg",
+							"filename": "evolvclaims.jpg",
 							"alt": "EvolvClaims.com"
 						}
 					}
@@ -1308,7 +1309,8 @@
 					"content": [],
 					"featured_image": {
 						"$media": {
-							"file": "media/coastalstatesreno.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YDQS2AGPZ26PR9Z43A8M.01M942YEVFR8S15E7HM7F6SFT5.jpg",
+							"filename": "coastalstatesreno.jpg",
 							"alt": "coastalstatesreno.com"
 						}
 					}
@@ -1326,7 +1328,8 @@
 					"content": [],
 					"featured_image": {
 						"$media": {
-							"file": "media/beachnaround.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YDDZ4HMG8B2JC1QMJEYY.01M942YEZ01Z4MAAPDTD1K2RTQ.jpg",
+							"filename": "beachnaround.jpg",
 							"alt": "BeachnAround"
 						}
 					}
@@ -1359,7 +1362,8 @@
 					],
 					"featured_image": {
 						"$media": {
-							"file": "media/wattsware.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YJMEJP32HRH31B7JYQNG.01M942YK9512PPXZ1V2P43F0W2.jpg",
+							"filename": "wattsware.jpg",
 							"alt": "Wattsware.com homepage screenshot"
 						}
 					}
@@ -1392,7 +1396,8 @@
 					],
 					"featured_image": {
 						"$media": {
-							"file": "media/manateeair.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YHAE1ZWK93EDF6YJ9M1A.01M942YHR126AVATJ7CR3BCS84.jpg",
+							"filename": "manateeair.jpg",
 							"alt": "manateeair.com homepage screenshot"
 						}
 					}
@@ -1425,7 +1430,8 @@
 					],
 					"featured_image": {
 						"$media": {
-							"file": "media/redhorsecorp.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YJG77Q2R89BDXV2AK0WS.01M942YKAD0RAGE0502RJY4Q45.jpg",
+							"filename": "redhorsecorp.jpg",
 							"alt": "Red Horse Corporation homepage screenshot"
 						}
 					}
@@ -1458,7 +1464,8 @@
 					],
 					"featured_image": {
 						"$media": {
-							"file": "media/gulfrealty30a.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YGRTCX5Y1Q2W1E3R748J.01M942YHE7W704R8FMHNJW15JR.jpg",
+							"filename": "gulfrealty30a.jpg",
 							"alt": "gulfrealty30a.com homepage screenshot"
 						}
 					}
@@ -1476,7 +1483,8 @@
 					"content": [],
 					"featured_image": {
 						"$media": {
-							"file": "media/guardianmobilemarine.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YFT2GFHQKBDKJG9WRDKH.01M942YHGG36NBD4G9VV3HSMQ6.jpg",
+							"filename": "guardianmobilemarine.jpg",
 							"alt": "guardianmobilemarine.com homepage screenshot"
 						}
 					}
@@ -1494,7 +1502,8 @@
 					"content": [],
 					"featured_image": {
 						"$media": {
-							"file": "media/chargerenterprises.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YCVDR6Q8XQDPC4W5G619.01M942YEBQ8487Y0C0F7XZGBR1.jpg",
+							"filename": "chargerenterprises.jpg",
 							"alt": "chargerenterprises.com homepage screenshot"
 						}
 					}
@@ -1527,7 +1536,8 @@
 					],
 					"featured_image": {
 						"$media": {
-							"file": "media/evanstire.jpg",
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YF8Z8XS1QZ5QWBG17BM0.01M942YFWJ6S2YYJJK6T1D4GYA.jpg",
+							"filename": "evanstire.jpg",
 							"alt": "evanstire.com homepage screenshot"
 						}
 					}

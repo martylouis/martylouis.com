@@ -33,6 +33,7 @@ Paths below say `apps/www`. The same rules apply to every site created from it.
 - `apps/www/emdash-env.d.ts` is generated when the dev server starts. Don't edit it. Commit it when the schema changes.
 - `entry.id` is the slug, for URLs. `entry.data.id` is the database id, for API calls.
 - Image fields are objects. Render them with `Image` from `emdash/ui`.
+- Images in `seed.json` use `$media` with a `url` that points at the production media file (`/_emdash/api/media/file/<storage key>`). Don't use `$media.file`: local dev runs in workerd, which can't read the seed folder, so EmDash skips the image. Don't commit image copies to the repo.
 - Look up EmDash docs with the `emdash-docs` MCP server in `.mcp.json` when you need to verify an API, hook, config option, or pattern. Prefer the docs over assumptions from training data, because the docs show the current published behaviour. If the MCP server is not available, use https://docs.emdashcms.com/llms.txt.
 
 ## Formatting
