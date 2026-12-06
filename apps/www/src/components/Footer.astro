@@ -1,5 +1,6 @@
 ---
 import ButtonLink from "@repo/ui/astro/ButtonLink";
+import { ArrowUpRight } from "lucide-react";
 
 const year = new Date().getFullYear();
 
@@ -51,9 +52,11 @@ const social = [
 				href="https://creativecommons.org/licenses/by/4.0/"
 				target="_blank"
 				rel="license noopener noreferrer"
-				class="underline underline-offset-4 hover:text-foreground"
+				class="inline-flex items-center gap-0.5 underline underline-offset-4 hover:text-foreground"
 			>
 				CC BY 4.0
+				<ArrowUpRight aria-hidden="true" size={14} />
+				<span class="sr-only"> (opens in a new tab)</span>
 			</a>
 		</p>
 	</div>
