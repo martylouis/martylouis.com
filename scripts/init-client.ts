@@ -90,6 +90,14 @@ rewrite("apps/www/site.config.ts", [
 	[/slug: "[^"]*"/, `slug: ${JSON.stringify(siteSlug)}`],
 	[/url: "[^"]*"/, `url: ${JSON.stringify(url)}`],
 	[/lang: "[^"]*"/, `lang: ${JSON.stringify(lang)}`],
+	// A new client starts with contrast problems failing the build.
+	[/contrast: "(?:warn|error)"/, `contrast: "error"`],
+]);
+rewrite("packages/ui/src/lib/tokens.ts", [
+	[
+		/contrastPolicy: "error" \| "warn" = "(?:warn|error)"/,
+		`contrastPolicy: "error" | "warn" = "error"`,
+	],
 ]);
 rewrite("apps/www/wrangler.jsonc", [
 	[/"name": "[^"]*"/, `"name": ${JSON.stringify(siteSlug)}`],

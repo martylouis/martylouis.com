@@ -102,17 +102,21 @@ The floor is WCAG 2.2 AA, and it is built into `packages/ui` so it carries to ev
 
 - A skip link, one `main`, named `nav` landmarks and one `h1` per page.
 - One visible focus ring, defined once in `styles.css`.
-- Color tokens in light and dark that are contrast-checked by `bun run --cwd packages/ui test`.
+- Color tokens in light and dark that are contrast-checked by `bun run --cwd packages/ui test`. Tokens can be hex or oklch.
 - `prefers-reduced-motion` turns transitions off, including Base UI's.
 - Interactive islands (mobile menu, theme toggle, dialog, accordion) are built on Base UI, which supplies the keyboard and ARIA behaviour.
 - FAQs use native `<details>`, so they work without JavaScript.
 
-`bun run verify` runs axe on every template in light and dark, on desktop and mobile, and fails on any serious or critical violation. It also checks keyboard behaviour that axe can't see. Automated checks find only part of what WCAG covers, so do a manual keyboard and screen reader pass before a launch.
+`bun run verify` runs axe on every template in light and dark, on desktop and mobile, and fails on any serious or critical violation. With `contrast: "warn"` in `site.config.ts`, color contrast is reported but does not fail. It also checks keyboard behaviour that axe can't see. Automated checks find only part of what WCAG covers, so do a manual keyboard and screen reader pass before a launch.
+
+### Contrast as a warning
+
+A theme can start below AA and be fixed by a designer one token at a time. Set `contrastPolicy = "warn"` in `packages/ui/src/lib/tokens.ts` and `contrast: "warn"` in `apps/www/site.config.ts`. The token test and the axe checks then print contrast problems but pass. Every other check still fails. `bun run init:client` and `bun run new:site` set both back to `"error"`. Set them back to `"error"` when the last pair passes.
 
 ## Rebranding for a client
 
-1. Change the color values in `packages/ui/src/lib/tokens.ts` and the matching ones in `packages/ui/src/styles.css`.
-2. Run `bun run --cwd packages/ui test`. It fails if a pair is under AA or if the two files disagree.
+1. Change the color values in `packages/ui/src/lib/tokens.ts` and the matching ones in `packages/ui/src/styles.css`. A shadcn preset (`shadcn apply --preset <code> --only theme`) can't run in `packages/ui`, because it has no framework. Apply it in a scratch Vite app and copy the oklch values.
+2. Run `bun run --cwd packages/ui test`. It fails if the two files disagree. It also fails if a pair is under AA, unless contrast is set to warn (see above).
 3. Change `--radius` and the font variables in `styles.css` as needed.
 
 ## Forms and email

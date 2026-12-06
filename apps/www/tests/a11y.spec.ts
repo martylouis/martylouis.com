@@ -1,18 +1,23 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { site } from "../site.config.ts";
 import { routes } from "./routes.ts";
 
 /**
  * WCAG 2.2 AA floor. A serious or critical axe violation on any template, in
  * either theme, fails the build. Moderate and minor findings are printed so
- * they get looked at, but they don't block.
+ * they get looked at, but they don't block. With `contrast: "warn"` in
+ * site.config.ts, color-contrast violations are printed too, not blocking.
  *
  * axe can only find what is machine-checkable (roughly a third of WCAG), so the
  * keyboard tests below cover the behaviour it can't see.
  */
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const BLOCKING = new Set(["serious", "critical"]);
+const isBlocking = (violation: { id: string; impact?: string | null }) =>
+	BLOCKING.has(violation.impact ?? "") &&
+	!(site.contrast === "warn" && violation.id === "color-contrast");
 
 /** Resolves once every interactive island has hydrated, so key presses reach real handlers. */
 async function hydrated(page: Page) {
@@ -29,14 +34,14 @@ async function expectNoBlockingViolations(page: Page, label: string) {
 			nodes: violation.nodes.map((node) => node.target.join(" ")).slice(0, 5),
 		}));
 
-	const advisory = violations.filter((violation) => !BLOCKING.has(violation.impact ?? ""));
+	const advisory = violations.filter((violation) => !isBlocking(violation));
 	if (advisory.length > 0) {
 		console.warn(
 			`${label}: non-blocking axe findings`,
 			JSON.stringify(describe(advisory), null, 2),
 		);
 	}
-	const blocking = violations.filter((violation) => BLOCKING.has(violation.impact ?? ""));
+	const blocking = violations.filter(isBlocking);
 	expect(describe(blocking), `${label}: serious or critical WCAG 2.2 AA violations`).toEqual([]);
 }
 

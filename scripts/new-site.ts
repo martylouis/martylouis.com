@@ -96,6 +96,8 @@ rewrite("site.config.ts", [
 	[/slug: "[^"]*"/, `slug: ${JSON.stringify(slug)}`],
 	[/url: "[^"]*"/, `url: ${JSON.stringify(url)}`],
 	[/port: \d+/, `port: ${port}`],
+	// A new site starts with contrast problems failing its axe checks.
+	[/contrast: "(?:warn|error)"/, `contrast: "error"`],
 ]);
 rewrite("wrangler.jsonc", [
 	[/"name": "[^"]*"/, `"name": ${JSON.stringify(slug)}`],

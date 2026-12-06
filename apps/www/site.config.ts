@@ -39,6 +39,15 @@ export const site = {
 		fromName: "martylouis.com",
 		replyTo: "marty@martylouis.com",
 	},
+
+	/**
+	 * What the axe checks do with low color contrast. "error" fails the build on
+	 * any serious contrast violation (the default for a new client). "warn" prints
+	 * them but passes, while a designer fixes the theme one token at a time. Every
+	 * other serious or critical violation still fails. Keep it in step with
+	 * `contrastPolicy` in packages/ui/src/lib/tokens.ts.
+	 */
+	contrast: "warn" as "error" | "warn",
 } as const;
 
 export type SiteConfig = typeof site;

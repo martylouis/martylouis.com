@@ -19,7 +19,7 @@ Paths below say `apps/www`. The same rules apply to every site created from it.
 4. **React packages used by `packages/ui` must be pre-bundled for SSR.** If a ui component imports a new `@base-ui/react/*` entry or another React library, add it to `vite.ssr.optimizeDeps.include` in `apps/www/astro.config.mjs`. Otherwise the dev server loads a second copy of React and every hook throws "Invalid hook call".
 5. **Don't set `trailingSlash: "always"`.** It breaks the EmDash admin API. The slash rule lives in `apps/www/src/middleware.ts`.
 6. **Build internal links with a trailing slash**, and build canonical or sitemap URLs with `canonicalUrl()` from `apps/www/src/lib/site.ts`.
-7. **Colors come from tokens.** Use `bg-primary`, `text-muted-foreground` and so on. A new color pair goes in `packages/ui/src/lib/tokens.ts` with a contrast check, not in a class as a raw hex value.
+7. **Colors come from tokens.** Use `bg-primary`, `text-muted-foreground` and so on. A new color pair goes in `packages/ui/src/lib/tokens.ts` with a contrast check, not in a class as a raw hex value. When contrast is set to `"warn"` (`contrastPolicy` in `tokens.ts`, `contrast` in `site.config.ts`), the theme is below AA on purpose. Don't change token values to make the warnings pass. A designer fixes them by hand, one token at a time. Report the warnings and leave the values alone.
 8. **Interactive widgets use Base UI**, not hand-written ARIA. Prefer no JavaScript where HTML does the job (`<details>`, links styled as buttons).
 9. **Every page renders through `layouts/Base.astro`** with a real `title` and `description`, so it gets the skip link, landmarks, canonical, Open Graph and JSON-LD.
 10. **A new kind of page gets a line in `apps/www/tests/routes.ts`.**
