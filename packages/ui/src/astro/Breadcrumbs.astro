@@ -1,11 +1,16 @@
 ---
-/** Visible breadcrumb trail. The last item is the current page and is not a link. */
+/**
+ * Visible breadcrumb trail. By default the last item is the current page and is
+ * not a link. Set lastIsCurrent to false when the page is a slice of the last
+ * item, such as page 2 of a list: the last item then stays a link.
+ */
 interface Props {
 	items: Array<{ label: string; url: string }>;
 	label?: string;
+	lastIsCurrent?: boolean;
 }
 
-const { items, label = "Breadcrumb" } = Astro.props;
+const { items, label = "Breadcrumb", lastIsCurrent = true } = Astro.props;
 ---
 
 {items.length > 1 && (
@@ -14,7 +19,7 @@ const { items, label = "Breadcrumb" } = Astro.props;
 			{items.map((item, index) => (
 				<li class="flex items-center gap-2">
 					{index > 0 && <span aria-hidden="true">/</span>}
-					{index === items.length - 1 ? (
+					{lastIsCurrent && index === items.length - 1 ? (
 						<span aria-current="page" class="text-foreground">
 							{item.label}
 						</span>

@@ -23,19 +23,22 @@ const link =
 <Container class="py-10">
 	<WorkGrid entries={entries} headingLevel="h2" />
 	{(newer || older) && (
-		<nav aria-label="Work pages" class="mt-12 flex justify-between gap-4">
-			{newer ? (
-				<a href={newer} rel="prev" class={link}>
-					Newer work
-				</a>
-			) : (
-				<span />
-			)}
-			{older && (
-				<a href={older} rel="next" class={link}>
-					Older work
-				</a>
-			)}
+		<nav aria-label="Pagination" class="mt-12 grid grid-cols-3 items-center gap-4">
+			<div>
+				{newer && (
+					<a href={newer} rel="prev" class={link}>
+						Newer work
+					</a>
+				)}
+			</div>
+			<p class="text-center text-sm text-muted-foreground">Page {page}</p>
+			<div class="text-right">
+				{older && (
+					<a href={older} rel="next" class={link}>
+						Older work
+					</a>
+				)}
+			</div>
 		</nav>
 	)}
 </Container>

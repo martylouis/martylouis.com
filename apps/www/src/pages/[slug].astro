@@ -27,5 +27,5 @@ const seo = getSeoMeta(page, { siteUrl: SITE_ORIGIN, path, ...heroSeoDefaults(pa
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 	breadcrumbs={[{ label: page.data.title, path }]}
 >
-	<PageView page={page} />
+	<PageView page={page} breadcrumbs={[{ label: page.data.title, path }]} />
 </Base>

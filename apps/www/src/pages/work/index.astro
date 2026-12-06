@@ -5,7 +5,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import PageView from "../../components/PageView.astro";
 import WorkListing from "../../components/WorkListing.astro";
 import Base from "../../layouts/Base.astro";
-import { getWorkPage, routes } from "../../lib/collections.ts";
+import { WORK_INTRO, getWorkPage, routes } from "../../lib/collections.ts";
 import { heroSeoDefaults } from "../../lib/page-seo.ts";
 import { SITE_ORIGIN } from "../../lib/site.ts";
 
@@ -25,7 +25,7 @@ if (Astro.cache?.enabled) {
 
 const path = routes.work.index;
 const crumbs = [{ label: page?.data.title ?? routes.work.label, path }];
-const intro = "Websites I have designed and built for clients.";
+const intro = WORK_INTRO;
 const seo = page
 	? getSeoMeta(page, { siteUrl: SITE_ORIGIN, path, ...heroSeoDefaults(page.data.content) })
 	: null;
@@ -41,7 +41,7 @@ const seo = page
 		content={{ collection: "pages", id: page.data.id, slug: page.id }}
 		breadcrumbs={crumbs}
 	>
-		<PageView page={page} />
+		<PageView page={page} breadcrumbs={crumbs} />
 		<WorkListing entries={work.entries} page={1} hasMore={work.hasMore ?? false} />
 	</Base>
 ) : (

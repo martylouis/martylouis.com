@@ -5,14 +5,23 @@ import type { ContentEntry } from "emdash";
 
 import type { Page } from "../../emdash-env";
 import PageBlocks from "./PageBlocks.astro";
+import PageHeader from "./PageHeader.astro";
 
 interface Props {
 	page: ContentEntry<Page>;
 	/** The heading shown when the page has no hero. Defaults to the page title. */
 	heading?: string;
+	/** The trail after Home. Leave it out on the home page, which has no breadcrumbs. */
+	breadcrumbs?: Array<{ label: string; path: string }>;
+	/** False on page 2 and later of a list: the last breadcrumb then links to page 1. */
+	lastCrumbIsCurrent?: boolean;
 }
 
-const { page, heading } = Astro.props;
+const { page, heading, breadcrumbs = [], lastCrumbIsCurrent = true } = Astro.props;
+const hasTrail = breadcrumbs.length > 0;
+// The hero block renders PageHeader with these, so it matches every other page.
+Astro.locals.breadcrumbs = hasTrail ? breadcrumbs : undefined;
+Astro.locals.lastCrumbIsCurrent = lastCrumbIsCurrent;
 const title = heading ?? page.data.title;
 const titleEdit = heading === undefined ? page.edit.title : {};
 const blocks = page.data.content ?? [];
@@ -20,7 +29,10 @@ const blocks = page.data.content ?? [];
 const hasHero = blocks.some((block) => block._type === "marketing_hero");
 ---
 
-{!hasHero && (
+{!hasHero && hasTrail && (
+	<PageHeader title={title} breadcrumbs={breadcrumbs} titleAttrs={titleEdit} {lastCrumbIsCurrent} />
+)}
+{!hasHero && !hasTrail && (
 	<Container as="header" class="pt-16">
 		<h1 class="text-4xl font-semibold tracking-tight sm:text-5xl" {...titleEdit}>
 			{title}

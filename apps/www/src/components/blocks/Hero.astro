@@ -1,13 +1,12 @@
 ---
-import ButtonLink from "@repo/ui/astro/ButtonLink";
 import Container from "@repo/ui/astro/Container";
 import { cn } from "@repo/ui/lib/utils";
 import { sanitizeHref } from "emdash";
-import { Image } from "emdash/ui";
-import { ArrowRight } from "lucide-react";
 
-import { CalPopup } from "../cal-popup.tsx";
+import PageHeader from "../PageHeader.astro";
 import { TextEffect } from "../text-effect.tsx";
+import HeroActions from "./HeroActions.astro";
+import HeroEyebrow from "./HeroEyebrow.astro";
 import type { BlockProps } from "./types.ts";
 
 type Props = BlockProps<"marketing_hero">;
@@ -36,82 +35,62 @@ const secondary =
 	value.secondary_cta_label && value.secondary_cta_url
 		? { label: value.secondary_cta_label, url: sanitizeHref(value.secondary_cta_url) }
 		: undefined;
-const eyebrowClass =
-	"mb-4 inline-flex min-h-8 items-center gap-2 rounded-full border bg-muted px-3 text-sm font-medium";
+// On every page but home, PageView sets breadcrumbs. The hero then renders
+// PageHeader, so it looks the same as every other page's header.
+const breadcrumbs = Astro.locals.breadcrumbs;
+const homeTitleClass = cn(
+	"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
+	centered && "mx-auto",
+);
+const actions = {
+	primary,
+	secondary,
+	booking: value.primary_cta_url === BOOKING_URL,
+	image,
+	caption: image_caption,
+	centered,
+};
+const effect = {
+	preset: "fade-in-blur",
+	per: "word",
+	speedReveal: 1.1,
+	speedSegment: 0.75,
+	delay: 0.25,
+} as const;
 ---
 
-<section id={anchor_id || undefined} class="py-16 sm:py-24">
-	<Container class={cn(centered && "text-center")}>
-		{eyebrow && eyebrowUrl ? (
-			<a href={eyebrowUrl} class={cn(eyebrowClass, "min-h-11 no-underline hover:border-input")}>
-				{eyebrow}
-				<ArrowRight aria-hidden="true" className="size-4" />
-			</a>
-		) : (
-			eyebrow && <p class={eyebrowClass}>{eyebrow}</p>
-		)}
-		{animate_headline ? (
-			<TextEffect
-				client:load
-				as="h1"
-				preset="fade-in-blur"
-				per="word"
-				speedReveal={1.1}
-				speedSegment={0.75}
-				delay={0.25}
-				className={cn(
-					"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
-					centered && "mx-auto",
-				)}
-				text={headline}
-			/>
-		) : (
-			<h1
-				class={cn(
-					"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
-					centered && "mx-auto",
-				)}
-			>
-				{headline}
-			</h1>
-		)}
-		{subheadline && (
-			<p
-				class={cn("mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl", centered && "mx-auto")}
-			>
-				{subheadline}
-			</p>
-		)}
-		{(primary || secondary) && (
-			<div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
-				{primary && value.primary_cta_url === BOOKING_URL && (
-					<CalPopup client:load>{primary.label}</CalPopup>
-				)}
-				{primary && value.primary_cta_url !== BOOKING_URL && (
-					<ButtonLink href={primary.url} size="lg">
-						{primary.label}
-						<ArrowRight aria-hidden="true" />
-					</ButtonLink>
-				)}
-				{secondary && (
-					<ButtonLink href={secondary.url} size="lg" variant="outline">
-						{secondary.label}
-					</ButtonLink>
-				)}
-			</div>
-		)}
-		{image && (
-			<figure class="mt-12">
-				<Image
-					image={image}
-					loading="eager"
-					fetchpriority="high"
-					class="w-full rounded-xl border"
-				/>
-				{image_caption && (
-					<figcaption class="mt-2 text-sm text-muted-foreground">{image_caption}</figcaption>
-				)}
-			</figure>
-		)}
-	</Container>
-</section>
+{breadcrumbs ? (
+	<PageHeader
+		id={anchor_id || undefined}
+		title={headline}
+		intro={subheadline}
+		breadcrumbs={breadcrumbs}
+		lastCrumbIsCurrent={Astro.locals.lastCrumbIsCurrent}
+		eyebrow={eyebrow ? { label: eyebrow, url: eyebrowUrl } : null}
+		animateTitle={animate_headline}
+	>
+		<HeroActions {...actions} />
+	</PageHeader>
+) : (
+	<section id={anchor_id || undefined} class="py-16 sm:py-24">
+		<Container class={cn(centered && "text-center")}>
+			{eyebrow && <HeroEyebrow label={eyebrow} url={eyebrowUrl} />}
+			{animate_headline ? (
+				<TextEffect client:load as="h1" {...effect} className={homeTitleClass} text={headline} />
+			) : (
+				<h1 class={homeTitleClass}>{headline}</h1>
+			)}
+			{subheadline && (
+				<p
+					class={cn(
+						"mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl",
+						centered && "mx-auto",
+					)}
+				>
+					{subheadline}
+				</p>
+			)}
+			<HeroActions {...actions} />
+		</Container>
+	</section>
+)}
