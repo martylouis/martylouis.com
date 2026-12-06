@@ -25,13 +25,13 @@ const { primary, secondary, booking, image, caption, centered } = Astro.props;
 	<div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
 		{primary && booking && <CalPopup client:load>{primary.label}</CalPopup>}
 		{primary && !booking && (
-			<ButtonLink href={primary.url} size="lg">
+			<ButtonLink href={primary.url} size="md">
 				{primary.label}
 				<ArrowRight aria-hidden="true" />
 			</ButtonLink>
 		)}
 		{secondary && (
-			<ButtonLink href={secondary.url} size="lg" variant="outline">
+			<ButtonLink href={secondary.url} size="md" variant="outline">
 				{secondary.label}
 			</ButtonLink>
 		)}

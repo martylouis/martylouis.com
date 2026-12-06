@@ -22,7 +22,7 @@ export function CalPopup({ children }: { children: ReactNode }) {
 	}, []);
 	return (
 		<Button
-			size="lg"
+			size="md"
 			data-cal-namespace="discovery"
 			data-cal-link="martylouis/discovery"
 			data-cal-config='{"layout":"month_view"}'
