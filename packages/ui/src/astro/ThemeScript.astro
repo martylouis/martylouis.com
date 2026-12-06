@@ -1,0 +1,16 @@
+---
+/**
+ * Goes in <head>. Applies the saved theme, or the OS preference, before first
+ * paint so there is no flash. Pairs with the ThemeToggle component.
+ */
+---
+
+<script is:inline>
+	(function () {
+		var match = document.cookie.match(/(?:^|; )theme=(dark|light)/);
+		var dark = match
+			? match[1] === "dark"
+			: window.matchMedia("(prefers-color-scheme: dark)").matches;
+		document.documentElement.classList.toggle("dark", dark);
+	})();
+</script>

@@ -1,0 +1,1548 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "martylouis.com",
+		"description": "Marty Thierry's site: pages built from blocks and a list of work."
+	},
+	"settings": {
+		"title": "Marty Thierry",
+		"tagline": "Professional Web Design Without the Agency Overhead",
+		"seo": {
+			"titleSeparator": "|"
+		},
+		"social": {
+			"github": "martylouis",
+			"twitter": "martylouis",
+			"linkedin": "https://www.linkedin.com/in/martylouis/"
+		}
+	},
+	"blockTypes": [
+		{
+			"slug": "marketing_hero",
+			"label": "Hero",
+			"description": "A prominent page introduction with optional calls to action and media",
+			"icon": "sparkle",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Announcement (shown above the headline)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow_url",
+							"label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "centered",
+							"label": "Center the layout",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						},
+						{
+							"slug": "animate_headline",
+							"label": "Animate the headline",
+							"type": "boolean"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_features",
+			"label": "Features",
+			"description": "A grid of product or service features",
+			"icon": "squares-four",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "features",
+							"label": "Features",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"zap",
+											"shield",
+											"users",
+											"chart",
+											"code",
+											"globe",
+											"heart",
+											"star",
+											"check",
+											"lock",
+											"clock",
+											"cloud",
+											"building",
+											"leaf",
+											"gauge",
+											"thermometer",
+											"plug",
+											"bell",
+											"file",
+											"sun",
+											"trend"
+										]
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_testimonials",
+			"label": "Testimonials",
+			"description": "Customer quotes and attribution. The first quote is shown large",
+			"icon": "quotes",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the quotes)",
+							"type": "string"
+						},
+						{
+							"slug": "testimonials",
+							"label": "Testimonials",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "quote",
+										"label": "Quote (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "author",
+										"label": "Author name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "role",
+										"label": "Role or title",
+										"type": "string"
+									},
+									{
+										"slug": "company",
+										"label": "Company",
+										"type": "string"
+									},
+									{
+										"slug": "avatar",
+										"label": "Avatar (initials show when empty)",
+										"type": "image"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_pricing",
+			"label": "Pricing",
+			"description": "A comparison of up to three pricing plans",
+			"icon": "tag",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "plans",
+							"label": "Plans",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 3,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Plan name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "price",
+										"label": "Price",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "period",
+										"label": "Period",
+										"type": "string"
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{
+										"slug": "features",
+										"label": "Features (one per line)",
+										"type": "text"
+									},
+									{
+										"slug": "cta_label",
+										"label": "Button text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "cta_url",
+										"label": "Button link (starts with /, https://, mailto:, tel: or #)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "highlighted",
+										"label": "Highlight this plan",
+										"type": "boolean"
+									},
+									{
+										"slug": "badge",
+										"label": "Badge text, for example Most popular",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_faq",
+			"label": "FAQ",
+			"description": "A list of frequently asked questions",
+			"icon": "question",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "items",
+							"label": "Questions",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "question",
+										"label": "Question",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "answer",
+										"label": "Answer (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_logos",
+			"label": "Logo wall",
+			"description": "A scrolling row of customer or partner logos. Names without a logo show as text",
+			"icon": "buildings",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the logos)",
+							"type": "string"
+						},
+						{
+							"slug": "logos",
+							"label": "Logos",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 24,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Company name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "logo",
+										"label": "Logo",
+										"type": "image"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_split",
+			"label": "Text and image",
+			"description": "A headline, copy and checklist beside a photo",
+			"icon": "square-half",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{
+							"slug": "points",
+							"label": "Checklist (one item per line)",
+							"type": "text"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Link text",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Show the image first",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_stats",
+			"label": "Stats",
+			"description": "Headline numbers on a dark panel",
+			"icon": "chart-bar",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{
+							"slug": "stats",
+							"label": "Stats",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "value",
+										"label": "Value",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_cta",
+			"label": "Call to action",
+			"description": "A closing call to action over a photo or dark panel",
+			"icon": "cursor-click",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "image",
+							"label": "Background image",
+							"type": "image"
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_contact",
+			"label": "Contact options",
+			"description": "Cards that point readers to the right email address, phone number or page",
+			"icon": "address-book",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "options",
+							"label": "Contact options",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"email",
+											"support",
+											"sales",
+											"phone",
+											"chat",
+											"location"
+										]
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{
+										"slug": "link_label",
+										"label": "Link text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "link_url",
+										"label": "Link (starts with /, https://, mailto:, tel: or #)",
+										"type": "url",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_text",
+			"label": "Text",
+			"description": "Long-form text with headings, lists and links, for pages like About or Privacy",
+			"icon": "article",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "portableText",
+							"required": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "collection_list",
+			"label": "Collection list",
+			"description": "Shows entries from Services, Case studies, Testimonials, Team, FAQs or Posts.",
+			"icon": "list",
+			"category": "Site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "source",
+							"label": "Show entries from",
+							"type": "select",
+							"required": true,
+							"validation": {
+								"options": [
+									"work",
+									"testimonials",
+									"team",
+									"faqs"
+								]
+							}
+						},
+						{
+							"slug": "limit",
+							"label": "How many to show (blank shows all)",
+							"type": "integer",
+							"validation": {
+								"min": 1,
+								"max": 24
+							}
+						},
+						{
+							"slug": "link_label",
+							"label": "Link text under the list, for example View all",
+							"type": "string"
+						},
+						{
+							"slug": "link_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "form_embed",
+			"label": "Form",
+			"description": "Embeds a form built under Forms in the admin.",
+			"icon": "envelope",
+			"category": "Site",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Text above the form",
+							"type": "text"
+						},
+						{
+							"slug": "form_id",
+							"label": "Form slug (from Forms in the admin)",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}/",
+			"sortOrder": 1,
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"marketing_hero",
+							"marketing_features",
+							"marketing_testimonials",
+							"marketing_pricing",
+							"marketing_faq",
+							"marketing_logos",
+							"marketing_split",
+							"marketing_stats",
+							"marketing_cta",
+							"marketing_contact",
+							"marketing_text",
+							"collection_list",
+							"form_embed"
+						],
+						"maxItems": 20
+					}
+				}
+			]
+		},
+		{
+			"slug": "testimonials",
+			"label": "Testimonials",
+			"labelSingular": "Testimonial",
+			"routable": false,
+			"sortOrder": 5,
+			"titleField": "author",
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "author",
+					"label": "Author name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Role or title",
+					"type": "string"
+				},
+				{
+					"slug": "company",
+					"label": "Company",
+					"type": "string"
+				},
+				{
+					"slug": "quote",
+					"label": "Quote",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "avatar",
+					"label": "Photo (initials show when empty)",
+					"type": "image"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower numbers show first)",
+					"type": "integer",
+					"defaultValue": 0,
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "team",
+			"label": "Team",
+			"labelSingular": "Team member",
+			"routable": false,
+			"sortOrder": 6,
+			"titleField": "name",
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "name",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Role",
+					"type": "string"
+				},
+				{
+					"slug": "bio",
+					"label": "Short bio",
+					"type": "text"
+				},
+				{
+					"slug": "photo",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower numbers show first)",
+					"type": "integer",
+					"defaultValue": 0,
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "faqs",
+			"label": "FAQs",
+			"labelSingular": "FAQ",
+			"routable": false,
+			"sortOrder": 7,
+			"titleField": "question",
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "question",
+					"label": "Question",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "answer",
+					"label": "Answer (leave a blank line between paragraphs)",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order (lower numbers show first)",
+					"type": "integer",
+					"defaultValue": 0,
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "work",
+			"label": "Work",
+			"labelSingular": "Work Entry",
+			"urlPattern": "/work/{slug}/",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true,
+					"validation": {
+						"maxLength": 70
+					}
+				},
+				{
+					"slug": "summary",
+					"label": "Summary (shown on cards and in search results)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "url",
+					"label": "Live site link",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|https?://.+)$"
+					}
+				},
+				{
+					"slug": "theme",
+					"label": "Card background color, for example #464b5c",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|#[0-9a-fA-F]{6})$"
+					}
+				},
+				{
+					"slug": "featured_image",
+					"label": "Screenshot",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			],
+			"dateField": "publishedAt"
+		}
+	],
+	"taxonomies": [],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Work",
+					"url": "/work/"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about/"
+				}
+			]
+		},
+		{
+			"name": "footer_legal",
+			"label": "Legal",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Privacy policy",
+					"url": "/privacy/"
+				}
+			]
+		}
+	],
+	"redirects": [],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "m10",
+							"centered": true,
+							"animate_headline": true,
+							"headline": "Professional Web Design Without the Agency Overhead",
+							"subheadline": "Direct designer access, faster turnaround times, and predictable pricing to keep your projects moving.",
+							"primary_cta_label": "Book a Discovery Call",
+							"primary_cta_url": "#book"
+						},
+						{
+							"_type": "collection_list",
+							"_version": 1,
+							"_key": "m11",
+							"anchor_id": "work",
+							"headline": "Recent work",
+							"source": "work",
+							"link_label": "All work",
+							"link_url": "/work/"
+						}
+					]
+				}
+			},
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "h-about",
+							"headline": "About",
+							"subheadline": "Marty is a designer and developer based out of Destin, FL."
+						},
+						{
+							"_type": "marketing_text",
+							"_version": 1,
+							"_key": "m12",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "m13",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "m14",
+											"text": "Write this page in the admin.",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "privacy",
+				"slug": "privacy",
+				"status": "published",
+				"data": {
+					"title": "Privacy Policy",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "h-privacy",
+							"headline": "Privacy Policy",
+							"subheadline": "How this site collects, uses and protects your information."
+						},
+						{
+							"_type": "marketing_text",
+							"_version": 1,
+							"_key": "m15",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "m16",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "m17",
+											"text": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem aliquam animi corrupti fugiat eligendi eos dolor enim adipisci obcaecati reprehenderit veniam maxime esse, modi perspiciatis eum, nihil magni sapiente hic?",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "m18",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "m19",
+											"text": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio provident tenetur, necessitatibus, velit sint eveniet iste culpa iure obcaecati minus perspiciatis, in commodi. Perspiciatis corporis accusamus neque temporibus laboriosam ipsum.",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"work": [
+			{
+				"id": "evolvclaims",
+				"slug": "evolvclaims",
+				"status": "published",
+				"data": {
+					"title": "Evolv Claims",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://evolvclaims.com",
+					"theme": "#04ade9",
+					"content": [],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YFPDFV6G63TFB8H88YD3.01M942YGEW3GVNCVZ4YJK0D7A5.jpg",
+							"filename": "evolvclaims.jpg",
+							"alt": "EvolvClaims.com"
+						}
+					}
+				}
+			},
+			{
+				"id": "coastalstatesreno",
+				"slug": "coastalstatesreno",
+				"status": "published",
+				"data": {
+					"title": "Coastal States Renovations",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://coastalstatesreno.com",
+					"theme": "#9fa8b2",
+					"content": [],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YDQS2AGPZ26PR9Z43A8M.01M942YEVFR8S15E7HM7F6SFT5.jpg",
+							"filename": "coastalstatesreno.jpg",
+							"alt": "coastalstatesreno.com"
+						}
+					}
+				}
+			},
+			{
+				"id": "beachnaround",
+				"slug": "beachnaround",
+				"status": "published",
+				"data": {
+					"title": "BeachnAround",
+					"summary": "",
+					"url": "",
+					"theme": "#e8faee",
+					"content": [],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YDDZ4HMG8B2JC1QMJEYY.01M942YEZ01Z4MAAPDTD1K2RTQ.jpg",
+							"filename": "beachnaround.jpg",
+							"alt": "BeachnAround"
+						}
+					}
+				}
+			},
+			{
+				"id": "wattsware",
+				"slug": "wattsware",
+				"status": "published",
+				"data": {
+					"title": "Wattsware",
+					"summary": "Brandon Watts, a PR technology expert, needed an update for his startup company website. To achieve this quickly, we set up a WordPress site and customized it.",
+					"url": "",
+					"theme": "#f3f5f6",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m8",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m9",
+									"text": "PR tech expert Brandon Watts got a website makeover! We used WordPress for a speedy setup, but stay tuned for the future: a fully static site with Astro and Storyblok.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YJMEJP32HRH31B7JYQNG.01M942YK9512PPXZ1V2P43F0W2.jpg",
+							"filename": "wattsware.jpg",
+							"alt": "Wattsware.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "manateeair",
+				"slug": "manateeair",
+				"status": "published",
+				"data": {
+					"title": "Manatee Heating & Air",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://manateeair.com",
+					"theme": "#bec9d5",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m7",
+									"text": "Lisa Kelly and her team had been stuck with the same small, static website for years. They desired a revamp and needed a way to collect leads. We collaborated with Lisa to develop a new website with a professional design, easy to update, and custom forms to capture each lead tailored to her customers' needs.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YHAE1ZWK93EDF6YJ9M1A.01M942YHR126AVATJ7CR3BCS84.jpg",
+							"filename": "manateeair.jpg",
+							"alt": "manateeair.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "redhorsecorp",
+				"slug": "redhorsecorp",
+				"status": "published",
+				"data": {
+					"title": "Red Horse Corporation",
+					"summary": "We partnered with Redhorse Corp. to revamp their website, giving it a modern and professional look to attract top talent.",
+					"url": "https://redhorsecorp.com",
+					"theme": "#c7c7c5",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m5",
+									"text": "Government contractor Redhorse Corp. needed a new website for their rapidly growing company. We refreshed their site to look more modern and professional, which helped them attract the best job candidates.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YJG77Q2R89BDXV2AK0WS.01M942YKAD0RAGE0502RJY4Q45.jpg",
+							"filename": "redhorsecorp.jpg",
+							"alt": "Red Horse Corporation homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "gulfrealty30a",
+				"slug": "gulfrealty30a",
+				"status": "published",
+				"data": {
+					"title": "Gulf Realty 30A",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://gulfrealty30a.com",
+					"theme": "#e9ecf0",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m3",
+									"text": "Brooks Wade launched Gulf Realty 30A, his real estate brokerage, as the market in Northwest Florida was booming. We designed and built a website, integrated it with his IDX platform, and created a logo, signage, and business collateral to promote the business.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YGRTCX5Y1Q2W1E3R748J.01M942YHE7W704R8FMHNJW15JR.jpg",
+							"filename": "gulfrealty30a.jpg",
+							"alt": "gulfrealty30a.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "guardianmobilemarine",
+				"slug": "guardianmobilemarine",
+				"status": "published",
+				"data": {
+					"title": "Guardian Mobile Marine",
+					"summary": "",
+					"url": "",
+					"theme": "#0291fd",
+					"content": [],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YFT2GFHQKBDKJG9WRDKH.01M942YHGG36NBD4G9VV3HSMQ6.jpg",
+							"filename": "guardianmobilemarine.jpg",
+							"alt": "guardianmobilemarine.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "chargerenterprises",
+				"slug": "chargerenterprises",
+				"status": "published",
+				"data": {
+					"title": "Charger Enterprises",
+					"summary": "",
+					"url": "https://chargerenterprises.com",
+					"theme": "#c0dbe4",
+					"content": [],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YCVDR6Q8XQDPC4W5G619.01M942YEBQ8487Y0C0F7XZGBR1.jpg",
+							"filename": "chargerenterprises.jpg",
+							"alt": "chargerenterprises.com homepage screenshot"
+						}
+					}
+				}
+			},
+			{
+				"id": "evanstire",
+				"slug": "evanstire",
+				"status": "published",
+				"data": {
+					"title": "Evans Tire & Auto",
+					"summary": "dolore aute reprehenderit deserunt aliquip est consequat duis ex labore pariatur velit dolor exercitation duis duis excepteur fugiat fugiat non consequat mollit",
+					"url": "https://evanstire.com",
+					"theme": "#464b5c",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "m0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "m1",
+									"text": "Eddie Valenzuela, Jenny Mendoza, and the Mancuso Media team partnered with Evans Tire & Auto, a chain of tire shops in San Diego, CA, to create a tailored WordPress website. The site featured locations, promotions, services, and custom integrations. We built a custom WordPress site to meet their requirements.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"url": "https://martylouis-www.marty-louis-co.workers.dev/_emdash/api/media/file/01M942YF8Z8XS1QZ5QWBG17BM0.01M942YFWJ6S2YYJJK6T1D4GYA.jpg",
+							"filename": "evanstire.jpg",
+							"alt": "evanstire.com homepage screenshot"
+						}
+					}
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,43 @@
+---
+import { cardVariants } from "../lib/card-variants.ts";
+import { cn } from "../lib/utils.ts";
+
+/**
+ * A card whose heading is the link. The link is stretched over the whole card
+ * so the click target is large, while screen readers hear one link named by
+ * the heading instead of a block of text.
+ */
+interface Props {
+	href?: string;
+	title: string;
+	headingLevel?: 2 | 3;
+	class?: string;
+}
+
+const { href, title, headingLevel = 3, class: className } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+---
+
+<article
+	class={cn(
+		cardVariants(),
+		"relative h-full overflow-visible",
+		href && "transition-shadow focus-within:ring-2 focus-within:ring-ring hover:ring-foreground/20",
+		className,
+	)}
+>
+	<slot name="media" />
+	<Heading class="text-xl font-semibold">
+		{href ? (
+			<a href={href} class="no-underline after:absolute after:inset-0 focus-visible:outline-none">
+				{title}
+			</a>
+		) : (
+			title
+		)}
+	</Heading>
+	<div class="mt-2 flex-1 text-muted-foreground">
+		<slot />
+	</div>
+	<slot name="footer" />
+</article>

@@ -1,0 +1,10 @@
+{
+	"extends": "@repo/config/tsconfig/react-library.json",
+	"compilerOptions": {
+		"paths": {
+			"@repo/ui/*": ["./src/*"]
+		},
+		"types": ["node"]
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts"]
+}

@@ -1,0 +1,42 @@
+---
+import Card from "@repo/ui/astro/Card";
+
+import { toParagraphs } from "../../lib/text.ts";
+import Avatar from "../Avatar.astro";
+
+/** Quote cards. Shared by the Testimonials block and the testimonials collection list. */
+interface Props {
+	items: Array<{
+		quote: string;
+		author: string;
+		role?: string | null;
+		company?: string | null;
+		avatar?: Parameters<typeof Avatar>[0]["image"];
+	}>;
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+	{items.map((item) => (
+		<li>
+			<Card as="figure" class="h-full">
+				<blockquote class="flex-1 space-y-3 text-lg">
+					{toParagraphs(item.quote).map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</blockquote>
+				<figcaption class="mt-6 flex items-center gap-3">
+					<Avatar name={item.author} image={item.avatar} />
+					<span>
+						<span class="block font-semibold">{item.author}</span>
+						<span class="block text-sm text-muted-foreground">
+							{[item.role, item.company].filter(Boolean).join(", ")}
+						</span>
+					</span>
+				</figcaption>
+			</Card>
+		</li>
+	))}
+</ul>

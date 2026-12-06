@@ -1,0 +1,25 @@
+---
+import { buttonVariants } from "../lib/button-variants.ts";
+import { cn } from "../lib/utils.ts";
+
+/**
+ * First focusable element on the page (WCAG 2.4.1). Hidden until focused.
+ * The target needs tabindex="-1" so focus actually moves; <Main> does that.
+ */
+interface Props {
+	href?: string;
+	label?: string;
+}
+
+const { href = "#main", label = "Skip to content" } = Astro.props;
+---
+
+<a
+	href={href}
+	class={cn(
+		buttonVariants(),
+		"sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100",
+	)}
+>
+	{label}
+</a>

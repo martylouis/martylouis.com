@@ -1,0 +1,167 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Main from "@repo/ui/astro/Main";
+import SiteHeader from "@repo/ui/astro/SiteHeader";
+import SkipLink from "@repo/ui/astro/SkipLink";
+import ThemeScript from "@repo/ui/astro/ThemeScript";
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+
+import { site } from "../../site.config.ts";
+import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Logo from "../components/Logo.astro";
+import { breadcrumbList, organization, type JsonLdNode } from "../lib/jsonld.ts";
+import { canonicalUrl, resolveSiteIdentity, SITE_ORIGIN, socialLinks } from "../lib/site.ts";
+
+import "../styles/global.css";
+
+interface Props {
+	/** Page title without the site name. Omit on the home page. */
+	title?: string;
+	/** Set when the <title> should differ from the on-page heading. */
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	/** Override only for pages whose canonical is a different URL. */
+	canonical?: string | null;
+	robots?: string | null;
+	pageType?: "website" | "article";
+	articleMeta?: {
+		publishedTime?: string | null;
+		modifiedTime?: string | null;
+		author?: string | null;
+	};
+	/** The entry this page renders, so the SEO panel in the admin applies. */
+	content?: { collection: string; id: string; slug?: string | null };
+	/** Trail from the home page to this page. The home entry is added for you. */
+	breadcrumbs?: Array<{ label: string; path: string }>;
+	/** Extra structured data for this page, for example a FAQPage. */
+	jsonLd?: Array<JsonLdNode | null>;
+}
+
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	robots,
+	pageType = "website",
+	articleMeta,
+	content,
+	breadcrumbs = [],
+	jsonLd = [],
+} = Astro.props;
+
+const [settingsResult, primaryResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+]);
+
+if (Astro.cache?.enabled) {
+	for (const result of [settingsResult, primaryResult]) {
+		Astro.cache.set(result.cacheHint);
+	}
+}
+
+const settings = settingsResult.data;
+const { siteTitle, siteTagline, siteLogo, titleSeparator } = resolveSiteIdentity(settings);
+const fullTitle = title
+	? title.includes(siteTitle)
+		? title
+		: `${title} ${titleSeparator} ${siteTitle}`
+	: siteTagline
+		? `${siteTitle} ${titleSeparator} ${siteTagline}`
+		: siteTitle;
+
+// A menu item with the CSS class "button" becomes a call-to-action button in the header.
+const WHITESPACE = /\s+/;
+const menuItems = primaryResult.data?.items ?? [];
+const isButton = (item: (typeof menuItems)[number]) =>
+	item.cssClasses?.split(WHITESPACE).includes("button") ?? false;
+const navItems = menuItems.filter((item) => !isButton(item));
+const navActions = menuItems.filter(isButton);
+
+const social = socialLinks(settings);
+
+const canonicalHref = canonical ?? canonicalUrl(Astro.url.pathname);
+const trail = [{ label: "Home", url: canonicalUrl("/") }].concat(
+	breadcrumbs.map((crumb) => ({ label: crumb.label, url: canonicalUrl(crumb.path) })),
+);
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType,
+	title: fullTitle,
+	pageTitle: pageTitle ?? title ?? siteTitle,
+	description: description || siteTagline || undefined,
+	canonical: canonicalHref,
+	image,
+	content,
+	seo: { ogImage: image, robots },
+	articleMeta,
+	siteName: siteTitle,
+	siteUrl: SITE_ORIGIN,
+	breadcrumbs:
+		breadcrumbs.length > 0 ? trail.map((item) => ({ name: item.label, url: item.url })) : [],
+});
+
+const structuredData = [
+	Astro.url.pathname === "/"
+		? organization({
+				name: siteTitle,
+				url: canonicalUrl("/"),
+				logo: siteLogo?.url ? new URL(siteLogo.url, SITE_ORIGIN).href : null,
+				sameAs: social.map((item) => item.url),
+			})
+		: null,
+	breadcrumbList(trail),
+	...jsonLd,
+];
+
+const isLoggedIn = Boolean(Astro.locals.user);
+---
+
+<!doctype html>
+<html lang={site.lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		{structuredData.map((data) => (
+			<JsonLd data={data} />
+		))}
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<ThemeScript />
+	</head>
+	<body class="flex min-h-dvh flex-col">
+		<EmDashBodyStart page={pageCtx} />
+		<SkipLink />
+		<SiteHeader siteTitle={siteTitle} logo={siteLogo} items={navItems} actions={navActions}>
+			<Logo slot="logo" label="martylouis.com" class="size-10" />
+			{isLoggedIn && (
+				<ButtonLink
+					slot="actions-start"
+					href="/_emdash/admin"
+					variant="ghost"
+					size="sm"
+					class="min-h-11"
+				>
+					Admin
+				</ButtonLink>
+			)}
+		</SiteHeader>
+		<Main class="flex-1">
+			<slot />
+		</Main>
+		<Footer />
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

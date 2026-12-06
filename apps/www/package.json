@@ -1,0 +1,55 @@
+{
+	"name": "@repo/www",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"typecheck": "wrangler types && astro check",
+		"test": "node scripts/verify.mjs",
+		"test:a11y": "playwright test tests/a11y.spec.ts --trace off",
+		"test:seo": "playwright test tests/seo.spec.ts --trace off",
+		"deploy": "wrangler deploy",
+		"cf-typegen": "wrangler types",
+		"emdash": "emdash",
+		"seed": "node scripts/seed-local.mjs",
+		"test:only": "playwright test --trace off",
+		"deploy:preview": "wrangler versions upload"
+	},
+	"dependencies": {
+		"@astrojs/cloudflare": "catalog:",
+		"@astrojs/react": "catalog:",
+		"@base-ui/react": "catalog:",
+		"@calcom/embed-react": "catalog:",
+		"@emdash-cms/cloudflare": "catalog:",
+		"@emdash-cms/plugin-forms": "catalog:",
+		"@fontsource-variable/roboto-mono": "catalog:",
+		"@repo/ui": "workspace:*",
+		"@tailwindcss/typography": "catalog:",
+		"@tailwindcss/vite": "catalog:",
+		"astro": "catalog:",
+		"emdash": "catalog:",
+		"lucide-react": "catalog:",
+		"motion": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"tailwindcss": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@axe-core/playwright": "catalog:",
+		"@cloudflare/workers-types": "catalog:",
+		"@playwright/test": "catalog:",
+		"@repo/config": "workspace:*",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:",
+		"wrangler": "catalog:"
+	},
+	"emdash": {
+		"seed": "seed/seed.json"
+	}
+}

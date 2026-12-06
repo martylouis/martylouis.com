@@ -1,0 +1,96 @@
+---
+import Container from "@repo/ui/astro/Container";
+import { cn } from "@repo/ui/lib/utils";
+import { sanitizeHref } from "emdash";
+
+import PageHeader from "../PageHeader.astro";
+import { TextEffect } from "../text-effect.tsx";
+import HeroActions from "./HeroActions.astro";
+import HeroEyebrow from "./HeroEyebrow.astro";
+import type { BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_hero">;
+
+const { value } = Astro.props;
+const {
+	anchor_id,
+	eyebrow,
+	headline,
+	subheadline,
+	image,
+	image_caption,
+	centered,
+	animate_headline,
+} = value;
+
+/** A primary button link of "#book" opens the Cal.com booking popup. */
+const BOOKING_URL = "#book";
+
+const eyebrowUrl = value.eyebrow_url ? sanitizeHref(value.eyebrow_url) : undefined;
+const primary =
+	value.primary_cta_label && value.primary_cta_url
+		? { label: value.primary_cta_label, url: sanitizeHref(value.primary_cta_url) }
+		: undefined;
+const secondary =
+	value.secondary_cta_label && value.secondary_cta_url
+		? { label: value.secondary_cta_label, url: sanitizeHref(value.secondary_cta_url) }
+		: undefined;
+// On every page but home, PageView sets breadcrumbs. The hero then renders
+// PageHeader, so it looks the same as every other page's header.
+const breadcrumbs = Astro.locals.breadcrumbs;
+const homeTitleClass = cn(
+	"max-w-3xl font-display text-4xl font-normal tracking-tight sm:text-6xl",
+	centered && "mx-auto",
+);
+const actions = {
+	primary,
+	secondary,
+	booking: value.primary_cta_url === BOOKING_URL,
+	image,
+	caption: image_caption,
+	centered,
+};
+const effect = {
+	preset: "fade-in-blur",
+	per: "word",
+	speedReveal: 1.1,
+	speedSegment: 0.75,
+	delay: 0.25,
+} as const;
+---
+
+{breadcrumbs ? (
+	<PageHeader
+		id={anchor_id || undefined}
+		title={headline}
+		intro={subheadline}
+		breadcrumbs={breadcrumbs}
+		lastCrumbIsCurrent={Astro.locals.lastCrumbIsCurrent}
+		eyebrow={eyebrow ? { label: eyebrow, url: eyebrowUrl } : null}
+		animateTitle={animate_headline}
+	>
+		<HeroActions {...actions} />
+	</PageHeader>
+) : (
+	<section id={anchor_id || undefined} class="py-16 sm:py-24">
+		<Container class={cn(centered && "text-center")}>
+			{eyebrow && <HeroEyebrow label={eyebrow} url={eyebrowUrl} />}
+			{animate_headline ? (
+				<TextEffect client:load as="h1" {...effect} className={homeTitleClass} text={headline} />
+			) : (
+				<h1 class={homeTitleClass}>{headline}</h1>
+			)}
+			{subheadline && (
+				<p
+					class={cn(
+						"mt-6 max-w-2xl font-reading text-lg text-muted-foreground sm:text-xl",
+						centered && "mx-auto",
+					)}
+				>
+					{subheadline}
+				</p>
+			)}
+			<HeroActions {...actions} />
+		</Container>
+	</section>
+)}

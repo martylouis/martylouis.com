@@ -1,0 +1,39 @@
+---
+import { Form } from "@emdash-cms/plugin-forms/ui";
+import Section from "@repo/ui/astro/Section";
+
+import { toParagraphs } from "../../lib/text.ts";
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"form_embed">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	size="prose"
+>
+	<SectionHeading id={id} headline={value.headline} class="mb-6" />
+	<div class="space-y-3 text-muted-foreground">
+		{toParagraphs(value.body).map((paragraph) => (
+			<p>{paragraph}</p>
+		))}
+	</div>
+	<div class="mt-6" data-form-slot={value.form_id}>
+		<Form id={value.form_id} />
+	</div>
+	{Astro.locals.user && (
+		<p class="mt-4 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+			Only signed-in editors see this note. If no form shows above, create one with the slug
+			<code>{value.form_id}</code> under{" "}
+			<a href="/_emdash/admin" class="underline">
+				Forms in the admin
+			</a>
+			.
+		</p>
+	)}
+</Section>

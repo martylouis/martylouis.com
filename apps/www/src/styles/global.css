@@ -1,0 +1,164 @@
+/* Tailwind is imported once, here. @repo/ui/styles.css adds the tokens and scans packages/ui. */
+@import "tailwindcss";
+@import "@repo/ui/styles.css";
+@import "./typeset.css";
+@import "@fontsource-variable/roboto-mono";
+
+@plugin "@tailwindcss/typography";
+
+/* Typeset fonts. Geist Serif and iA Writer are SIL OFL, self-hosted from ./fonts. */
+/* The Geist Serif variable file has only an ELSH (shape) axis, no wght, so it is one weight. */
+@font-face {
+	font-family: "Geist Serif Variable";
+	src: url("./fonts/GeistSerif-Variable.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "iA Writer Quattro V";
+	src: url("./fonts/iAWriterQuattroV.ttf") format("truetype");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "iA Writer Quattro V";
+	src: url("./fonts/iAWriterQuattroV-Italic.ttf") format("truetype");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--font-geist-serif: "Geist Serif Variable", serif;
+	--font-ia-writer-quattro: "iA Writer Quattro V", sans-serif;
+	--font-roboto-mono: "Roboto Mono Variable", monospace;
+}
+
+/* Three fonts: iA Writer Quattro for body and headings, Geist Serif for h1 page titles (font-display), Roboto Mono for code. */
+@theme inline {
+	--font-sans: var(--font-ia-writer-quattro);
+	--font-heading: var(--font-ia-writer-quattro);
+	--font-display: var(--font-geist-serif);
+	--font-reading: var(--font-ia-writer-quattro);
+	--font-mono: var(--font-roboto-mono);
+}
+
+.typeset-changelog {
+	--typeset-font-body: var(--font-ia-writer-quattro);
+	--typeset-font-heading: var(--font-ia-writer-quattro);
+	--typeset-font-mono: var(--font-roboto-mono);
+	--typeset-size: 16px;
+	--typeset-leading: 1.6;
+	--typeset-flow: 1em;
+}
+
+/*
+ * Forms built in the admin are rendered by @emdash-cms/plugin-forms with its
+ * own .ec-form markup. These rules dress that markup in our tokens so forms
+ * match the rest of the site and keep the same focus ring and target sizes.
+ */
+@layer components {
+	.ec-form {
+		--ec-form-accent: var(--primary);
+		@apply grid gap-6 text-sm;
+	}
+
+	.ec-form fieldset {
+		@apply m-0 grid min-w-0 gap-0 border-0 p-0;
+	}
+
+	/* Label and legend: shadcn Label (text-sm, medium). A label wraps its control, so it stacks. */
+	.ec-form label,
+	.ec-form legend {
+		@apply grid gap-2 text-sm leading-snug font-medium select-none;
+	}
+
+	.ec-form legend {
+		@apply mb-1;
+	}
+
+	/* A checkbox or radio label sits on one line, like a horizontal shadcn Field. */
+	.ec-form label:has(> input[type="checkbox"]),
+	.ec-form label:has(> input[type="radio"]) {
+		@apply choice-row;
+	}
+
+	/* Text inputs, select and textarea: shadcn Input and Textarea. */
+	.ec-form input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"]),
+	.ec-form select,
+	.ec-form textarea {
+		@apply h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-base font-normal text-foreground shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30;
+	}
+
+	/* Select: shadcn SelectTrigger (base-vega), with a chevron in place of the native arrow. */
+	.ec-form select {
+		@apply appearance-none pr-8;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.75rem center;
+	}
+
+	.ec-form textarea {
+		@apply field-sizing-content h-auto min-h-16 py-2;
+	}
+
+	/*
+	 * Checkbox and radio: shadcn Checkbox and RadioGroupItem, drawn with CSS so no JavaScript
+	 * is needed. Markdown task lists in typeset content use the same look.
+	 */
+	:is(.ec-form, .typeset) input[type="checkbox"],
+	.ec-form input[type="radio"] {
+		@apply relative m-0 grid size-4 shrink-0 cursor-pointer appearance-none place-content-center border border-input bg-background shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30;
+	}
+
+	:is(.ec-form, .typeset) input[type="checkbox"] {
+		@apply rounded-[4px];
+	}
+
+	.ec-form input[type="radio"] {
+		@apply rounded-full;
+	}
+
+	:is(.ec-form, .typeset) input[type="checkbox"]:checked,
+	.ec-form input[type="radio"]:checked {
+		@apply border-primary bg-primary text-primary-foreground;
+	}
+
+	:is(.ec-form, .typeset) input[type="checkbox"]:checked::after {
+		content: "";
+		@apply size-3.5 bg-current;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	.ec-form input[type="radio"]:checked::after {
+		content: "";
+		@apply size-2 rounded-full bg-current;
+	}
+
+	.ec-form [aria-invalid="true"] {
+		@apply border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40;
+	}
+
+	.ec-form [class*="error"] {
+		@apply text-sm font-normal text-destructive;
+	}
+
+	.ec-form [class*="help"] {
+		@apply text-sm font-normal text-muted-foreground;
+	}
+
+	/* Submit: the same primary button as ButtonLink. */
+	.ec-form button {
+		@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 justify-self-start rounded-md border-0 bg-primary px-4 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50;
+	}
+
+	/* Task list boxes in Markdown are read-only (disabled), but should not look faded. */
+	.typeset li.task-list-item > input[type="checkbox"] {
+		@apply me-2 inline-grid cursor-default align-[-0.15em] disabled:opacity-100;
+	}
+}

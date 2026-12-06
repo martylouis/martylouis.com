@@ -1,0 +1,34 @@
+---
+import Section from "@repo/ui/astro/Section";
+import { Image } from "emdash/ui";
+
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_logos">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	class="py-10 sm:py-12"
+>
+	{value.headline && (
+		<h2 id={id} class="mb-6 text-center text-sm font-semibold text-muted-foreground">
+			{value.headline}
+		</h2>
+	)}
+	<ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+		{value.logos.map((item) => (
+			<li class="text-lg font-semibold text-muted-foreground">
+				{item.logo ? (
+					<Image image={item.logo} alt={item.name} height={40} class="h-10 w-auto" />
+				) : (
+					item.name
+				)}
+			</li>
+		))}
+	</ul>
+</Section>

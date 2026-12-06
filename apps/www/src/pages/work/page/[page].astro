@@ -1,0 +1,57 @@
+---
+import { getEmDashEntry } from "emdash";
+
+import PageHeader from "../../../components/PageHeader.astro";
+import PageView from "../../../components/PageView.astro";
+import WorkListing from "../../../components/WorkListing.astro";
+import Base from "../../../layouts/Base.astro";
+import { WORK_INTRO, getWorkPage, routes } from "../../../lib/collections.ts";
+
+// /work/page/2/ and later. Page 1 is /work/.
+const raw = Astro.params.page ?? "";
+const page = /^[1-9][0-9]*$/.test(raw) ? Number(raw) : Number.NaN;
+if (!Number.isSafeInteger(page)) return Astro.rewrite("/404/");
+if (page === 1) return Astro.redirect(routes.work.index, 301);
+
+// The h1 and breadcrumbs match page 1, which takes its title from the "work" page.
+const [work, { entry: indexPage, cacheHint: indexCache }] = await Promise.all([
+	getWorkPage(page),
+	getEmDashEntry("pages", "work"),
+]);
+if (work.error) throw work.error;
+if (work.entries.length === 0) return Astro.rewrite("/404/");
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(work.cacheHint);
+	if (indexPage) Astro.cache.set(indexCache);
+}
+
+// Pagination is not a level in the hierarchy. The top of the page (the "work"
+// page's blocks, or the default header) and the breadcrumbs are the same as on
+// page 1. Only <title>, the description and the "Work" link differ.
+const heading = indexPage?.data.title ?? routes.work.label;
+const crumbs = [{ label: heading, path: routes.work.index }];
+---
+
+<Base
+	title={`${heading} – Page ${page}`}
+	description={`Older work, page ${page}.`}
+	breadcrumbs={crumbs}
+>
+	{indexPage ? (
+		<PageView page={indexPage} breadcrumbs={crumbs} lastCrumbIsCurrent={false} />
+	) : (
+		<PageHeader
+			title={heading}
+			intro={WORK_INTRO}
+			breadcrumbs={crumbs}
+			lastCrumbIsCurrent={false}
+		/>
+	)}
+	<WorkListing
+		entries={work.entries}
+		page={page}
+		perPage={work.perPage}
+		totalItems={work.totalItems}
+	/>
+</Base>

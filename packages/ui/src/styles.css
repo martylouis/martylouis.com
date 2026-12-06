@@ -1,0 +1,234 @@
+/*
+ * @repo/ui design tokens and base styles.
+ *
+ * The app imports Tailwind once, then this file:
+ *
+ *   @import "tailwindcss";
+ *   @import "@repo/ui/styles.css";
+ *
+ * The @source line below tells Tailwind to scan this package. Without it,
+ * utility classes that are only used inside packages/ui are silently dropped
+ * from the app's CSS.
+ */
+@source ".";
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme: shadcn mist, neutral primary, in oklch as shadcn writes it.
+ * Keep in step with lib/tokens.ts: scripts/check-contrast.ts compares the two and reports AA contrast.
+ */
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.148 0.004 228.8);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.148 0.004 228.8);
+	--muted: oklch(0.963 0.002 197.1);
+	--muted-foreground: oklch(0.56 0.021 213.5);
+	--primary: oklch(0.218 0.008 223.9);
+	--primary-foreground: oklch(0.987 0.002 197.1);
+	--secondary: oklch(0.963 0.002 197.1);
+	--secondary-foreground: oklch(0.218 0.008 223.9);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.148 0.004 228.8);
+	--accent: oklch(0.963 0.002 197.1);
+	--accent-foreground: oklch(0.218 0.008 223.9);
+	--destructive: oklch(0.577 0.245 27.325);
+	--destructive-foreground: #fafafa;
+	--border: oklch(0.925 0.005 214.3);
+	--input: oklch(0.925 0.005 214.3);
+	--ring: oklch(0.723 0.014 214.4);
+
+	--radius: 0.45rem;
+	--ring-width: 3px;
+	--ring-offset: 2px;
+	--header-height: 4rem;
+
+	color-scheme: light;
+}
+
+.dark {
+	--background: oklch(0.148 0.004 228.8);
+	--foreground: oklch(0.987 0.002 197.1);
+	--card: oklch(0.218 0.008 223.9);
+	--card-foreground: oklch(0.987 0.002 197.1);
+	--muted: oklch(0.275 0.011 216.9);
+	--muted-foreground: oklch(0.723 0.014 214.4);
+	--primary: oklch(0.925 0.005 214.3);
+	--primary-foreground: oklch(0.218 0.008 223.9);
+	--secondary: oklch(0.275 0.011 216.9);
+	--secondary-foreground: oklch(0.987 0.002 197.1);
+	--popover: oklch(0.218 0.008 223.9);
+	--popover-foreground: oklch(0.987 0.002 197.1);
+	--accent: oklch(0.275 0.011 216.9);
+	--accent-foreground: oklch(0.987 0.002 197.1);
+	--destructive: oklch(0.704 0.191 22.216);
+	--destructive-foreground: #09090b;
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.56 0.021 213.5);
+
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-heading: var(--font-sans);
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	html {
+		/* Keeps in-page anchor targets and focused elements clear of the sticky header (WCAG 2.4.11). */
+		scroll-padding-top: calc(var(--header-height) + 1rem);
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
+	body {
+		background-color: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans);
+		line-height: 1.6;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-heading);
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	/* One visible focus style for everything keyboard-focusable (WCAG 2.4.7, 2.4.13). */
+	:focus-visible {
+		outline: var(--ring-width) solid var(--ring);
+		outline-offset: var(--ring-offset);
+		border-radius: var(--radius-sm);
+	}
+
+	/* The skip link moves focus here; it is not a tab stop, so no ring needed. */
+	main:focus {
+		outline: none;
+	}
+
+	/* Windows High Contrast and other forced-colors modes. */
+	@media (forced-colors: active) {
+		:focus-visible {
+			outline-color: Highlight;
+		}
+	}
+
+	/* WCAG 2.3.3: honour the OS "reduce motion" setting everywhere, including Base UI transitions. */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer utilities {
+	/* WCAG 2.5.8 asks for 24x24 CSS px targets. We aim for 44. */
+	.tap-target {
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+	}
+}
+
+/*
+ * A checkbox, radio or switch with its label. The whole row is the click target,
+ * at least 36px high, and it shows the site focus ring when the control inside
+ * has keyboard focus, so you can see the full target. Wrap the control and its
+ * text in <label class="choice-row">. The CMS form (.ec-form) applies it too.
+ */
+@utility choice-row {
+	display: flex;
+	width: fit-content;
+	justify-self: start;
+	min-height: 2.25rem;
+	align-items: center;
+	gap: 0.5rem;
+	margin-inline: -0.5rem;
+	padding-inline: 0.5rem;
+	border-radius: var(--radius-md);
+	font-weight: 400;
+	cursor: pointer;
+
+	&:has(:focus-visible) {
+		outline: var(--ring-width) solid var(--ring);
+		outline-offset: 0;
+	}
+
+	/* The row shows the focus, so the small control does not repeat it. */
+	& :focus-visible {
+		outline: none !important;
+		box-shadow: none !important;
+	}
+
+	&:has(:disabled, [data-disabled]) {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+}
+
+/*
+ * One text link style for the site, the same as links in rich text: a faint
+ * underline that turns solid on hover. The colour comes from the text around it.
+ */
+@utility link {
+	text-decoration-line: underline;
+	text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+	text-underline-offset: 4px;
+	transition-property: text-decoration-color, color;
+	transition-duration: 150ms;
+
+	&:hover {
+		text-decoration-color: currentColor;
+	}
+}

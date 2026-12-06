@@ -1,0 +1,53 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Container from "@repo/ui/astro/Container";
+import { getContentSeo, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+
+import PageView from "../components/PageView.astro";
+import Base from "../layouts/Base.astro";
+import { heroSeoDefaults } from "../lib/page-seo.ts";
+import { resolveSiteIdentity, SITE_ORIGIN } from "../lib/site.ts";
+
+// The home page is the page with the slug "home".
+const [{ entry: page, cacheHint }, settings] = await Promise.all([
+	getEmDashEntry("pages", "home"),
+	getSiteSettings(),
+]);
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle, siteTagline } = resolveSiteIdentity(settings);
+const seo = page
+	? getSeoMeta(page, { siteUrl: SITE_ORIGIN, path: "/", ...heroSeoDefaults(page.data.content) })
+	: null;
+// The home page is titled after the site unless its SEO panel sets a title.
+const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
+---
+
+<Base
+	title={seoTitle}
+	pageTitle={seoTitle}
+	description={seo?.description}
+	image={seo?.ogImage}
+	robots={seo?.robots}
+	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+	{page ? (
+		<PageView page={page} heading={siteTitle} />
+	) : (
+		<Container class="py-24">
+			<h1 class="font-display text-4xl font-normal tracking-tight sm:text-5xl">{siteTitle}</h1>
+			{siteTagline && <p class="mt-4 text-lg text-muted-foreground">{siteTagline}</p>}
+			{Astro.locals.user && (
+				<>
+					<p class="mt-4 text-lg text-muted-foreground">
+						Create or publish a page with the slug “home” to show it here.
+					</p>
+					<ButtonLink href="/_emdash/admin/content/pages/new" class="mt-6">
+						Create page
+					</ButtonLink>
+				</>
+			)}
+		</Container>
+	)}
+</Base>

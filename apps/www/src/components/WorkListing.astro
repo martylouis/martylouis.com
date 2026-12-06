@@ -1,0 +1,24 @@
+---
+import Container from "@repo/ui/astro/Container";
+import Pagination from "@repo/ui/astro/Pagination";
+import type { ContentEntry } from "emdash";
+
+import type { Work } from "../../emdash-env";
+import { routes } from "../lib/collections.ts";
+import WorkGrid from "./WorkGrid.astro";
+
+/** One page of the work grid, with the page count and page links. */
+interface Props {
+	entries: ContentEntry<Work>[];
+	page: number;
+	perPage: number;
+	totalItems: number;
+}
+
+const { entries, page, perPage, totalItems } = Astro.props;
+---
+
+<Container class="py-10">
+	<WorkGrid entries={entries} headingLevel="h2" />
+	<Pagination class="mt-12" {page} {perPage} {totalItems} href={routes.work.page} />
+</Container>

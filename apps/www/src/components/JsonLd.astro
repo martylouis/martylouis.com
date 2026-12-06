@@ -1,0 +1,14 @@
+---
+import { safeJsonLdSerialize } from "emdash/page";
+
+import type { JsonLdNode } from "../lib/jsonld.ts";
+
+/** Renders structured data. safeJsonLdSerialize escapes "</script" and friends. */
+interface Props {
+	data: JsonLdNode | null | undefined;
+}
+
+const { data } = Astro.props;
+---
+
+{data && <script type="application/ld+json" set:html={safeJsonLdSerialize(data)} />}

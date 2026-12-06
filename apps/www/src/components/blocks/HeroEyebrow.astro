@@ -1,0 +1,23 @@
+---
+import Badge from "@repo/ui/astro/Badge";
+import { ArrowRight } from "lucide-react";
+
+/** The small label above a hero headline. With a URL it is a link with a 44px target. */
+interface Props {
+	label: string;
+	url?: string;
+}
+
+const { label, url } = Astro.props;
+---
+
+{url ? (
+	<Badge as="a" href={url} variant="outline" size="md" class="mb-4 min-h-11">
+		{label}
+		<ArrowRight aria-hidden="true" />
+	</Badge>
+) : (
+	<Badge as="p" variant="outline" size="md" class="mb-4">
+		{label}
+	</Badge>
+)}

@@ -1,0 +1,58 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Section from "@repo/ui/astro/Section";
+import { cn } from "@repo/ui/lib/utils";
+import { sanitizeHref } from "emdash";
+import { Image } from "emdash/ui";
+import { ArrowRight, Check } from "lucide-react";
+
+import { toLines, toParagraphs } from "../../lib/text.ts";
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_split">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+const cta =
+	value.cta_label && value.cta_url
+		? { label: value.cta_label, url: sanitizeHref(value.cta_url) }
+		: undefined;
+---
+
+<Section id={value.anchor_id || undefined} labelledby={id}>
+	<div class="grid items-center gap-10 lg:grid-cols-2">
+		<div class={cn(value.image_first && "lg:order-2")}>
+			<SectionHeading id={id} eyebrow={value.eyebrow} headline={value.headline} class="mb-4" />
+			<div class="space-y-4 text-lg text-muted-foreground">
+				{toParagraphs(value.body).map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+			{toLines(value.points).length > 0 && (
+				<ul class="mt-6 space-y-2">
+					{toLines(value.points).map((point) => (
+						<li class="flex gap-2">
+							<Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+							<span>{point}</span>
+						</li>
+					))}
+				</ul>
+			)}
+			{cta && (
+				<ButtonLink href={cta.url} variant="link" size="inline" class="mt-6">
+					{cta.label}
+					<ArrowRight aria-hidden="true" className="size-4" />
+				</ButtonLink>
+			)}
+		</div>
+		{value.image && (
+			<figure>
+				<Image image={value.image} class="w-full rounded-xl border" />
+				{value.image_caption && (
+					<figcaption class="mt-2 text-sm text-muted-foreground">{value.image_caption}</figcaption>
+				)}
+			</figure>
+		)}
+	</div>
+</Section>

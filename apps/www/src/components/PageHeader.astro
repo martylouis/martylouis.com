@@ -1,0 +1,71 @@
+---
+import Breadcrumbs from "@repo/ui/astro/Breadcrumbs";
+import Container from "@repo/ui/astro/Container";
+
+import HeroEyebrow from "./blocks/HeroEyebrow.astro";
+import { TextEffect } from "./text-effect.tsx";
+
+/**
+ * Breadcrumbs, the page's h1 and an optional intro. Every page but home starts
+ * with this, the hero block included, so a change here changes them all.
+ * The default slot goes after the intro.
+ */
+interface Props {
+	title: string;
+	intro?: string | null;
+	breadcrumbs?: Array<{ label: string; path: string }>;
+	size?: "prose" | "default";
+	titleAttrs?: Record<string, unknown>;
+	id?: string;
+	/** A small label above the h1. With a URL it is a link. */
+	eyebrow?: { label: string; url?: string } | null;
+	/** Fade the h1 in word by word, as the hero block can. */
+	animateTitle?: boolean | null;
+	/** False on page 2 and later of a list: the last breadcrumb then links to page 1. */
+	lastCrumbIsCurrent?: boolean;
+}
+
+const {
+	title,
+	intro,
+	breadcrumbs = [],
+	size = "default",
+	titleAttrs = {},
+	id,
+	eyebrow,
+	animateTitle,
+	lastCrumbIsCurrent = true,
+} = Astro.props;
+const trail = [{ label: "Home", url: "/" }].concat(
+	breadcrumbs.map((crumb) => ({ label: crumb.label, url: crumb.path })),
+);
+const titleClass = `${eyebrow ? "" : "mt-4 "}max-w-3xl font-display text-4xl font-normal tracking-tight sm:text-5xl`;
+---
+
+<Container as="header" id={id} size={size} class="pt-10 sm:pt-14">
+	<Breadcrumbs items={trail} lastIsCurrent={lastCrumbIsCurrent} />
+	{eyebrow && (
+		<div class="mt-4">
+			<HeroEyebrow label={eyebrow.label} url={eyebrow.url} />
+		</div>
+	)}
+	{animateTitle ? (
+		<TextEffect
+			client:load
+			as="h1"
+			preset="fade-in-blur"
+			per="word"
+			speedReveal={1.1}
+			speedSegment={0.75}
+			delay={0.25}
+			className={titleClass}
+			text={title}
+		/>
+	) : (
+		<h1 class={titleClass} {...titleAttrs}>
+			{title}
+		</h1>
+	)}
+	{intro && <p class="mt-4 max-w-2xl font-reading text-lg text-muted-foreground">{intro}</p>}
+	<slot />
+</Container>

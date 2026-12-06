@@ -1,0 +1,45 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import { cn } from "@repo/ui/lib/utils";
+import { Image } from "emdash/ui";
+import { ArrowRight } from "lucide-react";
+
+import { CalPopup } from "../cal-popup.tsx";
+import type { BlockProps } from "./types.ts";
+
+/** The buttons and image under a hero headline. */
+interface Props {
+	primary?: { label: string; url: string };
+	secondary?: { label: string; url: string };
+	/** A primary button URL of "#book" opens the Cal.com booking popup. */
+	booking?: boolean;
+	image?: BlockProps<"marketing_hero">["value"]["image"];
+	caption?: string | null;
+	centered?: boolean | null;
+}
+
+const { primary, secondary, booking, image, caption, centered } = Astro.props;
+---
+
+{(primary || secondary) && (
+	<div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
+		{primary && booking && <CalPopup client:load>{primary.label}</CalPopup>}
+		{primary && !booking && (
+			<ButtonLink href={primary.url} size="md">
+				{primary.label}
+				<ArrowRight aria-hidden="true" />
+			</ButtonLink>
+		)}
+		{secondary && (
+			<ButtonLink href={secondary.url} size="md" variant="outline">
+				{secondary.label}
+			</ButtonLink>
+		)}
+	</div>
+)}
+{image && (
+	<figure class="mt-12">
+		<Image image={image} loading="eager" fetchpriority="high" class="w-full rounded-xl border" />
+		{caption && <figcaption class="mt-2 text-sm text-muted-foreground">{caption}</figcaption>}
+	</figure>
+)}

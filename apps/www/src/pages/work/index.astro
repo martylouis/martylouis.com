@@ -1,0 +1,62 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+
+import PageHeader from "../../components/PageHeader.astro";
+import PageView from "../../components/PageView.astro";
+import WorkListing from "../../components/WorkListing.astro";
+import Base from "../../layouts/Base.astro";
+import { WORK_INTRO, getWorkPage, routes } from "../../lib/collections.ts";
+import { heroSeoDefaults } from "../../lib/page-seo.ts";
+import { SITE_ORIGIN } from "../../lib/site.ts";
+
+// The page with the slug "work" supplies the title, SEO and blocks above the
+// grid, the same way the "home" page supplies the home page. Without it, a
+// default title and intro show.
+const [{ entry: page, cacheHint: pageCache }, work] = await Promise.all([
+	getEmDashEntry("pages", "work"),
+	getWorkPage(1),
+]);
+if (work.error) throw work.error;
+
+if (Astro.cache?.enabled) {
+	if (page) Astro.cache.set(pageCache);
+	Astro.cache.set(work.cacheHint);
+}
+
+const path = routes.work.index;
+const crumbs = [{ label: page?.data.title ?? routes.work.label, path }];
+const intro = WORK_INTRO;
+const seo = page
+	? getSeoMeta(page, { siteUrl: SITE_ORIGIN, path, ...heroSeoDefaults(page.data.content) })
+	: null;
+---
+
+{page && seo ? (
+	<Base
+		title={seo.title}
+		pageTitle={page.data.title}
+		description={seo.description}
+		image={seo.ogImage}
+		robots={seo.robots}
+		content={{ collection: "pages", id: page.data.id, slug: page.id }}
+		breadcrumbs={crumbs}
+	>
+		<PageView page={page} breadcrumbs={crumbs} />
+		<WorkListing
+			entries={work.entries}
+			page={1}
+			perPage={work.perPage}
+			totalItems={work.totalItems}
+		/>
+	</Base>
+) : (
+	<Base title={routes.work.label} description={intro} breadcrumbs={crumbs}>
+		<PageHeader title={routes.work.label} intro={intro} breadcrumbs={crumbs} />
+		<WorkListing
+			entries={work.entries}
+			page={1}
+			perPage={work.perPage}
+			totalItems={work.totalItems}
+		/>
+	</Base>
+)}

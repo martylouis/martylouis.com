@@ -1,0 +1,93 @@
+---
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Container from "@repo/ui/astro/Container";
+import Prose from "@repo/ui/astro/Prose";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import { ArrowUpRight } from "lucide-react";
+
+import PageHeader from "../../components/PageHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { routes } from "../../lib/collections.ts";
+import { absoluteImageUrl } from "../../lib/page-seo.ts";
+import { SITE_ORIGIN } from "../../lib/site.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404/");
+
+const { entry, cacheHint } = await getEmDashEntry("work", slug);
+if (!entry) return Astro.rewrite("/404/");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const path = routes.work.entry(entry.id);
+const seo = getSeoMeta(entry, {
+	siteUrl: SITE_ORIGIN,
+	path,
+	defaultDescription: entry.data.summary || undefined,
+	defaultOgImage: absoluteImageUrl(entry.data.featured_image),
+});
+const crumbs = [
+	{ label: routes.work.label, path: routes.work.index },
+	{ label: entry.data.title, path },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={entry.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	robots={seo.robots}
+	pageType="article"
+	articleMeta={{
+		publishedTime: entry.data.publishedAt?.toISOString(),
+		modifiedTime: entry.data.updatedAt?.toISOString(),
+	}}
+	content={{ collection: "work", id: entry.data.id, slug: entry.id }}
+	breadcrumbs={crumbs}
+>
+	<article>
+		<PageHeader
+			title={entry.data.title}
+			intro={entry.data.summary}
+			breadcrumbs={crumbs}
+			titleAttrs={entry.edit.title}
+		>
+			{entry.data.url && (
+				<p class="mt-6">
+					<ButtonLink
+						href={entry.data.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						variant="link"
+						size="inline"
+					>
+						Visit {new URL(entry.data.url).hostname.replace(/^www\./, "")}
+						<ArrowUpRight aria-hidden="true" />
+						<span class="sr-only"> (opens in a new tab)</span>
+					</ButtonLink>
+				</p>
+			)}
+		</PageHeader>
+		<Container class="py-10">
+			{entry.data.featured_image && (
+				<div
+					class="mb-8 rounded-xl border bg-(--theme-color,var(--muted)) px-6 pt-6"
+					style={entry.data.theme ? `--theme-color: ${entry.data.theme}` : undefined}
+					{...entry.edit.featured_image}
+				>
+					<Image
+						image={entry.data.featured_image}
+						loading="eager"
+						class="w-full rounded-t-sm shadow-lg"
+					/>
+				</div>
+			)}
+			<Prose>
+				<div {...entry.edit.content}>
+					<PortableText value={entry.data.content} />
+				</div>
+			</Prose>
+		</Container>
+	</article>
+</Base>

@@ -1,0 +1,40 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	// `bun run init:client` and `bun run new:site` set the Worker, database and bucket names.
+	"name": "martylouis-www",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	// The production hostname. Deploying creates the DNS record and certificate.
+	"routes": [{ "pattern": "www.martylouis.com", "custom_domain": true }],
+	// Keep the workers.dev URL and preview URLs. Seed images and PR previews use them.
+	"workers_dev": true,
+	"preview_urls": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "martylouis-www",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "martylouis-www-media",
+		},
+	],
+	// Transactional email. Onboard the sender domain under Email Service in the
+	// Cloudflare dashboard, set `email.from` in site.config.ts, then uncomment:
+	"send_email": [{ "name": "EMAIL" }],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Scheduled publishing and maintenance
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

@@ -1,7 +1,0 @@
-dist
-node_modules
-.github
-.changeset
-.astro
-.vercel
-pnpm-lock.yaml

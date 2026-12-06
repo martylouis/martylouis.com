@@ -1,0 +1,24 @@
+---
+import Prose from "@repo/ui/astro/Prose";
+import Section from "@repo/ui/astro/Section";
+import { PortableText } from "emdash/ui";
+
+import SectionHeading from "../SectionHeading.astro";
+import { headingId, type BlockProps } from "./types.ts";
+
+type Props = BlockProps<"marketing_text">;
+
+const { value, blockKey } = Astro.props;
+const id = headingId(blockKey);
+---
+
+<Section
+	id={value.anchor_id || undefined}
+	labelledby={value.headline ? id : undefined}
+	size="prose"
+>
+	<SectionHeading id={id} headline={value.headline} class="mb-6" />
+	<Prose>
+		<PortableText value={value.body} />
+	</Prose>
+</Section>

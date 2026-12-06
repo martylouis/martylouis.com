@@ -1,0 +1,13 @@
+---
+/** The page's single <main> landmark and the skip link's target. */
+interface Props {
+	id?: string;
+	class?: string;
+}
+
+const { id = "main", class: className } = Astro.props;
+---
+
+<main id={id} tabindex="-1" class={className}>
+	<slot />
+</main>
