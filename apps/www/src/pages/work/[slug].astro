@@ -4,6 +4,7 @@ import Container from "@repo/ui/astro/Container";
 import Prose from "@repo/ui/astro/Prose";
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import { Image, PortableText } from "emdash/ui";
+import { ArrowUpRight } from "lucide-react";
 
 import PageHeader from "../../components/PageHeader.astro";
 import Base from "../../layouts/Base.astro";
@@ -54,8 +55,16 @@ const crumbs = [
 		>
 			{entry.data.url && (
 				<p class="mt-6">
-					<ButtonLink href={entry.data.url} rel="noopener noreferrer" variant="link" size="inline">
+					<ButtonLink
+						href={entry.data.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						variant="link"
+						size="inline"
+					>
 						Visit {new URL(entry.data.url).hostname.replace(/^www\./, "")}
+						<ArrowUpRight aria-hidden="true" />
+						<span class="sr-only">{" "}(opens in a new tab)</span>
 					</ButtonLink>
 				</p>
 			)}
