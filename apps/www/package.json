@@ -25,6 +25,7 @@
 		"@calcom/embed-react": "catalog:",
 		"@emdash-cms/cloudflare": "catalog:",
 		"@emdash-cms/plugin-forms": "catalog:",
+		"@fontsource-variable/roboto-mono": "catalog:",
 		"@repo/ui": "workspace:*",
 		"@tailwindcss/typography": "catalog:",
 		"@tailwindcss/vite": "catalog:",

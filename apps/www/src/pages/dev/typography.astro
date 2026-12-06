@@ -1,0 +1,30 @@
+---
+import Container from "@repo/ui/astro/Container";
+import Prose from "@repo/ui/astro/Prose";
+
+import PageHeader from "../../components/PageHeader.astro";
+import { Content } from "../../dev/kitchen-sink.md";
+import Base from "../../layouts/Base.astro";
+
+// A local page to check prose styles. Production builds return 404.
+if (!import.meta.env.DEV) return Astro.rewrite("/404/");
+
+const crumbs = [{ label: "Typography", path: "/dev/typography/" }];
+---
+
+<Base
+	title="Typography kitchen sink"
+	description="Every Markdown element, to check prose styles."
+	robots="noindex"
+>
+	<PageHeader
+		title="Typography kitchen sink"
+		intro="Every Markdown element, to check prose styles."
+		breadcrumbs={crumbs}
+	/>
+	<Container class="py-10">
+		<Prose>
+			<Content />
+		</Prose>
+	</Container>
+</Base>

@@ -1,7 +1,11 @@
 ---
 import { cn } from "../lib/utils.ts";
 
-/** Typography for rich text from the CMS. Needs @tailwindcss/typography in the app. */
+/**
+ * Typography for rich text from the CMS. Uses shadcn/typeset: the app must import
+ * typeset.css and define the .typeset-changelog preset (see apps/www/src/styles/global.css).
+ * Add `not-typeset` to an embedded component to keep typeset styles off it.
+ */
 interface Props {
 	class?: string;
 }
@@ -9,11 +13,6 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div
-	class={cn(
-		"prose max-w-none prose-slate dark:prose-invert prose-headings:font-heading prose-a:text-primary prose-img:rounded-lg",
-		className,
-	)}
->
+<div class={cn("typeset typeset-changelog", className)}>
 	<slot />
 </div>

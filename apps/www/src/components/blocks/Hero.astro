@@ -39,7 +39,7 @@ const secondary =
 // PageHeader, so it looks the same as every other page's header.
 const breadcrumbs = Astro.locals.breadcrumbs;
 const homeTitleClass = cn(
-	"max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl",
+	"max-w-3xl font-display text-4xl font-normal tracking-tight sm:text-6xl",
 	centered && "mx-auto",
 );
 const actions = {
@@ -83,7 +83,7 @@ const effect = {
 			{subheadline && (
 				<p
 					class={cn(
-						"mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl",
+						"mt-6 max-w-2xl font-reading text-lg text-muted-foreground sm:text-xl",
 						centered && "mx-auto",
 					)}
 				>

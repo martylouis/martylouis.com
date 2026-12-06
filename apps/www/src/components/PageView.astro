@@ -34,7 +34,7 @@ const hasHero = blocks.some((block) => block._type === "marketing_hero");
 )}
 {!hasHero && !hasTrail && (
 	<Container as="header" class="pt-16">
-		<h1 class="text-4xl font-semibold tracking-tight sm:text-5xl" {...titleEdit}>
+		<h1 class="font-display text-4xl font-normal tracking-tight sm:text-5xl" {...titleEdit}>
 			{title}
 		</h1>
 	</Container>
@@ -46,7 +46,7 @@ const hasHero = blocks.some((block) => block._type === "marketing_hero");
 ) : (
 	Astro.locals.user && (
 		<Container class="py-10">
-			<p class="text-lg text-muted-foreground">
+			<p class="font-reading text-lg text-muted-foreground">
 				This page has no blocks yet. Add some in the editor, then publish.
 			</p>
 			<ButtonLink href={`/_emdash/admin/content/pages/${page.data.id}`} class="mt-4">

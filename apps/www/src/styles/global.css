@@ -1,8 +1,60 @@
 /* Tailwind is imported once, here. @repo/ui/styles.css adds the tokens and scans packages/ui. */
 @import "tailwindcss";
 @import "@repo/ui/styles.css";
+@import "./typeset.css";
+@import "@fontsource-variable/roboto-mono";
 
 @plugin "@tailwindcss/typography";
+
+/* Typeset fonts. Geist Serif and iA Writer are SIL OFL, self-hosted from ./fonts. */
+/* The Geist Serif variable file has only an ELSH (shape) axis, no wght, so it is one weight. */
+@font-face {
+	font-family: "Geist Serif Variable";
+	src: url("./fonts/GeistSerif-Variable.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "iA Writer Quattro V";
+	src: url("./fonts/iAWriterQuattroV.ttf") format("truetype");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "iA Writer Quattro V";
+	src: url("./fonts/iAWriterQuattroV-Italic.ttf") format("truetype");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--font-geist-serif: "Geist Serif Variable", serif;
+	--font-ia-writer-quattro: "iA Writer Quattro V", sans-serif;
+	--font-roboto-mono: "Roboto Mono Variable", monospace;
+}
+
+/* Body text uses iA Writer Quattro. Headings keep the system stack. Hero titles and intros share the typeset fonts. */
+@theme inline {
+	--font-sans: var(--font-ia-writer-quattro);
+	--font-heading:
+		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-display: var(--font-geist-serif);
+	--font-reading: var(--font-ia-writer-quattro);
+}
+
+.typeset-changelog {
+	--typeset-font-body: var(--font-ia-writer-quattro);
+	--typeset-font-heading: var(--font-geist-serif);
+	--typeset-font-mono: var(--font-roboto-mono);
+	--typeset-size: 16px;
+	--typeset-leading: 1.6;
+	--typeset-flow: 1em;
+}
 
 /*
  * Forms built in the admin are rendered by @emdash-cms/plugin-forms with its
