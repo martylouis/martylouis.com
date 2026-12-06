@@ -1,8 +1,11 @@
 ---
+import { breadcrumbClasses as c } from "../lib/breadcrumb-classes.ts";
+
 /**
- * Visible breadcrumb trail. By default the last item is the current page and is
- * not a link. Set lastIsCurrent to false when the page is a slice of the last
- * item, such as page 2 of a list: the last item then stays a link.
+ * Visible breadcrumb trail, styled like the shadcn Breadcrumb but with no
+ * JavaScript. By default the last item is the current page and is not a link.
+ * Set lastIsCurrent to false when the page is a slice of the last item, such as
+ * page 2 of a list: the last item then stays a link.
  */
 interface Props {
 	items: Array<{ label: string; url: string }>;
@@ -14,24 +17,42 @@ const { items, label = "Breadcrumb", lastIsCurrent = true } = Astro.props;
 ---
 
 {items.length > 1 && (
-	<nav aria-label={label} class="text-sm text-muted-foreground">
-		<ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+	<nav aria-label={label} data-slot="breadcrumb">
+		<ol class={c.list} data-slot="breadcrumb-list">
 			{items.map((item, index) => (
-				<li class="flex items-center gap-2">
-					{index > 0 && <span aria-hidden="true">/</span>}
-					{lastIsCurrent && index === items.length - 1 ? (
-						<span aria-current="page" class="text-foreground">
-							{item.label}
-						</span>
-					) : (
-						<a
-							href={item.url}
-							class="inline-flex min-h-6 items-center underline underline-offset-4 hover:no-underline"
+				<>
+					{index > 0 && (
+						<li
+							role="presentation"
+							aria-hidden="true"
+							class={c.separator}
+							data-slot="breadcrumb-separator"
 						>
-							{item.label}
-						</a>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="m9 18 6-6-6-6" />
+							</svg>
+						</li>
 					)}
-				</li>
+					<li class={c.item} data-slot="breadcrumb-item">
+						{lastIsCurrent && index === items.length - 1 ? (
+							<span aria-current="page" class={c.page} data-slot="breadcrumb-page">
+								{item.label}
+							</span>
+						) : (
+							<a href={item.url} class={c.link} data-slot="breadcrumb-link">
+								{item.label}
+							</a>
+						)}
+					</li>
+				</>
 			))}
 		</ol>
 	</nav>
