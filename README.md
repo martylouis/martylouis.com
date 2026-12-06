@@ -145,7 +145,7 @@ Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets. Me
 
 After a site's first deploy, open `/_emdash/admin` on it to create the first admin account with a passkey.
 
-Set the repository variable `PREVIEW_DEPLOYS` to `true` to upload a preview version of each changed site for every pull request. A preview shares that site's production database and bucket.
+Set the repository variable `PREVIEW_DEPLOYS` to `true` to deploy a [Worker Preview](https://developers.cloudflare.com/workers/previews/) of each changed site for every pull request. A preview shares that site's production database and bucket.
 
 To deploy one site by hand: `bun run deploy --filter=@repo/www`.
 
