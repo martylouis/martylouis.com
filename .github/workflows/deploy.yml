@@ -116,7 +116,8 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          links=$(grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' preview.log | sort -u | sed 's/^/- /')
+          # grep exits 1 when it finds nothing; that is not an error here.
+          links=$( (grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' preview.log || true) | sort -u | sed 's/^/- /')
           if [ -z "$links" ]; then
             echo "No preview links found: no site changed in this pull request."
             exit 0
