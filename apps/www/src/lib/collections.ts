@@ -30,14 +30,23 @@ export function getWork(limit?: number) {
 	return getEmDashCollection("work", { orderBy: { published_at: "desc" }, limit });
 }
 
-/** One numbered page of work entries, for /work/ and /work/page/N/. */
-/** The page size comes from "posts per page" in Settings > Reading. */
+/**
+ * One numbered page of work entries, for /work/ and /work/page/N/. The page
+ * size comes from "posts per page" in Settings > Reading. EmDash has no count
+ * query for published entries, so totalPages comes from loading them all. That
+ * is fine for a portfolio of tens of entries, and the result is cached.
+ * It returns totalItems and perPage for the Pagination component.
+ */
 export async function getWorkPage(page: number) {
 	const { postsPerPage } = await getSiteSettings();
 	const perPage = postsPerPage && postsPerPage > 0 ? postsPerPage : DEFAULT_PER_PAGE;
-	return getEmDashCollection("work", {
-		orderBy: { published_at: "desc" },
-		limit: perPage,
-		offset: (page - 1) * perPage,
-	});
+	const [result, all] = await Promise.all([
+		getEmDashCollection("work", {
+			orderBy: { published_at: "desc" },
+			limit: perPage,
+			offset: (page - 1) * perPage,
+		}),
+		getWork(),
+	]);
+	return { ...result, error: result.error ?? all.error, perPage, totalItems: all.entries.length };
 }

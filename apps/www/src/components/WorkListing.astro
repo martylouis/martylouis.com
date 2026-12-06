@@ -1,44 +1,24 @@
 ---
 import Container from "@repo/ui/astro/Container";
+import Pagination from "@repo/ui/astro/Pagination";
 import type { ContentEntry } from "emdash";
 
 import type { Work } from "../../emdash-env";
 import { routes } from "../lib/collections.ts";
 import WorkGrid from "./WorkGrid.astro";
 
-/** One page of the work grid, with links to the newer and older pages. */
+/** One page of the work grid, with the page count and page links. */
 interface Props {
 	entries: ContentEntry<Work>[];
 	page: number;
-	hasMore: boolean;
+	perPage: number;
+	totalItems: number;
 }
 
-const { entries, page, hasMore } = Astro.props;
-const newer = page > 1 ? routes.work.page(page - 1) : null;
-const older = hasMore ? routes.work.page(page + 1) : null;
-const link =
-	"inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4 hover:no-underline";
+const { entries, page, perPage, totalItems } = Astro.props;
 ---
 
 <Container class="py-10">
 	<WorkGrid entries={entries} headingLevel="h2" />
-	{(newer || older) && (
-		<nav aria-label="Pagination" class="mt-12 grid grid-cols-3 items-center gap-4">
-			<div>
-				{newer && (
-					<a href={newer} rel="prev" class={link}>
-						Newer work
-					</a>
-				)}
-			</div>
-			<p class="text-center text-sm text-muted-foreground">Page {page}</p>
-			<div class="text-right">
-				{older && (
-					<a href={older} rel="next" class={link}>
-						Older work
-					</a>
-				)}
-			</div>
-		</nav>
-	)}
+	<Pagination class="mt-12" {page} {perPage} {totalItems} href={routes.work.page} />
 </Container>

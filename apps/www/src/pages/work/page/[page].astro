@@ -48,5 +48,10 @@ const crumbs = [{ label: heading, path: routes.work.index }];
 			lastCrumbIsCurrent={false}
 		/>
 	)}
-	<WorkListing entries={work.entries} page={page} hasMore={work.hasMore ?? false} />
+	<WorkListing
+		entries={work.entries}
+		page={page}
+		perPage={work.perPage}
+		totalItems={work.totalItems}
+	/>
 </Base>

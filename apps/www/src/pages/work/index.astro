@@ -42,11 +42,21 @@ const seo = page
 		breadcrumbs={crumbs}
 	>
 		<PageView page={page} breadcrumbs={crumbs} />
-		<WorkListing entries={work.entries} page={1} hasMore={work.hasMore ?? false} />
+		<WorkListing
+			entries={work.entries}
+			page={1}
+			perPage={work.perPage}
+			totalItems={work.totalItems}
+		/>
 	</Base>
 ) : (
 	<Base title={routes.work.label} description={intro} breadcrumbs={crumbs}>
 		<PageHeader title={routes.work.label} intro={intro} breadcrumbs={crumbs} />
-		<WorkListing entries={work.entries} page={1} hasMore={work.hasMore ?? false} />
+		<WorkListing
+			entries={work.entries}
+			page={1}
+			perPage={work.perPage}
+			totalItems={work.totalItems}
+		/>
 	</Base>
 )}
