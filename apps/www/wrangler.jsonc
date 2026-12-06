@@ -15,8 +15,11 @@
 		{
 			"binding": "DB",
 			"database_name": "martylouis-www",
+			"database_id": "cc2d4195-27cb-4993-85e7-ec59026c80c1",
 		},
 	],
+	// Astro sessions. Worker Previews need the ID; a production deploy can find it by name.
+	"kv_namespaces": [{ "binding": "SESSION", "id": "464920c96ced4b8c923344fafddc37cc" }],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
@@ -32,6 +35,19 @@
 	},
 	"exports": {
 		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Worker Previews, one per pull request. They share the production database,
+	// bucket and sessions, and Cloudflare gives each one its own Durable Objects.
+	"previews": {
+		"kv_namespaces": [{ "binding": "SESSION", "id": "464920c96ced4b8c923344fafddc37cc" }],
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "martylouis-www",
+				"database_id": "cc2d4195-27cb-4993-85e7-ec59026c80c1",
+			},
+		],
+		"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "martylouis-www-media" }],
 	},
 	// Scheduled publishing and maintenance
 	"triggers": {

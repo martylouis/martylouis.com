@@ -16,7 +16,7 @@
 		"emdash": "emdash",
 		"seed": "node scripts/seed-local.mjs",
 		"test:only": "playwright test --trace off",
-		"deploy:preview": "wrangler versions upload"
+		"deploy:preview": "wrangler preview"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "catalog:",
