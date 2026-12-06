@@ -86,6 +86,10 @@ jobs:
     if: github.event_name == 'pull_request' && vars.PREVIEW_DEPLOYS == 'true' && github.event.pull_request.head.repo.full_name == github.repository && needs.deploy-ready.outputs.ready == 'true'
     needs: [checks, deploy-ready]
     runs-on: ubuntu-latest
+    # Writes the preview links as a comment on the pull request.
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -97,7 +101,32 @@ jobs:
         with:
           node-version: lts/*
       - run: bun install --frozen-lockfile
-      - run: bunx turbo run deploy:preview --filter="...[origin/${{ github.base_ref }}]" -- --preview-alias pr-${{ github.event.pull_request.number }}
+      - run: bunx turbo run deploy:preview --filter="...[origin/${{ github.base_ref }}]" -- --preview-alias pr-${{ github.event.pull_request.number }} 2>&1 | tee preview.log
+        shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # One comment per pull request, updated on every push, so the links are
+      # easy to find. Wrangler prints an "alias" URL that stays the same for the
+      # whole pull request.
+      - name: Comment with the preview links
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          links=$(grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' preview.log | sort -u | sed 's/^/- /')
+          if [ -z "$links" ]; then
+            echo "No preview links found: no site changed in this pull request."
+            exit 0
+          fi
+          marker="<!-- preview-links -->"
+          body=$(printf '%s\n**Preview**, built from %s:\n\n%s\n\nPreviews use the production database and bucket, and are served with noindex.\n' "$marker" "${SHA:0:7}" "$links")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh pr comment "$PR" --body "$body"
+          fi
