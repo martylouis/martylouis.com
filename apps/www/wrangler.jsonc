@@ -8,6 +8,9 @@
 	"observability": { "enabled": true },
 	// The production hostname. Deploying creates the DNS record and certificate.
 	"routes": [{ "pattern": "www.martylouis.com", "custom_domain": true }],
+	// Keep the workers.dev URL and preview URLs. Seed images and PR previews use them.
+	"workers_dev": true,
+	"preview_urls": true,
 	"d1_databases": [
 		{
 			"binding": "DB",
