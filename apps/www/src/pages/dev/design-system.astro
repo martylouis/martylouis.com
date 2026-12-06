@@ -1,0 +1,311 @@
+---
+import Badge from "@repo/ui/astro/Badge";
+import Breadcrumbs from "@repo/ui/astro/Breadcrumbs";
+import ButtonLink from "@repo/ui/astro/ButtonLink";
+import Card from "@repo/ui/astro/Card";
+import Container from "@repo/ui/astro/Container";
+import LinkCard from "@repo/ui/astro/LinkCard";
+import Pagination from "@repo/ui/astro/Pagination";
+import Prose from "@repo/ui/astro/Prose";
+import Section from "@repo/ui/astro/Section";
+import { tokens } from "@repo/ui/lib/tokens";
+import { ArrowRight } from "lucide-react";
+
+import Avatar from "../../components/Avatar.astro";
+import FaqList from "../../components/FaqList.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { FormDemo } from "../../dev/FormDemo.tsx";
+import { InteractiveDemo } from "../../dev/InteractiveDemo.tsx";
+import Base from "../../layouts/Base.astro";
+
+// A local page that shows every @repo/ui component. Production builds return 404.
+if (!import.meta.env.DEV) return Astro.rewrite("/404/");
+
+const crumbs = [{ label: "Design system", path: "/dev/design-system/" }];
+const colors = Object.keys(tokens.light);
+const buttonVariantNames = [
+	"primary",
+	"secondary",
+	"outline",
+	"ghost",
+	"link",
+	"destructive",
+] as const;
+const buttonSizes = ["sm", "md", "lg"] as const;
+const badgeVariantNames = [
+	"default",
+	"secondary",
+	"outline",
+	"ghost",
+	"link",
+	"destructive",
+] as const;
+const sections = [
+	"Colors",
+	"Typography",
+	"Buttons",
+	"Badges",
+	"Cards",
+	"Avatars",
+	"Navigation",
+	"Forms",
+	"FAQ",
+	"Interactive",
+	"Prose",
+];
+const slug = (s: string) => s.toLowerCase();
+---
+
+<Base
+	title="Design system"
+	description="Every @repo/ui component, to check the theme."
+	robots="noindex"
+>
+	<PageHeader
+		title="Design system"
+		intro="Every @repo/ui component, built on shadcn. Toggle the theme to check dark mode."
+		breadcrumbs={crumbs}
+	>
+		<nav aria-label="Sections" class="mt-6 flex flex-wrap gap-2">
+			{sections.map((s) => (
+				<Badge as="a" href={`#${slug(s)}`} variant="outline" size="md" class="min-h-11">
+					{s}
+				</Badge>
+			))}
+		</nav>
+	</PageHeader>
+
+	<Section id="colors" labelledby="colors-h">
+		<h2 id="colors-h" class="mb-6 text-2xl font-semibold">
+			Colors
+		</h2>
+		<ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+			{colors.map((name) => (
+				<li>
+					<div
+						class="h-16 rounded-lg ring-1 ring-foreground/10"
+						style={`background: var(--${name})`}
+					></div>
+					<p class="mt-2 text-sm font-medium">{name}</p>
+					<p class="font-mono text-xs text-muted-foreground">
+						{tokens.light[name as keyof typeof tokens.light]} /{" "}
+						{tokens.dark[name as keyof typeof tokens.dark]}
+					</p>
+				</li>
+			))}
+		</ul>
+	</Section>
+
+	<Section id="typography" labelledby="typography-h" tone="muted">
+		<h2 id="typography-h" class="mb-6 text-2xl font-semibold">
+			Typography
+		</h2>
+		<div class="space-y-4">
+			<p class="font-display text-5xl tracking-tight">Display, Geist Serif</p>
+			<p class="text-3xl font-semibold">Heading, iA Writer Quattro</p>
+			<p class="text-lg">Body, iA Writer Quattro. The quick brown fox jumps over the lazy dog.</p>
+			<p class="text-muted-foreground">Muted body text.</p>
+			<p class="font-mono text-sm">Mono, Roboto Mono: const x = 42;</p>
+		</div>
+	</Section>
+
+	<Section id="buttons" labelledby="buttons-h">
+		<h2 id="buttons-h" class="mb-6 text-2xl font-semibold">
+			Buttons (ButtonLink)
+		</h2>
+		<div class="space-y-6">
+			{buttonSizes.map((size) => (
+				<div class="flex flex-wrap items-center gap-3">
+					<span class="w-10 font-mono text-xs text-muted-foreground">{size}</span>
+					{buttonVariantNames.map((variant) => (
+						<ButtonLink href="#buttons" {variant} {size}>
+							{variant}
+						</ButtonLink>
+					))}
+				</div>
+			))}
+			<div class="flex flex-wrap items-center gap-3">
+				<span class="w-10 font-mono text-xs text-muted-foreground">misc</span>
+				<ButtonLink href="#buttons" size="icon" variant="outline" aria-label="Next">
+					<ArrowRight />
+				</ButtonLink>
+				<ButtonLink href="#buttons" size="icon-sm" variant="outline" aria-label="Next">
+					<ArrowRight />
+				</ButtonLink>
+				<ButtonLink href="#buttons" variant="link" size="inline">
+					Inline link <ArrowRight />
+				</ButtonLink>
+				<ButtonLink href="#buttons" aria-disabled="true">
+					Disabled
+				</ButtonLink>
+			</div>
+			<Card variant="primary" padding="lg" class="flex-row flex-wrap justify-center gap-3">
+				<ButtonLink href="#buttons" variant="inverse">
+					inverse
+				</ButtonLink>
+				<ButtonLink href="#buttons" variant="inverse-outline">
+					inverse-outline
+				</ButtonLink>
+			</Card>
+		</div>
+	</Section>
+
+	<Section id="badges" labelledby="badges-h" tone="muted">
+		<h2 id="badges-h" class="mb-6 text-2xl font-semibold">
+			Badges
+		</h2>
+		{(["sm", "md"] as const).map((size) => (
+			<div class="mb-4 flex flex-wrap items-center gap-3">
+				<span class="w-10 font-mono text-xs text-muted-foreground">{size}</span>
+				{badgeVariantNames.map((variant) => (
+					<Badge {variant} {size}>
+						{variant}
+					</Badge>
+				))}
+			</div>
+		))}
+	</Section>
+
+	<Section id="cards" labelledby="cards-h">
+		<h2 id="cards-h" class="mb-6 text-2xl font-semibold">
+			Cards
+		</h2>
+		<div class="grid gap-6 md:grid-cols-3">
+			<Card>
+				<h3 class="text-xl font-semibold">Default</h3>
+				<p class="mt-2 text-muted-foreground">Card with md padding.</p>
+			</Card>
+			<Card variant="highlighted">
+				<Badge class="mb-3">Popular</Badge>
+				<h3 class="text-xl font-semibold">Highlighted</h3>
+				<p class="mt-2 text-muted-foreground">For a featured plan.</p>
+			</Card>
+			<Card variant="primary">
+				<h3 class="text-xl font-semibold">Primary</h3>
+				<p class="mt-2">A solid panel.</p>
+			</Card>
+			<LinkCard href="#cards" title="LinkCard">
+				The whole card is the link. Hover and focus it.
+			</LinkCard>
+			<LinkCard title="LinkCard without href">A static card with the same layout.</LinkCard>
+		</div>
+	</Section>
+
+	<Section id="avatars" labelledby="avatars-h">
+		<h2 id="avatars-h" class="mb-6 text-2xl font-semibold">
+			Avatars
+		</h2>
+		<div class="flex items-center gap-4">
+			<Avatar name="Ada Lovelace" size={32} />
+			<Avatar name="Grace Hopper" />
+			<Avatar name="Alan Turing" size={64} />
+		</div>
+	</Section>
+
+	<Section id="navigation" labelledby="navigation-h">
+		<h2 id="navigation-h" class="mb-6 text-2xl font-semibold">
+			Navigation
+		</h2>
+		<div class="space-y-8">
+			<Breadcrumbs
+				items={[
+					{ label: "Home", url: "/" },
+					{ label: "Work", url: "/work/" },
+					{ label: "Entry", url: "#" },
+				]}
+				label="Breadcrumb example"
+			/>
+			<Pagination
+				page={2}
+				perPage={4}
+				totalItems={10}
+				href={(n) => `#page-${n}`}
+				label="Pagination example"
+			/>
+		</div>
+	</Section>
+
+	<Section id="forms" labelledby="forms-h" tone="muted">
+		<h2 id="forms-h" class="mb-6 text-2xl font-semibold">
+			Form controls
+		</h2>
+		<div class="grid gap-12 lg:grid-cols-2">
+			<div>
+				<h3 class="mb-4 text-lg font-semibold">shadcn controls (React)</h3>
+				<FormDemo client:visible />
+			</div>
+			<div>
+				<h3 class="mb-4 text-lg font-semibold">CMS form (.ec-form, no JavaScript)</h3>
+				<p class="mb-4 text-sm text-muted-foreground">
+					Forms built in the admin render this markup. global.css styles it with the same tokens.
+				</p>
+				<form class="ec-form" onsubmit="return false">
+					<label>
+						Name <input type="text" name="name" placeholder="Ada Lovelace" />
+					</label>
+					<label>
+						Email <input type="email" name="email" placeholder="you@example.com" />
+					</label>
+					<label>
+						Budget
+						<select name="budget">
+							<option>Under $5k</option>
+							<option>$5k to $15k</option>
+						</select>
+					</label>
+					<label>
+						Message <textarea name="message" placeholder="Tell me about the project"></textarea>
+					</label>
+					<fieldset>
+						<legend>Preferred contact</legend>
+						<label>
+							<input type="radio" name="contact" checked /> Email
+						</label>
+						<label>
+							<input type="radio" name="contact" /> Phone
+						</label>
+					</fieldset>
+					<label>
+						<input type="checkbox" checked /> I agree to the privacy policy
+					</label>
+					<button type="submit">Send</button>
+				</form>
+			</div>
+		</div>
+	</Section>
+
+	<Section id="faq" labelledby="faq-h" size="prose">
+		<h2 id="faq-h" class="mb-6 text-2xl font-semibold">
+			FAQ (native details)
+		</h2>
+		<FaqList
+			items={[
+				{ question: "Does it need JavaScript?", answer: "No. It uses the details element." },
+				{ question: "Is it a card?", answer: "Yes, it uses Card with no padding." },
+			]}
+		/>
+	</Section>
+
+	<Section id="interactive" labelledby="interactive-h" tone="muted">
+		<h2 id="interactive-h" class="mb-6 text-2xl font-semibold">
+			Interactive (React islands)
+		</h2>
+		<InteractiveDemo client:visible />
+	</Section>
+
+	<Section id="prose" labelledby="prose-h">
+		<h2 id="prose-h" class="mb-6 text-2xl font-semibold">
+			Prose (typeset)
+		</h2>
+		<Prose>
+			<p>
+				Rich text uses <strong>typeset</strong>. See the{" "}
+				<a href="/dev/typography/">typography kitchen sink</a> for every element.
+			</p>
+			<ul>
+				<li>One</li>
+				<li>Two</li>
+			</ul>
+		</Prose>
+	</Section>
+</Base>
