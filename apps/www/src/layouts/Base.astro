@@ -1,7 +1,6 @@
 ---
 import ButtonLink from "@repo/ui/astro/ButtonLink";
 import Main from "@repo/ui/astro/Main";
-import SiteFooter from "@repo/ui/astro/SiteFooter";
 import SiteHeader from "@repo/ui/astro/SiteHeader";
 import SkipLink from "@repo/ui/astro/SkipLink";
 import ThemeScript from "@repo/ui/astro/ThemeScript";
@@ -10,6 +9,7 @@ import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 
 import { site } from "../../site.config.ts";
+import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 import Logo from "../components/Logo.astro";
 import { breadcrumbList, organization, type JsonLdNode } from "../lib/jsonld.ts";
@@ -55,14 +55,13 @@ const {
 	jsonLd = [],
 } = Astro.props;
 
-const [settingsResult, primaryResult, ...footerResults] = await Promise.all([
+const [settingsResult, primaryResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary"),
-	getMenuWithCacheHint("footer_legal"),
 ]);
 
 if (Astro.cache?.enabled) {
-	for (const result of [settingsResult, primaryResult, ...footerResults]) {
+	for (const result of [settingsResult, primaryResult]) {
 		Astro.cache.set(result.cacheHint);
 	}
 }
@@ -85,9 +84,6 @@ const isButton = (item: (typeof menuItems)[number]) =>
 const navItems = menuItems.filter((item) => !isButton(item));
 const navActions = menuItems.filter(isButton);
 
-const footerColumns = footerResults
-	.map((result) => ({ heading: result.data?.label, items: result.data?.items ?? [] }))
-	.filter((column) => column.items.length > 0);
 const social = socialLinks(settings);
 
 const canonicalHref = canonical ?? canonicalUrl(Astro.url.pathname);
@@ -162,18 +158,7 @@ const isLoggedIn = Boolean(Astro.locals.user);
 		<Main class="flex-1">
 			<slot />
 		</Main>
-		<SiteFooter siteTitle={siteTitle} tagline={siteTagline} columns={footerColumns} social={social}>
-			<p>
-				Except where otherwise noted, content on this site is licensed under{" "}
-				<a
-					href="https://creativecommons.org/licenses/by/4.0/"
-					class="inline-flex min-h-6 items-center underline underline-offset-4"
-				>
-					CC BY 4.0
-				</a>
-				.
-			</p>
-		</SiteFooter>
+		<Footer />
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>
