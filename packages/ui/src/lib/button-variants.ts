@@ -17,7 +17,7 @@ export const buttonVariants = cva(
 				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
 				outline: "border border-input bg-background text-foreground shadow-xs hover:bg-muted",
 				ghost: "text-foreground hover:bg-muted",
-				link: "text-primary underline underline-offset-4 hover:no-underline",
+				link: "text-primary link underline",
 				destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
 				/** On a primary-coloured surface, such as a call-to-action card. */
 				inverse:

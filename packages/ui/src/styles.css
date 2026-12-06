@@ -216,3 +216,19 @@
 		opacity: 0.5;
 	}
 }
+
+/*
+ * One text link style for the site, the same as links in rich text: a faint
+ * underline that turns solid on hover. The colour comes from the text around it.
+ */
+@utility link {
+	text-decoration-line: underline;
+	text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+	text-underline-offset: 4px;
+	transition-property: text-decoration-color, color;
+	transition-duration: 150ms;
+
+	&:hover {
+		text-decoration-color: currentColor;
+	}
+}

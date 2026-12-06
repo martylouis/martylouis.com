@@ -113,6 +113,7 @@
 			font-weight: 500;
 			text-decoration-line: underline;
 			text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+			text-underline-offset: 4px;
 		}
 		&:where(a:hover) {
 			text-decoration-color: currentColor;
