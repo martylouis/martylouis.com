@@ -11,6 +11,7 @@ export const routes = [
 	{ path: "/", name: "home (blocks)" },
 	{ path: "/about/", name: "text page" },
 	{ path: "/privacy/", name: "text page" },
+	{ path: "/uses/", name: "static page" },
 	{ path: "/work/", name: "work index" },
 	{ path: "/work/evanstire/", name: "work entry", type: "article" },
 ] as const;

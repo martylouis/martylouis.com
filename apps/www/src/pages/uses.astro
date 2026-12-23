@@ -1,0 +1,33 @@
+---
+import Container from "@repo/ui/astro/Container";
+import Prose from "@repo/ui/astro/Prose";
+
+import PageHeader from "../components/PageHeader.astro";
+import Base from "../layouts/Base.astro";
+
+const title = "Uses";
+const intro = "The apps I use on my Mac.";
+const crumbs = [{ label: title, path: "/uses/" }];
+---
+
+<Base title={title} description={intro} breadcrumbs={crumbs}>
+	<PageHeader title={title} intro={intro} breadcrumbs={crumbs} />
+	<Container class="py-10">
+		<Prose>
+			<ul>
+				<li>1Password</li>
+				<li>Bear</li>
+				<li>CleanShot X</li>
+				<li>Claude</li>
+				<li>Fantastical</li>
+				<li>Figma</li>
+				<li>Ghostty</li>
+				<li>Obsidian</li>
+				<li>Raycast</li>
+				<li>Rex</li>
+				<li>Things</li>
+				<li>Zed</li>
+			</ul>
+		</Prose>
+	</Container>
+</Base>
