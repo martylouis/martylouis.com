@@ -69,6 +69,7 @@ export const GET: APIRoute = async () => {
 				loc: canonicalUrl(entry.id === "home" ? "/" : `/${entry.id}/`),
 				lastmod: entry.data.updatedAt,
 			})),
+		{ loc: canonicalUrl("/uses/") },
 		...workIndex,
 		...indexable(work.entries).map((entry) => ({
 			loc: canonicalUrl(routes.work.entry(entry.id)),
