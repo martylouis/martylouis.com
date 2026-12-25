@@ -64,7 +64,10 @@ jobs:
     if: github.event_name == 'push' && needs.deploy-ready.outputs.ready == 'true'
     needs: [checks, deploy-ready]
     runs-on: ubuntu-latest
-    environment: production
+    # GitHub shows this URL as the link on the deployment.
+    environment:
+      name: production
+      url: https://www.martylouis.com
     steps:
       - uses: actions/checkout@v7
         with:
@@ -89,6 +92,11 @@ jobs:
     if: github.event_name == 'pull_request' && vars.PREVIEW_DEPLOYS == 'true' && github.event.pull_request.head.repo.full_name == github.repository && needs.deploy-ready.outputs.ready == 'true'
     needs: [checks, deploy-ready]
     runs-on: ubuntu-latest
+    # Shows the preview under Deployments on the pull request. A job can have only
+    # one URL, so this is the main site when it changed. The comment lists all.
+    environment:
+      name: preview
+      url: ${{ steps.links.outputs.url }}
     # Writes the preview links as a comment on the pull request.
     permissions:
       contents: read
@@ -113,6 +121,7 @@ jobs:
       # easy to find. The Preview is named for the pull request, so its URL stays
       # the same for every push.
       - name: Comment with the preview links
+        id: links
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -125,6 +134,9 @@ jobs:
             echo "No preview links found: no site changed in this pull request."
             exit 0
           fi
+          urls=$(sed 's/^- //' <<< "$links")
+          url=$(grep -m 1 -E -- '-www\.' <<< "$urls" || head -n 1 <<< "$urls")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
           marker="<!-- preview-links -->"
           body=$(printf '%s\n**Preview**, built from %s:\n\n%s\n\nPreviews use the production database and bucket, and are served with noindex.\n' "$marker" "${SHA:0:7}" "$links")
           id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
